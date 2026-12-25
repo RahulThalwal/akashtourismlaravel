@@ -108,7 +108,7 @@ The gap to own: none of these combine a calm, modern, fast mobile page with upfr
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `--ink` | #132a2e | Text, dark sections, footer |
+| `--ink` | #132a2e | Text, dark sections, footer logo and headings |
 | `--muted` | #4d6064 | Secondary text |
 | `--paper` | #ffffff | Page background |
 | `--mist` | #eef3f1 | Alternate sections |
@@ -118,6 +118,17 @@ The gap to own: none of these combine a calm, modern, fast mobile page with upfr
 | `--action` | #b9421d | Buttons and links; white text on it passes AA (5.4:1) |
 | `--sun` | #f2b84b | Small highlights on dark areas only |
 | `--whatsapp` | #0b7a3b | WhatsApp actions |
+
+**Footer colours** (approved with homepage version 2; used only in the footer)
+
+| Token | Hex | Use |
+| --- | --- | --- |
+| `--sand` | #f8eedd | Footer background (the only cream on the site) |
+| `--brand` | #e7623a | 4px solid top border |
+| `--ink` | #132a2e | Logo and column headings |
+| `--sand-text` | #5b4f3f | Links and text (6.9:1 on sand) |
+| `--action` | #b9421d | Link hover (4.7:1), and the keyboard focus outline in the footer, because the brand orange is under 3:1 on sand |
+| `--sand-line` | #e6d6bb | Rule above the copyright |
 
 Move away from the cream background. Let white space and photographs set the mood.
 
@@ -147,6 +158,8 @@ Move away from the cream background. Let white space and photographs set the moo
 - Buttons say what happens: "Get my quote", "Ask on WhatsApp", "See the day-by-day plan".
 
 ### Approved homepage design
+
+**Version 2 is the approved homepage design** and replaces version 1 (see `design/README.md`). `design/photos-v2/` holds small crops for that file only and is never used on the site. Durations, prices, routes and FAQs always come from the database, never from the design file. Where this brief still describes version 1 (for example the route line in the hero, or the promise row), version 2 wins on looks; the rules on facts and unconfirmed claims still apply.
 
 The main reference is `design/home.html`, a working page with the exact sizes, colours, spacing and text. `design/home-desktop.png` (1440px) and `design/home-phone.png` (390px) show the same page. Rebuild it with our Blade components, tokens and CSS files. Do not copy its inline styles, and never serve the `design/` folder publicly. Match its layout, spacing, type and section order, and use the same style for every other page. If a file is missing, ask me for it. If the design and this text differ on looks, follow the design. On facts, links, accessibility and form fields, follow this text.
 
@@ -338,7 +351,7 @@ Home
 
 **Menus**
 - Header: Tours opens a dropdown of published tours plus "All tours"; Destinations opens a dropdown of the five places. Dropdowns work by click, keyboard and touch. On mobile they become an accordion menu.
-- Footer, four groups: Tours; Destinations; Company (About, Services, Blog, Reviews, Contact); Contact details. Bottom line: Privacy, Booking terms, copyright.
+- Footer (version 2), five columns: brand line; Tours; Destinations; Company (About, Services, Blog, Reviews, Contact, Privacy, Booking terms when published); Contact us. Then the copyright under a thin rule. Colours: see "Footer colours".
 - Menus are built from published records, so a draft tour never appears.
 
 **Links between pages**

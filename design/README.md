@@ -1,9 +1,9 @@
-# Homepage design reference
+# Homepage design, version 2
+This replaces version 1. `home.html` is the visual reference: open it in a browser.
+`home-desktop.png` and `home-phone.png` show the same page at 1440 and 390px (floating buttons hidden).
 
-- `home.html`: open in a browser. Exact sizes, colours, spacing and text of the approved homepage.
-- `home-desktop.png` (1440px) and `home-phone.png` (390px): full-page views.
-- The phone bar (Call, WhatsApp, Get a quote) sticks to the bottom of the screen. The picture shows it at the end of the page.
-- `photos/`: small preview copies for local work. Replace them with full-size downloads before launch. Sources are in REDESIGN.md.
-- `fonts/`: Anek Latin and Mukta (SIL Open Font License), used only by `home.html`.
-
-`home.html` is a visual reference, not production code. It uses inline styles. Rebuild it with the Blade components, tokens and CSS files described in REDESIGN.md. Do not serve this folder publicly.
+- Reference only. Rebuild it with the project's Blade components, tokens and database content.
+- `photos-v2/` holds small crops for this file only. The live site uses `<x-photo>`.
+- Durations, prices, routes and FAQs come from the database. Never copy them from this file.
+- Leave out a tour or destination that is not published. The grid must still look complete.
+- No reviews, ratings or guest numbers until the owner supplies real ones.
