@@ -18,6 +18,7 @@
 <script>
     document.documentElement.dataset.theme = localStorage.getItem('akash-tourism-theme') === 'dark' ? 'dark' : 'light';
 </script>
+<meta name="csrf-token" content="{{ csrf_token() }}">
 <title>{{ $seoTitle }}</title>
 <meta name="description" content="{{ $seoDescription }}">
 @if ($seoKeywords)<meta name="keywords" content="{{ $seoKeywords }}">@endif

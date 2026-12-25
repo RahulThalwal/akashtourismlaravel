@@ -31,7 +31,7 @@
                         something you have not imagined yet.</p>
                     <div class="contact-details">
                         <a href="mailto:info@akashjourney.com"><span>Email</span>info@akashjourney.com</a>
-                        <a href="tel:+919876543210"><span>Call</span>+91 94592 32875</a>
+                        <a href="tel:+919459232875"><span>Call</span>+91 94592 32875</a>
                     </div>
                 </div>
 

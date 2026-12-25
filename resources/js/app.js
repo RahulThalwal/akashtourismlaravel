@@ -152,14 +152,29 @@ document.querySelector('[data-enquiry-trigger]')?.addEventListener('click', (eve
 		const button = form.querySelector('button[type="submit"]');
 		button.disabled = true;
 		status.textContent = 'Sending your enquiry...';
+		const whatsappUrl = 'https://wa.me/919459232875';
+		const showFailure = (message) => {
+			button.disabled = false;
+			status.textContent = `${message} `;
+			const link = document.createElement('a');
+			link.href = whatsappUrl;
+			link.target = '_blank';
+			link.rel = 'noopener noreferrer';
+			link.textContent = 'Message us on WhatsApp';
+			status.appendChild(link);
+		};
 		try {
 			const response = await fetch('/contact', { method: 'POST', headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '', Accept: 'application/json' }, body: new FormData(form) });
+			if (response.status === 503) {
+				const result = await response.json().catch(() => ({}));
+				showFailure(result.message ?? 'Sorry, we could not send your enquiry just now.');
+				return;
+			}
 			if (!response.ok) throw new Error('Unable to send');
 			status.textContent = 'Thanks. Your enquiry has been sent.';
 			window.setTimeout(closePopup, 1800);
 		} catch (error) {
-			button.disabled = false;
-			status.textContent = 'We could not send that just yet. Please try again.';
+			showFailure('We could not send that just yet. Please try again, or reach us here:');
 		}
 	});
 });

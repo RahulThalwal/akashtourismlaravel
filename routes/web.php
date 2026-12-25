@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
@@ -20,11 +21,25 @@ Route::post('/contact', function (Request $request) {
         'message' => ['nullable', 'string', 'max:3000'],
     ]);
 
-    Mail::raw("Name: {$data['name']}\nEmail: {$data['email']}\n\nMessage:\n" . ($data['message'] ?? ''), function ($mail) use ($data) {
-        $mail->to('info@akashjourney.com')
-            ->replyTo($data['email'], $data['name'])
-            ->subject('New Akash Tourism enquiry from ' . $data['name']);
-    });
+    try {
+        Mail::raw("Name: {$data['name']}\nEmail: {$data['email']}\n\nMessage:\n" . ($data['message'] ?? ''), function ($mail) use ($data) {
+            $mail->to('info@akashjourney.com')
+                ->replyTo($data['email'], $data['name'])
+                ->subject('New Akash Tourism enquiry from ' . $data['name']);
+        });
+    } catch (\Throwable $exception) {
+        // Log only the failure type: the exception message can contain the visitor's name or email.
+        Log::error('Contact enquiry email could not be sent.', ['exception' => get_class($exception)]);
+
+        $whatsappUrl = 'https://wa.me/919459232875';
+        $failureMessage = 'Sorry, we could not send your enquiry just now. Please message us on WhatsApp and we will help you from there.';
+
+        if ($request->expectsJson()) {
+            return response()->json(['message' => $failureMessage, 'whatsapp_url' => $whatsappUrl], 503);
+        }
+
+        return back()->withInput()->with('contact_failed', $failureMessage)->with('contact_whatsapp_url', $whatsappUrl);
+    }
 
     if ($request->expectsJson()) {
         return response()->json(['message' => 'Thanks, ' . $data['name'] . '. Your enquiry has been sent.']);

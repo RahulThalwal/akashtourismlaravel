@@ -115,6 +115,10 @@
     border-color: rgba(255, 255, 255, .5)
 }
 
+.airport-page .hero h1 {
+    color: #fff
+}
+
 .airport-page .hero em {
     color: #ff8a63
 }
