@@ -88,7 +88,7 @@ return [
         'width' => 2000,
         'height' => 1334,
         'widths' => [480, 800, 1200, 1600, 2000],
-        'focus' => 'center',
+        'focus' => 'upper',
         'source' => 'https://unsplash.com/photos/a-large-body-of-water-with-buildings-on-top-of-it-1aU12W8kcu0',
     ],
 
@@ -129,6 +129,59 @@ return [
         'focus' => 'center',
         'crop' => [0, 0.3, 0.62, 0.92],
         'source' => 'https://unsplash.com/photos/red-and-white-house-near-body-of-water-during-daytime-S-4fVO3vC3c',
+    ],
+
+    // Blog photos. These were hot-linked from the Unsplash image server by the old blog; their
+    // Unsplash pages are not known, so the source is the image address. Photos with an
+    // "images.unsplash.com/photo-" address are standard Unsplash License photos (Unsplash+
+    // photos use "plus.unsplash.com/premium_photo-").
+
+    'blog-delhi-food' => [
+        'alt' => 'Bowls of curry and rice on a table',
+        'width' => 2000,
+        'height' => 1600,
+        'widths' => [480, 800, 1200, 1600, 2000],
+        'focus' => 'center',
+        'crop' => [0, 0.2, 1, 0.8],
+        'source' => 'https://images.unsplash.com/photo-1585937421612-70a008356fbe',
+    ],
+
+    'blog-agra' => [
+        'alt' => 'The Taj Mahal behind its long reflecting pool under a blue sky',
+        'width' => 2000,
+        'height' => 1334,
+        'widths' => [480, 800, 1200, 1600, 2000],
+        'focus' => 'center',
+        'source' => 'https://images.unsplash.com/photo-1564507592333-c60657eea523',
+    ],
+
+    'blog-himachal' => [
+        'alt' => 'Walkers on a snowy ridge above the clouds in the Himalaya',
+        'width' => 2000,
+        'height' => 1600,
+        'widths' => [480, 800, 1200, 1600, 2000],
+        'focus' => 'center',
+        'crop' => [0, 0.25, 1, 0.85],
+        'source' => 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23',
+    ],
+
+    'blog-islands' => [
+        'alt' => 'Waves on a sandy beach at sunset',
+        'width' => 2000,
+        'height' => 1330,
+        'widths' => [480, 800, 1200, 1600, 2000],
+        'focus' => 'center',
+        'source' => 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e',
+    ],
+
+    // From the old site (public/images/nirmal.jpg). Who owns it is not known: see CONTENT-NEEDED.md.
+    'blog-nirmal' => [
+        'alt' => 'Nirmal Purja in a red hat and climbing jacket, above the clouds',
+        'width' => 1000,
+        'height' => 500,
+        'widths' => [480, 800, 1000],
+        'focus' => 'upper',
+        'source' => 'public/images/nirmal.jpg (old site, owner unknown)',
     ],
 
 ];

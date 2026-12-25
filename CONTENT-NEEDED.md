@@ -126,6 +126,25 @@ size or orientation, so check it is landscape and at least 2000px wide when you 
 - Not used: `gulmarg.jpg` (dark, portrait) and `ranthambore.jpg` (the tiger is hidden). They are in
   `design/photos/` but not committed; delete them or replace them with the photos above.
 
+## Pages rebuilt in Phase 3B
+
+- [ ] About: who you are, where you are based and since when; how drivers (and guides, if any)
+  are chosen and checked; the team (names, roles, photos); office address; company or tourism
+  registration number. Each part stays hidden until supplied (`config/site.php`: `address`,
+  `contact_person`).
+- [ ] Booking terms (`/booking-terms`): booking, payment, changes and cancellation. The page is
+  built but returns 404 until you supply the terms and set `booking_terms_published` to true.
+- [ ] Privacy policy: please review it. It describes what the forms actually store. Still to
+  confirm: how long enquiries and bookings are kept. If analytics is added in Phase 4, the policy
+  must say so.
+- [ ] Blog photo `blog-nirmal` (the old `public/images/nirmal.jpg`): who owns this photo of
+  Nirmal Purja? Replace or remove it if you do not have the right to use it.
+- [ ] Blog photos `blog-delhi-food`, `blog-agra`, `blog-himachal` and `blog-islands` were the old
+  blog's Unsplash photos, now self-hosted. Their Unsplash pages (and locations) are not known;
+  the Himachal post's photo may not be in Himachal.
+- [ ] Unused old images in `public/images/` (airport page): `4871_13_9_2026_13_17_6_1_DSC_2298.jpeg`,
+  `paul-hanaoka-…`, `waldemar-brandt-…`, `giftey-dhaliwal-…`, `nick-fewings-…`. Delete them?
+
 ## Other images
 
 - [ ] Photos of your own drivers, cars and guests (with permission), which the brief prefers to

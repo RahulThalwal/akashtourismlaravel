@@ -1,4 +1,4 @@
-/* New design system. Old pages still load legacy.css until they are rebuilt. */
+/* The design system: one stylesheet for every page. */
 @layer reset, base, layout, components, pages;
 
 @import './tokens.css';
@@ -27,3 +27,5 @@
 @import './pages/home.css';
 @import './pages/tour.css';
 @import './pages/destination.css';
+@import './pages/content.css';
+@import './pages/blog.css';

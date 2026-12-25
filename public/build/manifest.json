@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-C58kiO-y.css",
+    "file": "assets/app-BMzU9PEM.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -8,34 +8,10 @@
       "app.css"
     ]
   },
-  "resources/css/destination-detail.css": {
-    "file": "assets/destination-detail-CsLKprpT.css",
-    "src": "resources/css/destination-detail.css",
-    "isEntry": true,
-    "name": "destination-detail",
-    "names": [
-      "destination-detail.css"
-    ]
-  },
-  "resources/css/legacy.css": {
-    "file": "assets/legacy-Cw2oDUvo.css",
-    "src": "resources/css/legacy.css",
-    "isEntry": true,
-    "name": "legacy",
-    "names": [
-      "legacy.css"
-    ]
-  },
   "resources/js/app.js": {
     "file": "assets/app-p5hQBwXc.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true
-  },
-  "resources/js/legacy.js": {
-    "file": "assets/legacy-vJeH0B2v.js",
-    "name": "legacy",
-    "src": "resources/js/legacy.js",
     "isEntry": true
   }
 }

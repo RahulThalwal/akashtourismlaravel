@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\View\Composers\NavigationComposer;
+use App\View\Composers\NotFoundComposer;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -24,7 +25,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer(['layouts.app', 'pages.*', 'tours.*', 'destinations.*', 'preview.*'], NavigationComposer::class);
+        View::composer(['layouts.app', 'pages.*', 'tours.*', 'destinations.*', 'blog.*', 'errors::404', 'errors.404', 'preview.*'], NavigationComposer::class);
+        View::composer(['errors::404', 'errors.404'], NotFoundComposer::class);
 
         // Enquiry forms: a few tries a minute per visitor, and a daily cap against floods.
         RateLimiter::for('leads', function (Request $request) {

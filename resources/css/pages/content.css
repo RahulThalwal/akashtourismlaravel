@@ -1,0 +1,101 @@
+/* Services, About, Privacy, Booking terms and 404: text pages on the shared layout. */
+
+@layer pages {
+    /* Services: what we arrange. */
+    .service-list {
+        display: grid;
+        gap: var(--space-6);
+    }
+
+    .service-list__item {
+        display: flex;
+        gap: var(--space-4);
+    }
+
+    .service-list__icon {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        color: var(--action);
+    }
+
+    .service-list__title {
+        margin-bottom: var(--space-2);
+        font-size: var(--text-step-title);
+        line-height: var(--leading-step-title);
+    }
+
+    /* About: the story beside a photo, then values. */
+    .about-story {
+        display: grid;
+        gap: var(--space-7);
+        align-items: center;
+    }
+
+    .about-story__text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+        max-width: 40em;
+    }
+
+    .about-story__photo {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: var(--radius-card);
+    }
+
+    .about-values {
+        display: grid;
+        gap: var(--space-5);
+    }
+
+    .about-values__item {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        padding: var(--space-5);
+        border-radius: var(--radius-card);
+        background: var(--paper);
+    }
+
+    .about-values__item h3 {
+        font-size: var(--text-step-title);
+        line-height: var(--leading-step-title);
+    }
+
+    /* Long text: privacy, terms. */
+    .prose {
+        max-width: calc(720px + 2 * var(--gutter));
+    }
+
+    .prose h2 {
+        margin-top: var(--space-7);
+        margin-bottom: var(--space-3);
+        font-size: var(--text-h2-small);
+        line-height: var(--leading-h2-small);
+    }
+
+    .prose p + p {
+        margin-top: var(--space-4);
+    }
+
+    .not-found__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3) var(--space-6);
+    }
+
+    @media (min-width: 768px) {
+        .about-values {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .about-story {
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+            gap: var(--space-8);
+        }
+    }
+}

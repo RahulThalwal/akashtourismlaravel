@@ -1,16 +1,21 @@
 <?php
 
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LeadController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\TourController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/services', 'services')->name('services');
-Route::view('/about', 'about')->name('about');
-Route::view('/privacy', 'privacy')->name('privacy');
-Route::view('/contact', 'contact')->name('contact');
-Route::view('/airport-pickup-drop-service', 'airpot')->name('airport-pickup-drop-service');
+Route::get('/services', [PageController::class, 'services'])->name('services');
+Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/privacy', [PageController::class, 'privacy'])->name('privacy');
+Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::get('/booking-terms', [PageController::class, 'terms'])->name('booking-terms');
+
+// The airport transfer page was removed; its old URL goes to the tours list.
+Route::permanentRedirect('/airport-pickup-drop-service', '/tours');
 
 // Destination pages keep their old URLs. These names are still used by older views.
 foreach ([
@@ -36,10 +41,9 @@ Route::get('/thank-you', [LeadController::class, 'thankYou'])->name('thank-you')
 // Local previews of the shared components. Never registered in production.
 if (app()->environment('local', 'testing')) {
     Route::view('/_preview/components', 'preview.components')->name('preview.components');
+    Route::view('/_preview/500', 'errors.500')->name('preview.500');
 }
 
-
-$blogs = require resource_path('views/blog/data.php');
 
 Route::get('/', HomeController::class)->name('home');
 
@@ -47,17 +51,8 @@ Route::get('/', HomeController::class)->name('home');
 Route::get('/tours', [TourController::class, 'index'])->name('tours.index');
 Route::get('/tours/{slug}', [TourController::class, 'show'])->name('tours.show');
 
-Route::get('/blog', function () use ($blogs) {
-    $latestBlogs = collect($blogs)->sortByDesc(fn (array $blog) => strtotime($blog['date']))->all();
-
-    return view('blog.index', ['blogs' => $latestBlogs]);
-})->name('blog.index');
-
-Route::get('/blog/{slug}', function (string $slug) use ($blogs) {
-    abort_unless(isset($blogs[$slug]), 404);
-
-    return view('blog.show', ['blog' => $blogs[$slug], 'slug' => $slug]);
-})->name('blog.show');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
 // Every destination page: /delhi, /agra, /rajasthan-tour, /jammu-kashmir, /himachal-pradesh.
 // Keep this last: it matches any single word not taken above.

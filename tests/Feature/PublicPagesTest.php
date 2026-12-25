@@ -35,7 +35,12 @@ class PublicPagesTest extends TestCase
             'rajasthan' => ['/rajasthan-tour'],
             'himachal' => ['/himachal-pradesh'],
             'kashmir' => ['/jammu-kashmir'],
-            'airport (until it is removed)' => ['/airport-pickup-drop-service'],
+            'every other blog post' => ['/blog/places-to-visit-in-rajasthan'],
+            'nirmal purja post' => ['/blog/who-is-nirmal-purja-nimsdai'],
+            'islands post' => ['/blog/skip-the-maldives-5-hidden-island-alternatives'],
+            'kashmir post' => ['/blog/kashmir-slow-travel'],
+            'himachal post' => ['/blog/himachal-cafe-trail'],
+            'tours' => ['/tours'],
             'get a quote' => ['/get-a-quote'],
             'thank you' => ['/thank-you'],
         ];
