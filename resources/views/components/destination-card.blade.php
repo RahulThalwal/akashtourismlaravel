@@ -1,11 +1,9 @@
 {{-- <x-destination-card :destination="$destination" />: a 3:4 photo, the name and one line. One link. --}}
 @props(['destination', 'headingLevel' => 3])
 
-<article {{ $attributes->class('destination-card') }}>
+<article {{ $attributes->class(['destination-card', 'destination-card--no-photo' => ! config('photos.'.$destination->card_image)]) }}>
     @if (config('photos.'.$destination->card_image))
         <x-photo :name="$destination->card_image" class="destination-card__image" sizes="(min-width: 1280px) 282px, (min-width: 600px) 46vw, 100vw" />
-    @else
-        <div class="destination-card__image" role="presentation"></div>
     @endif
 
     <h{{ $headingLevel }} class="destination-card__title">

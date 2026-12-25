@@ -51,7 +51,7 @@ class PublicPagesTest extends TestCase
     {
         $this->get(route('preview.components'))
             ->assertOk()
-            ->assertSee('class="tour-card"', false)
+            ->assertSee('class="tour-card', false)
             ->assertSee('From ₹28,900 per person')
             ->assertSee('Price on request')
             ->assertSee('class="faq__item" open', false)

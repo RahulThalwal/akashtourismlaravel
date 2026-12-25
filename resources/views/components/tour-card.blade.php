@@ -10,11 +10,9 @@
     $days = trans_choice('{1} :count day|[2,*] :count days', $tour->days, ['count' => $tour->days]);
 @endphp
 
-<article {{ $attributes->class('tour-card') }}>
+<article {{ $attributes->class(['tour-card', 'tour-card--no-photo' => ! config('photos.'.$tour->card_image)]) }}>
     @if (config('photos.'.$tour->card_image))
         <x-photo :name="$tour->card_image" class="tour-card__image" sizes="(min-width: 1280px) 282px, (min-width: 600px) 46vw, 100vw" />
-    @else
-        <div class="tour-card__image" role="presentation"></div>
     @endif
 
     <h{{ $headingLevel }} class="tour-card__title">

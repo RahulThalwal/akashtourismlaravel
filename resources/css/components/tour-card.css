@@ -55,4 +55,14 @@
     .tour-card__length {
         font-weight: 600;
     }
+
+    /* No photo yet: a coloured rule instead of an empty box. */
+    .tour-card--no-photo {
+        padding-top: var(--space-4);
+        border-top: 4px solid var(--brand);
+    }
+
+    .tour-card--no-photo .tour-card__facts {
+        margin-top: 0;
+    }
 }

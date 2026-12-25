@@ -8,7 +8,6 @@
 @php
     $lengthLabel = $tour->durationLabel();
     $priceLabel = $price ? 'From '.$price->formatted().' per person' : 'Price on request';
-    $gallery = collect($tour->gallery)->filter(fn ($key) => config('photos.'.$key))->unique()->take(3)->values();
     $stops = $tour->routeStops();
     $quoteUrl = route('quote.create', ['tour' => $tour->slug]);
     $facts = array_filter([
@@ -140,9 +139,9 @@
                                     @if ($meta)
                                         <p class="tour-days__meta">{{ implode(' · ', $meta) }}</p>
                                     @endif
-                                    @if ($day->image && config('photos.'.$day->image) && ! $gallery->contains($day->image))
-                                        <x-photo :name="$day->image" class="tour-days__photo" sizes="(min-width: 1024px) 700px, 88vw" />
-                                    @endif
+                                    @isset($dayPhotos[$day->getKey()])
+                                        <x-photo :name="$dayPhotos[$day->getKey()]" class="tour-days__photo" sizes="(min-width: 1024px) 700px, 88vw" />
+                                    @endisset
                                 </li>
                             @endforeach
                         </ol>

@@ -196,4 +196,24 @@ class ToursAndDestinationsTest extends TestCase
             $this->assertLessThanOrEqual(1, substr_count($html, 'images/photos/'.$key.'-480.webp'), $key);
         }
     }
+
+    public function test_no_page_repeats_a_photo_or_shows_an_empty_photo_box(): void
+    {
+        $this->publishAll();
+
+        $urls = ['/', '/tours', '/delhi', '/agra', '/rajasthan-tour', '/himachal-pradesh', '/jammu-kashmir'];
+        foreach (Tour::all() as $tour) {
+            $urls[] = $tour->url();
+        }
+
+        foreach ($urls as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            preg_match_all('#src="[^"]*images/photos/([a-z-]+)-\d+\.webp"#', $html, $matches);
+
+            foreach (array_count_values($matches[1]) as $key => $count) {
+                $this->assertSame(1, $count, "$key appears $count times on $url");
+            }
+            $this->assertStringNotContainsString('role="presentation"', $html, $url);
+        }
+    }
 }

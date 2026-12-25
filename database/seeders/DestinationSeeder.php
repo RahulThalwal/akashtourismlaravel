@@ -35,6 +35,7 @@ class DestinationSeeder extends Seeder
         return [
             [
                 'slug' => 'delhi',
+                'hero_image' => 'delhi',
                 'name' => 'Delhi',
                 'summary' => 'Old Delhi lanes, Mughal tombs and New Delhi avenues. Most North India trips start here.',
                 'description' => 'Most trips to North India begin in Delhi. Old Delhi is a maze of lanes and markets around the Red Fort and Jama Masjid. New Delhi, laid out in the early twentieth century, has wide avenues, government buildings and green parks, with Mughal tombs between them.',
@@ -67,12 +68,12 @@ class DestinationSeeder extends Seeder
             ],
             [
                 'slug' => 'rajasthan-tour',
+                'hero_image' => 'udaipur',
                 'name' => 'Rajasthan',
                 'summary' => 'Forts, palaces and desert cities: Jaipur, Jodhpur, Jaisalmer and Udaipur.',
                 'description' => 'Rajasthan is India\'s largest state, a land of hill forts, palaces and the Thar desert. Most trips link Jaipur, Jodhpur, Jaisalmer and Udaipur, with long but rewarding drives between them. Summers are very hot, so most people travel between October and March.',
                 'best_months' => 'October to March',
                 'days_needed' => '7 to 12 days for the main cities',
-                // No hero photo yet: jaipur and jaisalmer are the photos of this page's tour cards.
                 'sights' => [
                     ['name' => 'Amber Fort, Jaipur', 'text' => 'A hilltop fort and palace above Maota Lake, just outside Jaipur.'],
                     ['name' => 'Hawa Mahal, Jaipur', 'text' => 'The pink, many-windowed facade in Jaipur\'s old city.'],
@@ -84,6 +85,7 @@ class DestinationSeeder extends Seeder
             ],
             [
                 'slug' => 'himachal-pradesh',
+                'hero_image' => 'shimla',
                 'name' => 'Himachal Pradesh',
                 'short_name' => 'Himachal',
                 'summary' => 'Shimla, Manali and Dharamshala, with mountain roads between them.',
@@ -101,6 +103,7 @@ class DestinationSeeder extends Seeder
             ],
             [
                 'slug' => 'jammu-kashmir',
+                // No top photo until a bright landscape Kashmir photo is chosen (CONTENT-NEEDED.md).
                 'name' => 'Jammu & Kashmir',
                 'short_name' => 'Kashmir',
                 'summary' => 'Dal Lake in Srinagar, the meadows of Gulmarg and the valleys of Pahalgam and Sonamarg.',

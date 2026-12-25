@@ -128,16 +128,17 @@ class TourSeeder extends Seeder
                 ],
                 'days_plan' => [
                     ['title' => 'Arrive in Delhi', 'description' => 'Your driver meets you at the airport and takes you to your hotel. The rest of the day is yours to rest.', 'overnight' => 'Delhi'],
-                    ['title' => 'Old and New Delhi', 'description' => 'Jama Masjid and the lanes of Chandni Chowk in the morning, then Humayun\'s Tomb, India Gate and Qutub Minar.', 'overnight' => 'Delhi'],
+                    ['title' => 'Old and New Delhi', 'description' => 'Jama Masjid and the lanes of Chandni Chowk in the morning, then Humayun\'s Tomb, India Gate and Qutub Minar.', 'overnight' => 'Delhi', 'image' => 'delhi'],
                     ['title' => 'Drive to Agra', 'description' => 'Drive to Agra on the expressway. Agra Fort in the afternoon, then the Taj Mahal from Mehtab Bagh at sunset. If day 4 is a Friday, we visit the Taj Mahal itself this afternoon.', 'drive_time' => 'about 4 h', 'overnight' => 'Agra'],
                     ['title' => 'Taj Mahal at sunrise, drive to Jaipur', 'description' => 'The Taj Mahal at sunrise, back to the hotel for breakfast, then the drive to Jaipur with a stop at Fatehpur Sikri. '.$tajFriday, 'drive_time' => 'about 5 h', 'overnight' => 'Jaipur', 'image' => 'hero'],
-                    ['title' => 'Jaipur', 'description' => 'Amber Fort in the morning, then City Palace, Jantar Mantar, Hawa Mahal and the old city bazaars.', 'overnight' => 'Jaipur'],
+                    ['title' => 'Jaipur', 'description' => 'Amber Fort in the morning, then City Palace, Jantar Mantar, Hawa Mahal and the old city bazaars.', 'overnight' => 'Jaipur', 'image' => 'amer-fort'],
                     ['title' => 'Drive to Delhi and fly home', 'description' => 'Drive back to Delhi and straight to the airport. This suits flights after about 6 pm; for an earlier flight, add a night in Delhi.', 'drive_time' => 'about 5 to 6 h'],
                 ],
                 'destinations' => ['delhi', 'agra', 'rajasthan-tour'],
             ],
             [
                 'slug' => 'taj-mahal-day-trip-from-delhi',
+                'gallery' => ['taj-day', 'hero', 'taj-gate'],
                 'card_line' => 'A long day: about 8 hours in the car, back in Delhi the same evening.',
                 'card_image' => 'taj-day',
                 'name' => 'Taj Mahal day trip from Delhi',
@@ -181,6 +182,7 @@ class TourSeeder extends Seeder
             ],
             [
                 'slug' => 'rajasthan-private-tour',
+                'gallery' => ['jaisalmer', 'udaipur', 'amer-fort'],
                 'card_line' => 'A night at a desert camp near Jaisalmer, the Ranakpur temple and two nights in Udaipur.',
                 'card_image' => 'jaisalmer',
                 'name' => 'Rajasthan private tour',
@@ -239,6 +241,8 @@ class TourSeeder extends Seeder
             ],
             [
                 'slug' => 'golden-triangle-ranthambore',
+                // No card photo until a clear Ranthambore tiger photo is chosen (CONTENT-NEEDED.md).
+                'gallery' => ['taj-day', 'amer-fort', 'delhi'],
                 'card_line' => 'Two jeep safaris in Ranthambore National Park between Agra and Jaipur.',
                 'name' => 'Golden Triangle with Ranthambore',
                 'short_name' => 'Golden Triangle with Ranthambore',
@@ -294,6 +298,8 @@ class TourSeeder extends Seeder
             ],
             [
                 'slug' => 'golden-triangle-varanasi',
+                'card_image' => 'varanasi',
+                'gallery' => ['varanasi', 'taj-day', 'amer-fort'],
                 'card_line' => 'Delhi, Jaipur and Agra by road, then an evening flight to Varanasi for a day on the Ganges.',
                 'name' => 'Golden Triangle with Varanasi',
                 'short_name' => 'Golden Triangle with Varanasi',
@@ -349,6 +355,7 @@ class TourSeeder extends Seeder
             ],
             [
                 'slug' => 'himachal-tour-package',
+                'gallery' => ['manali', 'shimla'],
                 'card_line' => 'Shimla, then two full days around Manali, with the Kullu valley road between them.',
                 'card_image' => 'manali',
                 'name' => 'Himachal tour package',
@@ -404,6 +411,8 @@ class TourSeeder extends Seeder
             ],
             [
                 'slug' => 'kashmir-tour-package',
+                'card_image' => 'dal-lake',
+                'gallery' => ['dal-lake'],
                 'card_line' => 'A night on a houseboat on Dal Lake and a day trip to Gulmarg.',
                 'name' => 'Kashmir tour package',
                 'short_name' => 'Kashmir',

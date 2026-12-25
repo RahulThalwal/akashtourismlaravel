@@ -98,8 +98,25 @@ class TourController extends Controller
             ? Tour::published()->whereIn('slug', ['golden-triangle-ranthambore', 'golden-triangle-varanasi'])->ordered()->get()
             : collect();
 
+        // The same photo never appears twice on a page: related tour cards keep theirs, then the
+        // gallery takes up to three, then each day photo is shown once if still unused.
+        $used = $related->pluck('card_image')->filter()->all();
+        $gallery = collect($tour->gallery)
+            ->filter(fn ($key) => config('photos.'.$key) && ! in_array($key, $used, true))
+            ->unique()->take(3)->values();
+        $used = array_merge($used, $gallery->all());
+        $dayPhotos = [];
+        foreach ($tour->itinerary as $day) {
+            if ($day->image && config('photos.'.$day->image) && ! in_array($day->image, $used, true)) {
+                $dayPhotos[$day->getKey()] = $day->image;
+                $used[] = $day->image;
+            }
+        }
+
         return view('tours.show', [
             'tour' => $tour,
+            'gallery' => $gallery,
+            'dayPhotos' => $dayPhotos,
             'price' => $tour->fromPrice(),
             'faqs' => Faq::visible()->where('tour_id', $tour->getKey())->get(),
             'related' => $related,
