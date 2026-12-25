@@ -1,0 +1,174 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Tour;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+/** The rebuilt homepage and the tour page (Phase 2). */
+class HomeAndTourPagesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private const UNCONFIRMED_CLAIMS = [
+        'The car is yours all day.',
+        'The price we quote is the price you pay.',
+        'Message us on WhatsApp during the trip.',
+        'You have the name, number and car details before you land.',
+        'Your local guide meets you at the gate.',
+    ];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(DatabaseSeeder::class);
+    }
+
+    private function publish(string $slug): Tour
+    {
+        $tour = Tour::where('slug', $slug)->firstOrFail();
+        $tour->update(['published_at' => now()->subDay()]);
+
+        return $tour;
+    }
+
+    public function test_homepage_shows_the_design_sections_and_published_tours_only(): void
+    {
+        $this->publish('golden-triangle-tour');
+
+        $response = $this->get('/')
+            ->assertOk()
+            ->assertSee('Private North India tours, with your own car and driver')
+            ->assertSee('Popular private tours')
+            ->assertSee('Visiting India from abroad')
+            ->assertSee('From first message to first morning')
+            ->assertSee('What one day looks like')
+            ->assertSee('Before you book')
+            ->assertSee('Tell us about your trip')
+            ->assertSee('See the 6-day plan')
+            ->assertSee(route('tours.show', 'golden-triangle-tour'), false)
+            ->assertDontSee('Taj Mahal day trip</a>', false)
+            ->assertDontSee('aria-label="Breadcrumb"', false);
+
+        $this->assertSame(1, substr_count($response->getContent(), '<h1'));
+    }
+
+    public function test_homepage_photos_are_webp_with_alt_text(): void
+    {
+        $this->get('/')
+            ->assertSee('images/photos/hero-800.webp', false)
+            ->assertSee('srcset=', false)
+            ->assertSee('alt="The Taj Mahal in Agra rising from river mist at sunrise"', false)
+            ->assertSee('alt="A woman looking at the Taj Mahal through a carved red archway"', false)
+            ->assertDontSee('.jpg"', false);
+    }
+
+    public function test_unconfirmed_claims_and_the_dinner_line_are_hidden(): void
+    {
+        $response = $this->get('/')->assertOk();
+
+        foreach (self::UNCONFIRMED_CLAIMS as $claim) {
+            $response->assertDontSee($claim);
+        }
+
+        $response->assertDontSee('dinner')
+            ->assertDontSee('aria-label="What you get"', false)
+            ->assertSee('4. Travel');
+    }
+
+    public function test_each_claim_appears_once_the_owner_confirms_it(): void
+    {
+        config(['site.claims' => array_fill_keys(array_keys(config('site.claims')), true)]);
+
+        $response = $this->get('/')->assertOk()->assertSee('aria-label="What you get"', false);
+
+        foreach (self::UNCONFIRMED_CLAIMS as $claim) {
+            $response->assertSee($claim);
+        }
+    }
+
+    public function test_homepage_without_published_tours_leaves_the_tour_parts_out(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('Popular private tours')
+            ->assertDontSee('See the 6-day plan')
+            ->assertDontSee('href="#tours"', false);
+    }
+
+    public function test_golden_triangle_page_follows_the_tour_layout(): void
+    {
+        $this->publish('golden-triangle-tour');
+
+        $response = $this->get(route('tours.show', 'golden-triangle-tour'))
+            ->assertOk()
+            ->assertSee('Golden Triangle tour</h1>', false)
+            ->assertSee('aria-label="Breadcrumb"', false)
+            ->assertSee('Delhi, Agra, Jaipur, Delhi')
+            ->assertSee('6 days / 5 nights, private')
+            ->assertSee('Price on request')
+            ->assertSee('The Taj Mahal is closed on Fridays, so the plan is arranged around it.')
+            ->assertSee('route-line--strip', false)
+            ->assertSee('Day 6')
+            ->assertSee('Drive to Delhi and fly home')
+            ->assertSee('Overnight in Agra')
+            ->assertSee('Not included')
+            ->assertSee('Questions about this tour')
+            ->assertSee('<option value="tour:golden-triangle-tour" selected>', false)
+            ->assertSee(rawurlencode('Golden Triangle tour'), false)
+            ->assertSee('class="tour-quote"', false)
+            ->assertDontSee('id="prices-title"', false)
+            ->assertDontSee('Other private tours');
+
+        $html = $response->getContent();
+        $this->assertSame(1, substr_count($html, '<h1'));
+
+        // Gallery and day photos: each photo once on the page.
+        foreach (['jaipur', 'taj-day', 'taj-gate', 'hero'] as $photo) {
+            $this->assertSame(1, substr_count($html, 'images/photos/'.$photo.'-480.webp'), $photo.' should appear once');
+        }
+    }
+
+    public function test_confirmed_prices_show_in_a_table(): void
+    {
+        $this->publish('himachal-tour-package');
+
+        $this->get(route('tours.show', 'himachal-tour-package'))
+            ->assertOk()
+            ->assertSee('From ₹31,500 per person')
+            ->assertSee('id="prices-title"', false)
+            ->assertSee('<table>', false);
+    }
+
+    public function test_draft_and_unknown_tours_return_404(): void
+    {
+        $this->get(route('tours.show', 'taj-mahal-day-trip-from-delhi'))->assertNotFound();
+        $this->get('/tours/no-such-tour')->assertNotFound();
+
+        Tour::where('slug', 'golden-triangle-tour')->update(['published_at' => now()->addDay()]);
+        $this->get(route('tours.show', 'golden-triangle-tour'))->assertNotFound();
+    }
+
+    public function test_related_tours_and_extensions_appear_only_when_published(): void
+    {
+        $this->publish('golden-triangle-tour');
+        $this->publish('golden-triangle-ranthambore');
+        $this->publish('taj-mahal-day-trip-from-delhi');
+
+        $this->get(route('tours.show', 'golden-triangle-tour'))
+            ->assertSee('Other private tours')
+            ->assertSee('class="tour-card__link" href="'.route('tours.show', 'taj-mahal-day-trip-from-delhi').'"', false)
+            ->assertSee('<a href="'.route('tours.show', 'golden-triangle-ranthambore').'">', false)
+            ->assertDontSee(route('tours.show', 'golden-triangle-varanasi'), false);
+    }
+
+    public function test_the_tour_menu_links_to_tour_pages(): void
+    {
+        $this->publish('golden-triangle-tour');
+
+        $this->get(route('quote.create'))->assertSee('href="'.route('tours.show', 'golden-triangle-tour').'"', false);
+    }
+}

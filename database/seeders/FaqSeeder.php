@@ -18,6 +18,12 @@ class FaqSeeder extends Seeder
     {
         $home = [
             [
+                // Added for the homepage design. sort_order 0 puts it first on databases seeded earlier too.
+                'question' => 'Is the Taj Mahal open every day?',
+                'answer' => 'No. It is closed on Fridays, so we plan your Agra day around it.',
+                'sort_order' => 0,
+            ],
+            [
                 'question' => 'Is it safe to tour North India with a private driver?',
                 'answer' => '[CONFIRM: how drivers are chosen and checked, and how guests reach us during the trip]',
                 'needs_confirmation' => true,

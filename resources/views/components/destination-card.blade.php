@@ -2,8 +2,8 @@
 @props(['destination', 'headingLevel' => 3])
 
 <article {{ $attributes->class('destination-card') }}>
-    @if ($destination->card_image)
-        <img class="destination-card__image" src="{{ asset($destination->card_image) }}" alt="" width="600" height="800" loading="lazy" decoding="async">
+    @if (config('photos.'.$destination->card_image))
+        <x-photo :name="$destination->card_image" class="destination-card__image" sizes="(min-width: 1280px) 282px, (min-width: 600px) 46vw, 100vw" />
     @else
         <div class="destination-card__image" role="presentation"></div>
     @endif

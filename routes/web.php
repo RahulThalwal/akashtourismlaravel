@@ -1,7 +1,8 @@
 <?php
 
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LeadController;
-use App\Models\Faq;
+use App\Http\Controllers\TourController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/services', 'services')->name('services');
@@ -37,14 +38,10 @@ $destinations = [
 
 $blogs = require resource_path('views/blog/data.php');
 
-Route::get('/', function () use ($blogs) {
-    $latestBlogs = collect($blogs)->sortByDesc(fn (array $blog) => strtotime($blog['date']))->take(3)->all();
+Route::get('/', HomeController::class)->name('home');
 
-    // FAQs about our own tours. Unconfirmed answers are left out in production.
-    $homeFaqs = Faq::visible()->where('group', 'home')->get(['question', 'answer'])->toArray();
-
-    return view('welcome', ['latestBlogs' => $latestBlogs, 'homeFaqs' => $homeFaqs]);
-})->name('home');
+// One view serves every published tour; drafts return 404.
+Route::get('/tours/{slug}', [TourController::class, 'show'])->name('tours.show');
 
 Route::get('/blog', function () use ($blogs) {
     $latestBlogs = collect($blogs)->sortByDesc(fn (array $blog) => strtotime($blog['date']))->all();

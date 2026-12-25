@@ -6,11 +6,6 @@ production until it is supplied. On a local preview, missing text shows as `[CON
 Each line says where it appears and what is needed. Tick it off and say where the source is
 when you supply it.
 
-## Design files
-
-- [ ] `design/home.html`, `design/home-desktop.png`, `design/home-phone.png`, `design/README.md`
-  and `design/photos/` are named in REDESIGN.md but are not in the repository yet.
-
 ## Business facts (config/site.php)
 
 | Field | Used on | Needed |
@@ -18,8 +13,23 @@ when you supply it.
 | `address` | Footer, contact, about | Office address, if you want it shown |
 | `reply_time` | Contact, get a quote, thank you | How quickly you reply, for example "within one working day" |
 | `contact_person` | Homepage "Your contact person" | Name, role, photo and WhatsApp number of the person who replies |
-| `promises` | Homepage promise row | Three or four short facts you can stand behind |
 | Registration | About, footer | Company or tourism registration number, if any |
+
+## Homepage promises (config/site.php, `claims`)
+
+The approved homepage design makes five promises. All are switched off until you confirm them
+(your Phase 2 answers left every one blank). Set a line to `true` to show it. With all off, the
+promise row is hidden and the other lines use plain wording instead.
+
+| Setting | Promise | Where |
+| --- | --- | --- |
+| `private_car_all_day` | "Private, never a group bus. The car is yours all day." | Promise row; "a car that stays with you" in the two paths |
+| `quoted_price_is_final` | "The price we quote is the price you pay." | Promise row |
+| `whatsapp_help_during_trip` | "Message us on WhatsApp during the trip." | Promise row |
+| `driver_details_before_arrival` | "You have the name, number and car details before you land." | How it works, step 4 ("Meet your driver") |
+| `local_guide_at_taj` | "Your local guide meets you at the gate." | What one day looks like, 6:00 am |
+
+Removed for good, as asked: "Your driver suggests a good place for dinner."
 
 ## Claims removed from the old site until there is a source link
 
@@ -68,6 +78,23 @@ The old Delhi (₹12,500, 2 days / 1 night), Agra (₹14,800, 2 days / 1 night) 
 
 ## Photos
 
-- [ ] All six starting photos from REDESIGN.md, full size, once `design/photos/` is added.
+The six starting photos are in use as WebP (`public/images/photos/`, listed in `config/photos.php`
+with alt text and focal point). They are the small previews from `design/photos/`, so the
+homepage hero is only 1217px wide and looks soft on large screens.
+
+- [ ] Download each at full size from Unsplash and replace the WebP files (at least 1920px wide
+  for the hero, 1200px for gallery photos), then update the widths in `config/photos.php`:
+  - `hero`: https://unsplash.com/photos/taj-mahal-monument-emerges-from-morning-mist-fU_RObkfzSs
+  - `jaipur`: https://unsplash.com/photos/men-riding-decorated-horses-past-hawa-mahal-6rDbvXzIVpQ
+  - `taj-day`: https://unsplash.com/photos/reflections-of-white-mosque-on-water-DDiLYt_F88w
+  - `jaisalmer`: https://unsplash.com/photos/a-view-of-a-city-from-a-hill-top-ZITclJkZQc0
+  - `manali`: https://unsplash.com/photos/snow-capped-mountains-behind-pine-trees-under-a-blue-sky-Tv3Vr1ikRyU
+  - `taj-gate`: https://unsplash.com/photos/woman-in-white-and-pink-dress-standing-on-red-and-white-concrete-building-during-daytime-_Qtgj2nXqyY
+- [ ] Golden Triangle day photos: the brief asks for a photo on every second day. Day 4 uses
+  `hero`. Still needed: Old Delhi or Humayun's Tomb (day 2) and a Jaipur sight other than Hawa
+  Mahal, such as Amber Fort (day 6 or 5), landscape, at least 1200px wide.
+- [ ] Card photos for Golden Triangle with Ranthambore, Golden Triangle with Varanasi and Kashmir
+  (4:3, at least 1200px wide). Better still: photos of your own drivers, cars and guests (with
+  permission), which the brief prefers to empty monuments.
 - [ ] `public/images/DSC_2298.jpeg`: who owns it? Not used until confirmed.
 - [ ] Logo as SVG. Only `public/images/icon.png` (792 x 677, 570 KB) exists.

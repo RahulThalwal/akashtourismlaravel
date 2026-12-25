@@ -10,8 +10,8 @@ use Illuminate\Database\Seeder;
  * The seven tours from REDESIGN.md. Every tour starts as a draft (published_at null)
  * with a draft itinerary, until the owner approves it. See CONTENT-NEEDED.md.
  *
- * Safe to run again: it only creates tours, days and prices that are missing and never
- * overwrites edits.
+ * Safe to run again: it only creates tours, days and prices that are missing, and only
+ * fills photo fields that are still empty. It never overwrites edits.
  */
 class TourSeeder extends Seeder
 {
@@ -30,8 +30,20 @@ class TourSeeder extends Seeder
                 $data + ['sort_order' => $order + 1, 'itinerary_is_draft' => true, 'published_at' => null],
             );
 
+            // Photos were added after the first release of this seeder: fill them in where empty.
+            foreach (['card_image', 'gallery'] as $field) {
+                if (blank($tour->{$field}) && filled($data[$field] ?? null)) {
+                    $tour->{$field} = $data[$field];
+                }
+            }
+            $tour->save();
+
             foreach ($days as $number => $day) {
-                $tour->itinerary()->firstOrCreate(['day_number' => $number + 1], $day);
+                $tourDay = $tour->itinerary()->firstOrCreate(['day_number' => $number + 1], $day);
+
+                if (blank($tourDay->image) && filled($day['image'] ?? null)) {
+                    $tourDay->update(['image' => $day['image']]);
+                }
             }
 
             if ($tour->prices()->doesntExist()) {
@@ -68,6 +80,9 @@ class TourSeeder extends Seeder
                 'region' => 'golden-triangle',
                 'interests' => ['heritage', 'food'],
                 'is_featured' => true,
+                // Keys from config/photos.php. Each photo appears once on the tour page.
+                'card_image' => 'jaipur',
+                'gallery' => ['jaipur', 'taj-day', 'taj-gate'],
                 'route' => [
                     ['name' => 'Delhi'],
                     ['name' => 'Agra', 'drive' => 'about 4 h'],
@@ -95,7 +110,7 @@ class TourSeeder extends Seeder
                     ['title' => 'Arrive in Delhi', 'description' => 'Your driver meets you at the airport and takes you to your hotel. The rest of the day is yours to rest.', 'overnight' => 'Delhi'],
                     ['title' => 'Old and New Delhi', 'description' => 'Jama Masjid and the lanes of Chandni Chowk in the morning, then Humayun\'s Tomb, India Gate and Qutub Minar.', 'overnight' => 'Delhi'],
                     ['title' => 'Drive to Agra', 'description' => 'Drive to Agra on the expressway. Agra Fort in the afternoon, then the Taj Mahal from Mehtab Bagh at sunset.', 'drive_time' => 'about 4 h', 'overnight' => 'Agra'],
-                    ['title' => 'Taj Mahal at sunrise, drive to Jaipur', 'description' => 'The Taj Mahal at sunrise, back to the hotel for breakfast, then the drive to Jaipur with a stop at Fatehpur Sikri. '.$tajFriday, 'drive_time' => 'about 5 h', 'overnight' => 'Jaipur'],
+                    ['title' => 'Taj Mahal at sunrise, drive to Jaipur', 'description' => 'The Taj Mahal at sunrise, back to the hotel for breakfast, then the drive to Jaipur with a stop at Fatehpur Sikri. '.$tajFriday, 'drive_time' => 'about 5 h', 'overnight' => 'Jaipur', 'image' => 'hero'],
                     ['title' => 'Jaipur', 'description' => 'Amber Fort in the morning, then City Palace, Jantar Mantar, Hawa Mahal and the old city bazaars.', 'overnight' => 'Jaipur'],
                     ['title' => 'Drive to Delhi and fly home', 'description' => 'Drive back to Delhi for your flight. Your driver takes you straight to the airport.', 'drive_time' => 'about 5 to 6 h'],
                 ],
@@ -103,6 +118,7 @@ class TourSeeder extends Seeder
             ],
             [
                 'slug' => 'taj-mahal-day-trip-from-delhi',
+                'card_image' => 'taj-day',
                 'name' => 'Taj Mahal day trip from Delhi',
                 'short_name' => 'Taj Mahal day trip',
                 'summary' => 'The Taj Mahal and Agra Fort in one long day, there and back by private car.',
@@ -140,6 +156,7 @@ class TourSeeder extends Seeder
             ],
             [
                 'slug' => 'rajasthan-private-tour',
+                'card_image' => 'jaisalmer',
                 'name' => 'Rajasthan private tour',
                 'short_name' => 'Rajasthan',
                 'summary' => 'Jaipur, Jodhpur, Jaisalmer and Udaipur in ten days, at a pace that leaves time to look around.',
@@ -277,7 +294,7 @@ class TourSeeder extends Seeder
                     ['title' => 'Arrive in Delhi', 'description' => 'Airport pickup and transfer to your hotel.', 'overnight' => 'Delhi'],
                     ['title' => 'Old and New Delhi', 'description' => 'Chandni Chowk, Jama Masjid, Humayun\'s Tomb and Qutub Minar.', 'overnight' => 'Delhi'],
                     ['title' => 'Drive to Agra', 'description' => 'Agra Fort in the afternoon and the Taj Mahal from Mehtab Bagh at sunset.', 'drive_time' => 'about 4 h', 'overnight' => 'Agra'],
-                    ['title' => 'Taj Mahal at sunrise, drive to Jaipur', 'description' => 'The Taj Mahal at sunrise, then the drive to Jaipur via Fatehpur Sikri. '.$tajFriday, 'drive_time' => 'about 5 h', 'overnight' => 'Jaipur'],
+                    ['title' => 'Taj Mahal at sunrise, drive to Jaipur', 'description' => 'The Taj Mahal at sunrise, then the drive to Jaipur via Fatehpur Sikri. '.$tajFriday, 'drive_time' => 'about 5 h', 'overnight' => 'Jaipur', 'image' => 'hero'],
                     ['title' => 'Jaipur', 'description' => 'Amber Fort, City Palace and Hawa Mahal.', 'overnight' => 'Jaipur'],
                     ['title' => 'Fly to Varanasi', 'description' => 'Drop at Jaipur airport for the flight to Varanasi. Evening aarti on the ghats.', 'overnight' => 'Varanasi'],
                     ['title' => 'Varanasi and Sarnath', 'description' => 'A boat on the Ganges at sunrise, the old city lanes, then Sarnath in the afternoon.', 'overnight' => 'Varanasi'],
@@ -287,6 +304,7 @@ class TourSeeder extends Seeder
             ],
             [
                 'slug' => 'himachal-tour-package',
+                'card_image' => 'manali',
                 'name' => 'Himachal tour package',
                 'short_name' => 'Himachal',
                 'summary' => 'Shimla and Manali in five days, by private car on the mountain roads.',

@@ -1,0 +1,16 @@
+/* <x-photo>: a plain colour while loading, and a focal point for cropping. */
+
+@layer components {
+    .photo {
+        background: var(--mist);
+        object-fit: cover;
+    }
+
+    .photo--center {
+        object-position: 50% 50%;
+    }
+
+    .photo--upper {
+        object-position: 52% 40%;
+    }
+}

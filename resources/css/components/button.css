@@ -94,11 +94,13 @@
     }
 
     /* On dark sections the link uses the sun colour, as in the design. */
-    .section--ink .text-link {
+    .section--ink .text-link,
+    .route-line--strip .text-link {
         color: var(--sun);
     }
 
-    .section--ink .text-link:hover {
+    .section--ink .text-link:hover,
+    .route-line--strip .text-link:hover {
         color: var(--on-dark);
     }
 }

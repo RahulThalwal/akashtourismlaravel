@@ -25,7 +25,7 @@
                     @foreach ($stops as $stop)
                         @if (! $loop->first)
                             <li class="route-line__leg">
-                                <span class="visually-hidden">Drive:</span> {{ \Illuminate\Support\Str::of($stop['drive'] ?? '')->replace('about ', '')->toString() }}
+                                <span class="visually-hidden">Drive:</span> {{ \Illuminate\Support\Str::of($stop['drive'] ?? '')->replace('about ', '')->replace(' to ', '–')->toString() }}
                             </li>
                         @endif
                         <li>{{ $stop['name'] }}</li>

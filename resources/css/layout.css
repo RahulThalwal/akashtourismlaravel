@@ -30,6 +30,11 @@
         margin-bottom: var(--space-6);
     }
 
+    /* A section heading with no link beside it: 32px to the content. */
+    .section__title {
+        margin-bottom: var(--space-6);
+    }
+
     .section__intro {
         max-width: 40em;
         color: var(--muted);
@@ -53,9 +58,10 @@
     }
 
     /* Cards in a row: 24px across, 32px down. */
+    /* auto-fill, so one or two cards keep their size instead of stretching across the row. */
     .card-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(256px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(256px, 100%), 1fr));
         gap: var(--space-6) var(--space-5);
     }
 

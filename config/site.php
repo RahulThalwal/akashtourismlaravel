@@ -38,8 +38,20 @@ return [
     // Shape: ['name' => '', 'role' => '', 'photo' => 'images/...', 'whatsapp' => '91...']
     'contact_person' => null,
 
-    // Short facts for the promise row. Only confirmed facts go here.
-    'promises' => [],
+    // Promises the homepage makes. Each is shown only when set to true by the owner.
+    // All are off until confirmed (Phase 2 answers left every one blank).
+    'claims' => [
+        // "Private, never a group bus. The car is yours all day." (promise row, paths)
+        'private_car_all_day' => false,
+        // "The price we quote is the price you pay." (promise row)
+        'quoted_price_is_final' => false,
+        // "Message us on WhatsApp during the trip." (promise row)
+        'whatsapp_help_during_trip' => false,
+        // "You have the name, number and car details before you land." (how it works, step 4)
+        'driver_details_before_arrival' => false,
+        // "Your local guide meets you at the gate." (what one day looks like, Taj Mahal)
+        'local_guide_at_taj' => false,
+    ],
 
     // Public pages that are built but not published until content is supplied.
     'booking_terms_published' => false,

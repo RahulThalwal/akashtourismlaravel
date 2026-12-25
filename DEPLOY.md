@@ -33,7 +33,7 @@ Never run `migrate:fresh`, `migrate:reset`, `db:wipe` or `migrate:rollback` on t
 php artisan db:seed --force
 ```
 
-Safe to run more than once: it only adds rows that are missing and never changes or removes existing ones. It adds 5 destinations, the FAQs and 7 tours. **All tours start as drafts** and stay hidden until `published_at` is set, after their details are confirmed (see `CONTENT-NEEDED.md`).
+Safe to run more than once: it only adds rows that are missing, and fills in tour photos only where none are set. It never overwrites or removes anything you have edited. It adds 5 destinations, the FAQs and 7 tours. **All tours start as drafts** and stay hidden until `published_at` is set, after their details are confirmed (see `CONTENT-NEEDED.md`).
 
 ## 4. Email: queue mode only
 

@@ -11,8 +11,8 @@
 @endphp
 
 <article {{ $attributes->class('tour-card') }}>
-    @if ($tour->card_image)
-        <img class="tour-card__image" src="{{ asset($tour->card_image) }}" alt="" width="800" height="600" loading="lazy" decoding="async">
+    @if (config('photos.'.$tour->card_image))
+        <x-photo :name="$tour->card_image" class="tour-card__image" sizes="(min-width: 1280px) 282px, (min-width: 600px) 46vw, 100vw" />
     @else
         <div class="tour-card__image" role="presentation"></div>
     @endif

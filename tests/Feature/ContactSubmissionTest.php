@@ -8,7 +8,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
-/** The two old forms (contact page and old home page) now save a lead and go to the thank-you page. */
+/** The contact page form and the homepage form save a lead and go to the thank-you page. */
 class ContactSubmissionTest extends TestCase
 {
     use RefreshDatabase;
@@ -39,15 +39,20 @@ class ContactSubmissionTest extends TestCase
         $this->assertSame('contact', Lead::sole()->type);
     }
 
-    public function test_old_home_page_form_saves_a_lead(): void
+    public function test_homepage_form_saves_a_lead(): void
     {
-        $this->get('/')->assertSee('id="jc-consent"', false);
+        $this->get('/')
+            ->assertSee('action="'.route('quote.store').'"', false)
+            ->assertSee('id="home-lead-consent"', false)
+            ->assertSee('name="website"', false);
 
         $this->from('/')
-            ->post(route('contact.submit'), [
+            ->post(route('quote.store'), [
+                'trip' => '',
+                'travel_month' => now()->addMonths(2)->format('Y-m'),
                 'name' => 'Avery Guest',
                 'email' => 'avery@example.com',
-                'message' => 'I would like to plan a trip.',
+                'message' => 'Two adults, ten days in March.',
                 'consent' => '1',
             ])
             ->assertRedirect(route('thank-you'));
@@ -55,10 +60,10 @@ class ContactSubmissionTest extends TestCase
         $this->assertSame(1, Lead::count());
     }
 
-    public function test_old_form_without_consent_goes_back_with_the_error(): void
+    public function test_homepage_form_without_consent_goes_back_with_the_error(): void
     {
         $this->from('/')
-            ->post(route('contact.submit'), [
+            ->post(route('quote.store'), [
                 'name' => 'Avery Guest',
                 'email' => 'avery@example.com',
                 'message' => 'Hello',

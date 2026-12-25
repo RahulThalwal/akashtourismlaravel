@@ -108,7 +108,7 @@ class PublicPagesTest extends TestCase
             ->assertDontSee('9459232875');
     }
 
-    public function test_old_home_page_shows_our_own_faqs_not_goa_or_kerala(): void
+    public function test_homepage_shows_our_own_faqs_not_goa_or_kerala(): void
     {
         $this->get('/')
             ->assertOk()

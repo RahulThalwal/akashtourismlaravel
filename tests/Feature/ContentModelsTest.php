@@ -23,7 +23,7 @@ class ContentModelsTest extends TestCase
 
         $this->assertSame(7, Tour::count());
         $this->assertSame(0, Tour::published()->count(), 'Tours start as drafts.');
-        $this->assertSame(11, Faq::count());
+        $this->assertSame(12, Faq::count());
         $this->assertSame(2, TourPrice::count());
     }
 

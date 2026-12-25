@@ -1,0 +1,93 @@
+/* Homepage only: promise row, two paths and "What one day looks like". */
+
+@layer pages {
+    /* Promise row: shown only for confirmed promises. */
+    .home-promises {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .home-promises__list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px 36px;
+        padding-block: 28px;
+    }
+
+    /* Two paths: from abroad, within India. */
+    .home-paths {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px 72px;
+    }
+
+    .home-paths__item {
+        display: flex;
+        flex: 1 1 320px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .home-paths__title {
+        font-size: var(--text-h2-small);
+        line-height: var(--leading-h2-small);
+    }
+
+    /* What one day looks like: intro and photo beside a timeline. */
+    .home-day {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 44px 80px;
+    }
+
+    .home-day__intro {
+        display: flex;
+        flex: 1 1 340px;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .home-day__lead {
+        max-width: 34em;
+        color: var(--line);
+    }
+
+    .home-day__photo {
+        width: 100%;
+        max-width: 480px;
+        margin-top: var(--space-2);
+        aspect-ratio: 8 / 7;
+        border-radius: var(--radius-card);
+    }
+
+    .home-day__timeline {
+        display: flex;
+        flex: 1 1 380px;
+        flex-direction: column;
+    }
+
+    .home-day__timeline li {
+        display: flex;
+        gap: 22px;
+    }
+
+    .home-day__time {
+        flex: 0 0 76px;
+        padding-top: 1px;
+        color: var(--sun);
+        font-weight: 600;
+    }
+
+    .home-day__event {
+        padding: 0 0 30px 22px;
+        border-left: 3px solid var(--brand);
+    }
+
+    .home-day__timeline li:last-child .home-day__event {
+        padding-bottom: 0;
+    }
+
+    .home-day__event p {
+        color: var(--line);
+    }
+}
