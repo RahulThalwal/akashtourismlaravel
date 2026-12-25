@@ -163,7 +163,7 @@
                     </section>
                 @endif
 
-                @if ($tour->prices->isNotEmpty())
+                @if ($tour->confirmedPrices()->isNotEmpty())
                     <section class="tour-block" aria-labelledby="prices-title">
                         <h2 class="tour-block__title" id="prices-title">Prices</h2>
                         <div class="tour-table">
@@ -173,7 +173,7 @@
                                     <tr><th scope="col">Hotels</th><th scope="col">Group size</th><th scope="col">Per person</th></tr>
                                 </thead>
                                 <tbody>
-                                    @foreach ($tour->prices->sortBy('price_per_person') as $row)
+                                    @foreach ($tour->confirmedPrices()->sortBy('price_per_person') as $row)
                                         <tr>
                                             <td>{{ \App\Models\TourPrice::HOTEL_LEVELS[$row->hotel_level] ?? 'Any' }}</td>
                                             <td>{{ $row->group_size ? $row->group_size.' people' : 'Any' }}</td>

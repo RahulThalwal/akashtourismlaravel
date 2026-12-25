@@ -5,6 +5,7 @@
     variant="inline": the stop names in one orange line (tour cards).
     variant="strip":  the dark band with a line and the drive time between stops.
                       Add `animate` for the short draw (homepage hero only).
+                      With four or more stops it becomes a short vertical list on phones.
 --}}
 @props([
     'stops' => [],
@@ -19,7 +20,7 @@
 
 @if ($stops->isNotEmpty())
     @if ($variant === 'strip')
-        <div {{ $attributes->class(['route-line', 'route-line--strip', 'route-line--animate' => $animate]) }}>
+        <div {{ $attributes->class(['route-line', 'route-line--strip', 'route-line--long' => $stops->count() >= 4, 'route-line--animate' => $animate]) }}>
             <div class="container route-line__inner">
                 <ol class="route-line__stops" aria-label="{{ $label }}, with drive times">
                     @foreach ($stops as $stop)

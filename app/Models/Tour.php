@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Route;
 
 class Tour extends Model
@@ -15,7 +16,7 @@ class Tour extends Model
 
     protected $fillable = [
         'slug', 'name', 'short_name', 'summary', 'days', 'nights', 'start_city', 'end_city', 'pace',
-        'best_months', 'best_for', 'region', 'interests', 'route', 'highlights', 'inclusions',
+        'best_months', 'best_for', 'card_line', 'region', 'interests', 'route', 'highlights', 'inclusions',
         'exclusions', 'gallery', 'hero_image', 'card_image', 'price_basis', 'itinerary_is_draft',
         'seo_title', 'seo_description', 'sort_order', 'is_featured', 'published_at',
     ];
@@ -94,12 +95,18 @@ class Tour extends Model
         return $days.' / '.trans_choice('{1} :count night|[2,*] :count nights', $this->nights, ['count' => $this->nights]);
     }
 
-    /** The lowest per-person price in the given currency, or null for "Price on request". */
-    public function fromPrice(string $currency = 'INR'): ?TourPrice
+    /** Prices the owner has confirmed. A price that needs confirmation is never shown. */
+    public function confirmedPrices(): Collection
     {
         $prices = $this->relationLoaded('prices') ? $this->prices : $this->prices()->get();
 
-        return $prices->where('currency', $currency)->sortBy('price_per_person')->first();
+        return $prices->reject(fn (TourPrice $price) => $price->needs_confirmation)->values();
+    }
+
+    /** The lowest confirmed per-person price in the given currency, or null for "Price on request". */
+    public function fromPrice(string $currency = 'INR'): ?TourPrice
+    {
+        return $this->confirmedPrices()->where('currency', $currency)->sortBy('price_per_person')->first();
     }
 
     /** Stop names on the route, for example ["Delhi", "Agra", "Jaipur"]. */

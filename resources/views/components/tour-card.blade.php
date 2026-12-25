@@ -1,6 +1,6 @@
 {{--
     <x-tour-card :tour="$tour" />
-    Photo, name, route, "Best for", then length and price. The whole card is one link.
+    Photo, name, route, "Best for" and one short factual line, then length and price. The whole card is one link.
     Shows "Price on request" when there is no confirmed price.
 --}}
 @props(['tour', 'headingLevel' => 3])
@@ -23,8 +23,11 @@
 
     <x-route-line :stops="$tour->route" />
 
-    @if ($tour->best_for)
-        <p class="tour-card__best-for">Best for {{ $tour->best_for }}.</p>
+    @if ($tour->best_for || $tour->card_line)
+        <p class="tour-card__best-for">
+            @if ($tour->best_for)Best for {{ $tour->best_for }}.@endif
+            {{ $tour->card_line }}
+        </p>
     @endif
 
     <p class="tour-card__facts">

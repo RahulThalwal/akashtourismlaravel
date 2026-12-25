@@ -11,7 +11,7 @@ use Illuminate\Database\Seeder;
  * with a draft itinerary, until the owner approves it. See CONTENT-NEEDED.md.
  *
  * Safe to run again: it only creates tours, days and prices that are missing, and only
- * fills photo fields that are still empty. It never overwrites edits.
+ * fills photo and card-line fields that are still empty. It never overwrites edits.
  */
 class TourSeeder extends Seeder
 {
@@ -30,8 +30,8 @@ class TourSeeder extends Seeder
                 $data + ['sort_order' => $order + 1, 'itinerary_is_draft' => true, 'published_at' => null],
             );
 
-            // Photos were added after the first release of this seeder: fill them in where empty.
-            foreach (['card_image', 'gallery'] as $field) {
+            // Photos and card lines were added after the first release of this seeder: fill them in where empty.
+            foreach (['card_image', 'gallery', 'card_line'] as $field) {
                 if (blank($tour->{$field}) && filled($data[$field] ?? null)) {
                     $tour->{$field} = $data[$field];
                 }
@@ -68,6 +68,7 @@ class TourSeeder extends Seeder
         return [
             [
                 'slug' => 'golden-triangle-tour',
+                'card_line' => 'The Taj Mahal at sunrise, Agra Fort, and the forts and bazaars of Jaipur.',
                 'name' => 'Golden Triangle tour',
                 'short_name' => 'Golden Triangle',
                 'summary' => 'Delhi, Agra and Jaipur in six days, with your own car and driver.',
@@ -118,6 +119,7 @@ class TourSeeder extends Seeder
             ],
             [
                 'slug' => 'taj-mahal-day-trip-from-delhi',
+                'card_line' => 'Early pickup at your Delhi hotel, back the same evening.',
                 'card_image' => 'taj-day',
                 'name' => 'Taj Mahal day trip from Delhi',
                 'short_name' => 'Taj Mahal day trip',
@@ -156,6 +158,7 @@ class TourSeeder extends Seeder
             ],
             [
                 'slug' => 'rajasthan-private-tour',
+                'card_line' => 'A night at a desert camp near Jaisalmer and two days by Lake Pichola in Udaipur.',
                 'card_image' => 'jaisalmer',
                 'name' => 'Rajasthan private tour',
                 'short_name' => 'Rajasthan',
@@ -207,6 +210,7 @@ class TourSeeder extends Seeder
             ],
             [
                 'slug' => 'golden-triangle-ranthambore',
+                'card_line' => 'Two jeep safaris in Ranthambore National Park between Agra and Jaipur.',
                 'name' => 'Golden Triangle with Ranthambore',
                 'short_name' => 'Golden Triangle with Ranthambore',
                 'summary' => 'Delhi, Agra and Jaipur, with two safaris in Ranthambore National Park between them.',
@@ -255,6 +259,7 @@ class TourSeeder extends Seeder
             ],
             [
                 'slug' => 'golden-triangle-varanasi',
+                'card_line' => 'A short flight from Jaipur for the evening aarti and a sunrise boat on the Ganges.',
                 'name' => 'Golden Triangle with Varanasi',
                 'short_name' => 'Golden Triangle with Varanasi',
                 'summary' => 'Delhi, Agra and Jaipur by road, then a short flight to Varanasi on the Ganges.',
@@ -304,6 +309,7 @@ class TourSeeder extends Seeder
             ],
             [
                 'slug' => 'himachal-tour-package',
+                'card_line' => 'Shimla and Manali, with the road through the Kullu valley between them.',
                 'card_image' => 'manali',
                 'name' => 'Himachal tour package',
                 'short_name' => 'Himachal',
@@ -344,14 +350,16 @@ class TourSeeder extends Seeder
                     ['title' => 'Manali and Solang Valley', 'description' => 'Hadimba Temple and Old Manali, then Solang Valley.', 'overnight' => 'Manali'],
                     ['title' => 'Drive to Chandigarh', 'description' => 'The drive back down to Chandigarh for your onward travel.', 'drive_time' => 'about 8 h'],
                 ],
-                // Same length as the old "Himachal, slowly" package. Waiting for owner confirmation.
+                // Same length as the old "Himachal, slowly" package, but that card names no places.
+                // Hidden ("Price on request") until the owner confirms it is this route.
                 'prices' => [
-                    ['price_per_person' => 31500, 'currency' => 'INR', 'source' => 'Old services page: Himachal, 5 days / 4 nights'],
+                    ['price_per_person' => 31500, 'currency' => 'INR', 'source' => 'Old services page: Himachal, 5 days / 4 nights', 'needs_confirmation' => true],
                 ],
                 'destinations' => ['himachal-pradesh'],
             ],
             [
                 'slug' => 'kashmir-tour-package',
+                'card_line' => 'A night on a houseboat on Dal Lake and a day trip to Gulmarg.',
                 'name' => 'Kashmir tour package',
                 'short_name' => 'Kashmir',
                 'summary' => 'Dal Lake, a night on a houseboat and a day in Gulmarg, in four days from Srinagar.',

@@ -32,7 +32,11 @@ class ContentModelsTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $this->assertSame('₹28,900', Tour::where('slug', 'kashmir-tour-package')->first()->fromPrice()->formatted());
-        $this->assertSame('₹31,500', Tour::where('slug', 'himachal-tour-package')->first()->fromPrice()->formatted());
+        // Himachal's old price is kept but held back until the owner confirms the route.
+        $himachal = Tour::where('slug', 'himachal-tour-package')->first();
+        $this->assertNull($himachal->fromPrice());
+        $this->assertTrue($himachal->prices()->sole()->needs_confirmation);
+        $this->assertSame(31500, $himachal->prices()->sole()->price_per_person);
         $this->assertNull(Tour::where('slug', 'golden-triangle-tour')->first()->fromPrice());
         $this->assertNull(Tour::where('slug', 'rajasthan-private-tour')->first()->fromPrice());
         $this->assertSame('INR', TourPrice::first()->currency);

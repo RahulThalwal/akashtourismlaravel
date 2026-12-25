@@ -15,7 +15,7 @@ class TourPrice extends Model
     ];
 
     protected $fillable = [
-        'tour_id', 'hotel_level', 'group_size', 'price_per_person', 'currency', 'basis', 'source',
+        'tour_id', 'hotel_level', 'group_size', 'price_per_person', 'currency', 'basis', 'source', 'needs_confirmation',
     ];
 
     protected function casts(): array
@@ -23,6 +23,7 @@ class TourPrice extends Model
         return [
             'group_size' => 'integer',
             'price_per_person' => 'integer',
+            'needs_confirmation' => 'boolean',
         ];
     }
 

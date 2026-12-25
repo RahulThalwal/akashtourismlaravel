@@ -134,13 +134,48 @@ class HomeAndTourPagesTest extends TestCase
 
     public function test_confirmed_prices_show_in_a_table(): void
     {
+        $this->publish('kashmir-tour-package');
+
+        $this->get(route('tours.show', 'kashmir-tour-package'))
+            ->assertOk()
+            ->assertSee('From ₹28,900 per person')
+            ->assertSee('id="prices-title"', false)
+            ->assertSee('<table>', false);
+    }
+
+    public function test_an_unconfirmed_price_shows_price_on_request_everywhere(): void
+    {
         $this->publish('himachal-tour-package');
 
         $this->get(route('tours.show', 'himachal-tour-package'))
             ->assertOk()
-            ->assertSee('From ₹31,500 per person')
-            ->assertSee('id="prices-title"', false)
-            ->assertSee('<table>', false);
+            ->assertSee('Price on request')
+            ->assertDontSee('31,500')
+            ->assertDontSee('id="prices-title"', false);
+
+        $this->get('/')
+            ->assertSee('Himachal')
+            ->assertDontSee('31,500');
+    }
+
+    public function test_tour_cards_carry_one_short_factual_line(): void
+    {
+        $this->publish('golden-triangle-tour');
+
+        $this->get('/')
+            ->assertSee('Best for a first trip to India.')
+            ->assertSee('The Taj Mahal at sunrise, Agra Fort, and the forts and bazaars of Jaipur.');
+    }
+
+    public function test_routes_with_four_or_more_stops_become_a_list_on_phones(): void
+    {
+        $this->publish('golden-triangle-tour');
+
+        // Delhi, Agra, Jaipur, Delhi: four stops.
+        $this->get(route('tours.show', 'golden-triangle-tour'))->assertSee('route-line--long', false);
+
+        // The homepage strip has three stops and stays a line.
+        $this->get('/')->assertSee('route-line--strip', false)->assertDontSee('route-line--long', false);
     }
 
     public function test_draft_and_unknown_tours_return_404(): void

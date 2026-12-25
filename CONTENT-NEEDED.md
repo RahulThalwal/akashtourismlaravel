@@ -51,21 +51,27 @@ These are in the `faqs` table with `needs_confirmation` set. They are hidden in 
 
 ## Tours: draft itineraries for approval
 
-All seven tours are seeded as drafts (not published) with draft day-by-day plans. Please check
-the route, drive times, sights and inclusions of each, then they can be published.
+All seven tours are seeded as drafts with draft day-by-day plans (only the Golden Triangle is
+published, on local previews). Drive hours are door to door, without stops. Tick a tour once its
+route, days and inclusions are right.
 
-- [ ] Golden Triangle, 6 days / 5 nights (plan from REDESIGN.md)
-- [ ] Taj Mahal day trip from Delhi, 1 day
-- [ ] Rajasthan, 10 days / 9 nights (plan from REDESIGN.md)
-- [ ] Golden Triangle with Ranthambore, 8 days / 7 nights (proposed)
-- [ ] Golden Triangle with Varanasi, 8 days / 7 nights (proposed; Jaipur to Varanasi and Varanasi to Delhi by air)
-- [ ] Himachal, 5 days / 4 nights, Chandigarh to Shimla and Manali (proposed)
-- [ ] Kashmir, 4 days / 3 nights from Srinagar, with Gulmarg (proposed)
+| Tour | Days | Route, with drive hours | Doubtful |
+| --- | --- | --- | --- |
+| [ ] Golden Triangle | 6 days / 5 nights | Delhi, 4 h Agra, 5 h Jaipur, 5–6 h Delhi | Day 4 is long: Taj at sunrise, then 5 h to Jaipur with Fatehpur Sikri. Day 6 drives 5–6 h before the flight, so only evening flights work. Taj closed Fridays: the order depends on arrival day. "Airport pickup and drop" is an inclusion to confirm. |
+| [ ] Taj Mahal day trip | 1 day | Delhi, 4 h Agra, 4 h Delhi | About 8 h in the car in one day. Pickup time not confirmed. Not possible on Fridays. |
+| [ ] Rajasthan | 10 days / 9 nights | Delhi, 5 h Jaipur, 6 h Jodhpur, 5 h Jaisalmer, 9 h Udaipur | Day 7 (Jaisalmer to Udaipur, about 9 h) is very long; a night in Jodhpur or Ranakpur would split it. No night in Delhi. Ends in Udaipur, so guests need a flight or train out. Desert camp night to confirm. |
+| [ ] Golden Triangle with Ranthambore | 8 days / 7 nights | Delhi, 4 h Agra, 6 h Ranthambore, 4 h Jaipur, 5–6 h Delhi | Day 4: Taj at sunrise, then 6 h. Safari permits must be booked well ahead, and the main park zones close in the monsoon (about July to September): check dates. |
+| [ ] Golden Triangle with Varanasi | 8 days / 7 nights | Delhi, 4 h Agra, 5 h Jaipur, flight Varanasi, flight Delhi | Direct Jaipur to Varanasi flights are few and may need a change. "Car and local guide in Varanasi" is listed as included: confirm the guide. Flights are excluded: say who books them. |
+| [ ] Himachal | 5 days / 4 nights | Chandigarh, 3–4 h Shimla, 7–8 h Manali, 8 h Chandigarh | Two of five days are long mountain drives. Snow can close roads near Manali and Solang in winter. Price held back (see Prices). |
+| [ ] Kashmir | 4 days / 3 nights | Srinagar, 1.5 h Gulmarg, 1.5 h Srinagar | Gondola tickets sell out: who books them? "Airport pickup and drop in Srinagar" to confirm. |
 
 ## Prices
 
 Only two old prices were carried over, because only these match an old package of the same length.
 Both need confirming, with what the price covers (hotel level, number of people sharing).
+
+The Himachal price is stored with `needs_confirmation` set, so the site shows "Price on request"
+everywhere until you confirm it. To show it, clear that flag on the price in `tour_prices`.
 
 | Tour | Price | Source |
 | --- | --- | --- |
@@ -90,9 +96,43 @@ homepage hero is only 1217px wide and looks soft on large screens.
   - `jaisalmer`: https://unsplash.com/photos/a-view-of-a-city-from-a-hill-top-ZITclJkZQc0
   - `manali`: https://unsplash.com/photos/snow-capped-mountains-behind-pine-trees-under-a-blue-sky-Tv3Vr1ikRyU
   - `taj-gate`: https://unsplash.com/photos/woman-in-white-and-pink-dress-standing-on-red-and-white-concrete-building-during-daytime-_Qtgj2nXqyY
-- [ ] Golden Triangle day photos: the brief asks for a photo on every second day. Day 4 uses
-  `hero`. Still needed: Old Delhi or Humayun's Tomb (day 2) and a Jaipur sight other than Hawa
-  Mahal, such as Amber Fort (day 6 or 5), landscape, at least 1200px wide.
+- [ ] Golden Triangle day photos (a photo on every second day; day 4 already uses `hero`).
+  All candidates below were checked on their Unsplash page: each says "Free to use under the
+  Unsplash License" (not Unsplash+), and the location shown on the page is quoted. Orientation
+  and size are not shown on the pages: check them when downloading (landscape, at least 1200px).
+  Pick one Delhi and one Jaipur photo:
+
+  Delhi (day 2, Old and New Delhi):
+  - Chandni Chowk market, by Zoshua Colah. Location: "Chandni Chowk, Delhi, India".
+    https://unsplash.com/photos/busy-street-market-with-many-people-and-stalls-rCePgT0X9vc
+  - Street food stall (choley-kulchey) in Chandni Chowk, by Brijender Dua. Location:
+    "Chandni Chowk, New Delhi, Delhi, India".
+    https://unsplash.com/photos/a-group-of-people-cooking-in-a-kitchen-JZg6JVZW0DE
+  - Jama Masjid, by Mayur Sable. Location: "Jama Masjid, Chandni Chowk, New Delhi, Delhi, India".
+    https://unsplash.com/photos/HeRVEJWOgo4
+  - Humayun's Tomb, by Aamir Ahmad. Location: "Humayun's Tomb, Nizamuddin, Nizamuddin East,
+    New Delhi, Delhi, India".
+    https://unsplash.com/photos/a-large-building-sitting-on-top-of-a-dirt-road-7cY25VIvq7k
+  - Humayun's Tomb entrance, by Zoshua Colah. Location: "Humayun's Tomb, Mathura Road,
+    Nizamuddin, Nizamuddin East, New Delhi, Delhi, India".
+    https://unsplash.com/photos/intricate-red-sandstone-archway-of-an-indian-monument-StvJdf9321I
+
+  Jaipur (day 5, Amber Fort and the old city):
+  - Amer Fort across the water, by Prashant Bamnawat. Location: "Amer Fort, Devisinghpura,
+    Amer, Jaipur, Rajasthan, India".
+    https://unsplash.com/photos/a-large-body-of-water-with-buildings-on-top-of-it-1aU12W8kcu0
+  - Amber Fort, by Vijay Solanki. Location: "Amber Fort, Amer, India".
+    https://unsplash.com/photos/a-bird-flying-over-a-fence-baSmXB2YFew
+  - Sheesh Mahal garden at Amer, by Nikunj Mundra. Location: "Amber Fort, Amer, India".
+    https://unsplash.com/photos/a-large-building-with-a-fountain-in-the-middle-of-it-gyveQB-LU7w
+  - Painted facade at Amer, by Annie Spratt. Location: "Amber Palace, Jaipur, India".
+    https://unsplash.com/photos/structure-under-clear-sky-w3CyGs-keEM
+  - City Palace doorway, by Johan Mouchet. Location: "The City Palace, Gangori Bazaar,
+    J.D.A. Market, Pink City, Jaipur, Rajasthan, India".
+    https://unsplash.com/photos/a-large-wooden-door-in-a-colorful-building-b2TXfsby-rg
+
+  Rejected: a "City Palace" door that the page places in Udaipur (y4jrjaWH1BE), and a City
+  Palace photo with no location on its page (UIm5UdiKKKU).
 - [ ] Card photos for Golden Triangle with Ranthambore, Golden Triangle with Varanasi and Kashmir
   (4:3, at least 1200px wide). Better still: photos of your own drivers, cars and guests (with
   permission), which the brief prefers to empty monuments.
