@@ -2,6 +2,20 @@
 
 return [
 
+    'delhi-food-trail' => [
+        'title' => 'A plate-by-plate guide to Delhi',
+        'category' => 'Food & culture',
+        'location' => 'Delhi, India',
+        'read_time' => '6 min read',
+        'date' => '12 September 2024',
+        'image' => 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1400&q=85',
+        'intro' => 'Delhi is best understood one bite at a time. Follow the smoke, the spice, and the stories around every shared table.',
+        'body' => [
+            'Start early in Old Delhi, when the lanes are still cool and the first kettles of chai are beginning to sing. The city wakes in layers: bread in the tandoor, cardamom in the air, and a thousand small conversations spilling into the street.',
+            'By afternoon, make room for a slower meal. Delhi rewards curiosity, so leave the itinerary loose enough for a shopkeeper’s recommendation or a turn down a lane you did not plan to take.',
+        ],
+    ],
+
     'agra-beyond-taj' => [
         'title' => 'Agra beyond the Taj Mahal',
         'category' => 'Heritage',

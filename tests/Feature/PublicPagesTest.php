@@ -29,6 +29,7 @@ class PublicPagesTest extends TestCase
             'privacy' => ['/privacy'],
             'blog' => ['/blog'],
             'blog post' => ['/blog/agra-beyond-taj'],
+            'restored delhi food trail post' => ['/blog/delhi-food-trail'],
             'delhi' => ['/delhi'],
             'agra' => ['/agra'],
             'rajasthan' => ['/rajasthan-tour'],
