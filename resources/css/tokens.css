@@ -11,7 +11,6 @@
     font-weight: 600 700;
     font-display: swap;
     src: url('/fonts/anek-latin-var-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -20,7 +19,6 @@
     font-weight: 400;
     font-display: swap;
     src: url('/fonts/mukta-400-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -29,7 +27,6 @@
     font-weight: 500;
     font-display: swap;
     src: url('/fonts/mukta-500-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -38,7 +35,6 @@
     font-weight: 600;
     font-display: swap;
     src: url('/fonts/mukta-600-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
@@ -58,7 +54,10 @@
     --whatsapp-hover: #08632f;
     --error: #b3261e;
     --on-dark: #ffffff;
-    --line-on-dark: #34494d;
+    /* Footer only (REDESIGN.md, "Footer colours"). */
+    --sand: #f8eedd;
+    --sand-text: #5b4f3f;
+    --sand-line: #e6d6bb;
     --shadow-menu: 0 8px 24px rgb(19 42 46 / 0.1);
     --shadow-card: 0 14px 34px rgb(19 42 46 / 0.15);
     --shadow-raised: 0 14px 40px rgb(19 42 46 / 0.18);

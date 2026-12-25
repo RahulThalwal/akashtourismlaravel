@@ -377,10 +377,17 @@
     }
 
     /* Footer: brand, Tours, Destinations, Company and Contact us, then the copyright line. */
+    /* Sand background, orange top rule; text 6.9:1 and links on hover 4.7:1 against the sand. */
     .site-footer {
         padding-block: 60px 28px;
-        background: var(--ink);
-        color: var(--line);
+        border-top: 4px solid var(--brand);
+        background: var(--sand);
+        color: var(--sand-text);
+    }
+
+    /* The brand orange is under 3:1 on sand, so focus uses the action colour here. */
+    .site-footer :focus-visible {
+        outline-color: var(--action);
     }
 
     .site-footer__grid {
@@ -397,7 +404,7 @@
     .site-footer__brand .site-footer__name {
         display: block;
         margin-bottom: var(--space-2);
-        color: var(--on-dark);
+        color: var(--ink);
         font-family: var(--font-heading);
         font-size: var(--text-logo);
         font-weight: 700;
@@ -407,7 +414,7 @@
 
     .site-footer__heading {
         margin-bottom: var(--space-2);
-        color: var(--on-dark);
+        color: var(--ink);
         font-family: var(--font-body);
         font-size: var(--text-body);
         font-weight: 600;
@@ -424,14 +431,14 @@
     }
 
     .site-footer a:hover {
-        color: var(--on-dark);
+        color: var(--action);
         text-decoration: underline;
     }
 
     .site-footer__bottom {
         margin-top: 40px;
         padding-top: 20px;
-        border-top: 1px solid var(--line-on-dark);
+        border-top: 1px solid var(--sand-line);
         font-size: 15px;
     }
 
