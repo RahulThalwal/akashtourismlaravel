@@ -3,8 +3,10 @@
     <div class="container">
         <div class="site-footer__grid">
             <div class="site-footer__brand">
-                <a class="site-footer__name" href="{{ route('home') }}">{{ config('site.name') }}</a>
-                <p>Private tours across North India</p>
+                <a class="site-footer__name" href="{{ route('home') }}">
+                    <img src="{{ asset('images/icon.png') }}" alt="{{ config('site.name') }}" width="140" height="140">
+                </a>
+                <p>{{ config('site.tagline') }}</p>
             </div>
 
             @if ($navTours->isNotEmpty() || $toursIndexUrl)

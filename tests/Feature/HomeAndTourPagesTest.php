@@ -41,7 +41,8 @@ class HomeAndTourPagesTest extends TestCase
 
         $response = $this->get('/')
             ->assertOk()
-            ->assertSee('Private North India tours, with your own car and driver')
+            ->assertSee('Discover North India at Your Own Pace, with Journeys Made Just for You.')
+            ->assertSee('<p>'.config('site.tagline').'</p>', false)
             ->assertSee('Popular private tours')
             ->assertSee('Start a quote')
             ->assertSee('Where do you want to go?')

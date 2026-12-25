@@ -32,6 +32,15 @@ class ContentPagesTest extends TestCase
         }
     }
 
+    public function test_header_and_footer_show_the_brand_logo(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertSame(2, substr_count($html, '<img src="'.asset('images/icon.png').'"'));
+        $this->assertStringContainsString('class="site-header__logo"', $html);
+        $this->assertStringContainsString('class="site-footer__name"', $html);
+    }
+
     public function test_the_airport_page_redirects_to_tours(): void
     {
         $this->get('/airport-pickup-drop-service')->assertStatus(301)->assertRedirect('/tours');

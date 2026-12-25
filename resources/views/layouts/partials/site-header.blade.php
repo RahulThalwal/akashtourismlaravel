@@ -7,7 +7,9 @@
 --}}
 <header class="site-header" data-site-header>
     <div class="container site-header__inner">
-        <a class="site-header__logo" href="{{ route('home') }}">{{ config('site.name') }}</a>
+        <a class="site-header__logo" href="{{ route('home') }}">
+            <img src="{{ asset('images/icon.png') }}" alt="{{ config('site.name') }}" width="72" height="72">
+        </a>
 
         <a class="site-header__phone" href="tel:{{ config('site.phone') }}" data-track="call_click">{{ config('site.phone_display') }}</a>
         <span class="site-header__cta"><x-button :href="route('quote.create')">Get a quote</x-button></span>

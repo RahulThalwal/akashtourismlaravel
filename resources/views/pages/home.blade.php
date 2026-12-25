@@ -8,7 +8,7 @@
 --}}
 
 @section('seo')
-    <x-seo title="Private North India tours with your own car and driver"
+    <x-seo title="Discover North India at Your Own Pace, with Journeys Made Just for You."
         description="Private tours of Delhi, Agra, Jaipur, Rajasthan, Himachal and Kashmir. Tell us your dates and we plan the route and hotels around you." />
 @endsection
 
@@ -16,7 +16,7 @@
     <section class="home-hero" aria-labelledby="page-title">
         <x-photo :name="$heroPhoto" class="home-hero__photo" priority />
         <div class="container home-hero__inner">
-            <h1 class="home-hero__title" id="page-title">Private North India tours, with your own car and driver</h1>
+            <h1 class="home-hero__title" id="page-title">Discover North India at Your Own Pace, with Journeys Made Just for You.</h1>
             <p class="home-hero__lead">Delhi, Agra, Jaipur, Rajasthan and the Himalaya, planned around your dates.</p>
             <div class="home-hero__actions">
                 @if ($tours->isNotEmpty())

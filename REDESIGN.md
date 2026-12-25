@@ -422,7 +422,7 @@ Rules:
 ## 8. Page specifications
 
 ### Home
-1. **Hero.** H1: "Private North India tours, with your own car and driver". One line of support text. Primary "Get my quote", secondary "See tours". Large photo with the Delhi, Agra, Jaipur route line. The offer must be readable without scrolling on a 390 x 844 phone.
+1. **Hero.** H1: "Discover North India at Your Own Pace, with Journeys Made Just for You." One line of support text. Primary "Get my quote", secondary "See tours". Large photo with the Delhi, Agra, Jaipur route line. The offer must be readable without scrolling on a 390 x 844 phone.
 2. **Promise row.** Three or four short facts I have confirmed. Hide any that are unconfirmed.
 3. **Popular tours.** Three or four tour cards.
 4. **Two paths.** "Visiting India from abroad" and "Travelling within India".

@@ -17,7 +17,7 @@ return [
 
     'name' => env('SITE_NAME', 'Akash Journey'),
 
-    'tagline' => 'Private North India tours with your own car and driver',
+    'tagline' => 'Discover North India at Your Own Pace, with Journeys Made Just for You.',
 
     'email' => env('SITE_EMAIL', 'info@akashjourney.com'),
 
