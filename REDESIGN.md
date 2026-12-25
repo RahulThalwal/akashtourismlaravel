@@ -25,7 +25,7 @@ Work in phases and stop where marked. Do not redesign everything in one pass.
 4. Give a short plan with the files you will add, change and delete. Ask me about anything that blocks you, then wait for my approval.
 
 **Phase 1: foundation.** Contact config, design tokens, layout, header, footer, buttons, cards, form component, enquiry storage.
-**Phase 2: homepage and the Golden Triangle tour page, then STOP** so I can approve the look on desktop and mobile.
+**Phase 2: homepage and the Golden Triangle tour page (see "Layout of each page type"), then STOP** so I can approve the look on desktop and mobile.
 **Phase 3:** all other pages.
 **Phase 4:** SEO, performance, accessibility, tests and final check.
 
@@ -36,6 +36,24 @@ Rules for all phases:
 - Keep the current stack. Ask before adding any package or JavaScript framework.
 - Keep existing URLs working. If a URL must change, add a 301 redirect.
 - Follow the naming and folder patterns already in the project.
+
+### Decisions already made
+
+These answer the Phase 0 questions. Where they differ from another line in this file, follow these.
+
+- `dev` deploys to production. Do all redesign work in `redesign`. Never commit it to `dev`, and never push or merge without asking.
+- Remove Tailwind and axios. Remove dark mode.
+- Migrations must work on MySQL and SQLite. A config setting must allow mail without a queue worker.
+- Admin: Filament, latest stable version that supports our Laravel and PHP. Build it after Phase 2 is approved. Named admin users only.
+- Prices in INR only for now, with a currency column in `tour_prices`. Do not build the currency switch yet.
+- Off-topic posts stay on `/blog` but are not featured elsewhere.
+- `leads` also has a nullable `destination_id`.
+- Remove the Goa, Kerala and Andaman FAQs and their structured data.
+- Do not use `DSC_2298.jpeg` until I confirm who owns it.
+- Rebuild and commit `public/build` at the end of each phase.
+- Restore the `/blog/delhi-food-trail` post from git history. Check it for wrong links and unproven claims.
+- New migrations are approved, including tours, destinations, prices, FAQs and leads. Never run `migrate:fresh` or `db:wipe`.
+- The old CSS (`legacy.css`) may stay only until its pages are rebuilt. None may load at the end of Phase 4.
 
 ## 3. Content honesty
 
@@ -95,6 +113,7 @@ The gap to own: none of these combine a calm, modern, fast mobile page with upfr
 | `--paper` | #ffffff | Page background |
 | `--mist` | #eef3f1 | Alternate sections |
 | `--line` | #d5dfdc | Borders |
+| `--field-border` | #7f9390 | Borders of inputs and outline buttons |
 | `--brand` | #e7623a | Route line, icons, large accents. Not behind small white text (3.4:1) |
 | `--action` | #b9421d | Buttons and links; white text on it passes AA (5.4:1) |
 | `--sun` | #f2b84b | Small highlights on dark areas only |
@@ -104,7 +123,7 @@ Move away from the cream background. Let white space and photographs set the moo
 
 **Type**
 - Headings: Anek Latin, 600 to 700, tight line height (1.05 to 1.15). It comes from an Indian type foundry and stays readable at small sizes.
-- Body: Mukta, 400 and 500, 17 to 18px, line height 1.6.
+- Body: Mukta, 400, 500 and 600 (600 for labels, buttons and links), 18px, line height 1.6.
 - Two families only. Self-host as WOFF2 with `font-display: swap`. No monospace, no italic coloured word inside headings, no letter-spaced uppercase label above every section.
 - Sentence case everywhere.
 
@@ -115,7 +134,7 @@ Move away from the cream background. Let white space and photographs set the moo
 - Light borders instead of heavy shadows. No glass effects, gradients behind text, floating blobs or number labels such as 01, 02, 03 unless the content is a real sequence.
 - Icons: one simple line set, only where they aid scanning. No emoji.
 - Motion: a short route line draw in the hero, and gentle hover states. Nothing else. Respect `prefers-reduced-motion`.
-- Dark mode: remove the toggle unless you can support it fully on every page. Ask me in Phase 0.
+- Dark mode: remove the toggle and its styles.
 
 **Photography**
 - Prefer people, drivers, cars, roads, hotel rooms and food over empty monuments.
@@ -126,6 +145,89 @@ Move away from the cream background. Let white space and photographs set the moo
 - Plain, specific and warm. Short sentences. Name places, hours and what happens next.
 - Avoid: "curated", "unforgettable", "hidden gems", "seamless", "bespoke", "embark".
 - Buttons say what happens: "Get my quote", "Ask on WhatsApp", "See the day-by-day plan".
+
+### Approved homepage design
+
+The main reference is `design/home.html`, a working page with the exact sizes, colours, spacing and text. `design/home-desktop.png` (1440px) and `design/home-phone.png` (390px) show the same page. Rebuild it with our Blade components, tokens and CSS files. Do not copy its inline styles, and never serve the `design/` folder publicly. Match its layout, spacing, type and section order, and use the same style for every other page. If a file is missing, ask me for it. If the design and this text differ on looks, follow the design. On facts, links, accessibility and form fields, follow this text.
+
+Starting photos, all under the Unsplash License. The files now in `design/photos/` are small previews: fine for local work, but replace them with full-size downloads from these links before launch. List that in `CONTENT-NEEDED.md`. Convert them to WebP in several sizes and record the links there too.
+
+| Use | Shows | Source |
+| --- | --- | --- |
+| Home hero (`hero.jpg`) | Taj Mahal in morning mist | https://unsplash.com/photos/taj-mahal-monument-emerges-from-morning-mist-fU_RObkfzSs |
+| Golden Triangle (`jaipur.jpg`) | Hawa Mahal, Jaipur | https://unsplash.com/photos/men-riding-decorated-horses-past-hawa-mahal-6rDbvXzIVpQ |
+| Taj Mahal day trip (`taj-day.jpg`) | Taj Mahal and pool | https://unsplash.com/photos/reflections-of-white-mosque-on-water-DDiLYt_F88w |
+| Rajasthan (`jaisalmer.jpg`) | Jaisalmer Fort | https://unsplash.com/photos/a-view-of-a-city-from-a-hill-top-ZITclJkZQc0 |
+| Himachal (`manali.jpg`) | Mountains near Manali | https://unsplash.com/photos/snow-capped-mountains-behind-pine-trees-under-a-blue-sky-Tv3Vr1ikRyU |
+| What one day looks like (`taj-gate.jpg`) | Taj Mahal through the red arch | https://unsplash.com/photos/woman-in-white-and-pink-dress-standing-on-red-and-white-concrete-building-during-daytime-_Qtgj2nXqyY |
+
+The people in these photos are not our guests or staff. Never say or suggest that they are.
+
+### Visual specification
+
+These values come from the approved homepage. Use them on every page so the whole site looks like one design.
+
+**Type sizes** (phone to desktop)
+
+| Element | Size | Weight and line height |
+| --- | --- | --- |
+| Home H1 | `clamp(40px, 5.6vw, 72px)` | 700, 1.02 |
+| Inner page H1 | `clamp(36px, 4.6vw, 60px)` | 700, 1.05 |
+| H2 | `clamp(32px, 3.6vw, 46px)` | 700, 1.1 |
+| Smaller H2, for paired sections | `clamp(28px, 3vw, 38px)` | 700, 1.12 |
+| Card title | 25px | 600, 1.15 |
+| Step, day and list title | 22px | 600, 1.25 |
+| FAQ question | 20px | 600, 1.4 |
+| Body | 18px | 400, 1.6 |
+| Labels and small text | 16px minimum | 400 or 600 |
+
+Headings use letter-spacing `-0.015em` and `text-wrap: balance`.
+
+**Spacing**
+- Section padding: `clamp(56px, 7vw, 96px)` top and bottom, 24px at the sides.
+- Heading to content 32px. Between cards 24px across and 32px down. Inside cards 14px.
+- Buttons: 13px by 26px, 8px radius, weight 600. Inputs: 50px high, 8px radius, border `#7f9390`.
+
+**Section backgrounds**
+- Alternate white and `--mist`. Use one or two dark `--ink` sections per page, plus the footer. Never place two dark sections next to each other, and keep a white or mist section above the footer.
+
+**Rhythm:** do not repeat the same layout in neighbouring sections. Follow a card grid with a split text section, a list or a wide photo.
+
+### Layout of each page type
+
+**Inner page hero.** Breadcrumb, H1 on the left, short text and one button on the right, then a wide photo below. The same shape as the homepage hero, with a lower photo: `clamp(240px, 32vw, 460px)`. No text over photos.
+
+**Tours list.** Short hero without a photo. One filter row that wraps on phones. Cards in three columns on desktop, two on tablet, one on phone. End with "Not sure which tour? Tell us your dates" and the form.
+
+**Tour page.**
+1. Hero: H1, route in orange (Delhi, Agra, Jaipur), days, from-price and "Get my quote".
+2. Gallery: one large photo with two stacked beside it on desktop; a swipe row on phones.
+3. Dark route strip with drive times.
+4. Two columns: content 8 of 12, sticky quote card 4 of 12 with price, what it covers, quote and WhatsApp buttons. One column on phones, using the bottom bar.
+5. Day-by-day plan with a vertical orange line. Each day: number, title, short text, then drive time, meals and overnight city on one line. A photo on every second day.
+6. Included and not included side by side, with tick and cross icons plus words.
+7. Price table, hotels, FAQs, form, related tours.
+
+**Destination page.** Hero, a two-column introduction with best time and days needed, a photo grid of four to six real sights with one line each, matching tour cards, FAQs, closing section.
+
+**About.** Hero, story beside a photo, how drivers and guides are chosen, team, address and registration. Hide missing parts.
+
+**Contact and Get a quote.** Form on the right, contact details on the left, as in the homepage form section. No hero photo. The form is visible without scrolling on desktop.
+
+**Blog list.** One large first post, then a two-column list. **Blog post.** 720px text column, 20px body text, wide photos, one tour card inside the text.
+
+**Thank you.** Clear confirmation, what happens next in three steps, WhatsApp button, two tour cards.
+
+**404.** Short message, search or tours link, three popular tours.
+
+**Emails.** White background, brand name, one column, the same button colour, a copy of the guest's answers.
+
+**Things that make a site look cheap. Never do these:**
+- Pop-ups on arrival, countdown timers, "only 2 left", fake discounts or crossed-out prices
+- Sliding hero banners, autoplay sound, bouncing icons, several floating buttons
+- More than one accent colour for buttons, or centred long paragraphs
+- Badge or partner logos without a link that proves them
+- Different photo styles, heavy filters or text inside photos
 
 ### Professional finish
 
@@ -187,7 +289,7 @@ Rules:
 
 ## 7. Site structure
 
-Header: Tours, Destinations, About, Reviews (only if reviews exist), Contact, currency choice (only after rates are set up), and a "Get a quote" button. Privacy goes in the footer.
+Header: Tours, Destinations, About, Reviews (only if reviews exist), Contact, and a "Get a quote" button. Privacy goes in the footer.
 
 Mobile: a sticky bottom bar with Call, WhatsApp and Get a quote. It must not cover form buttons or the footer, and must respect safe-area insets. Do not also show a floating WhatsApp bubble on mobile.
 
@@ -424,10 +526,12 @@ Before you say the work is finished:
 - [ ] No quote button uses `mailto:`
 - [ ] Every button on every page goes to the right place
 - [ ] Every hero heading is readable on its background
+- [ ] The homepage matches the approved design on desktop and phone
+- [ ] Every page follows the "Visual specification" and its page layout
 - [ ] Every page passes the "Professional finish" list
 - [ ] No invented claims; missing facts are in `CONTENT-NEEDED.md`
 - [ ] Screenshots reviewed at 390px and 1440px for each page type, if browser tools are available. If not, say so
 - [ ] Tests pass, and you show me the output
 - [ ] A short `DEPLOY.md` covers environment variables, migrations, seeding, queue and cache commands
 
-Start with Phase 0 now. Make no code changes until I approve the plan.
+Start with the phase I name in my message. If I name none, check the git log and ask me which phase is next. Stop at the end of each phase.
