@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akash Journey homepage design reference</title>
+<style>
+@font-face{font-family:'Anek Latin';font-weight:500;font-display:swap;src:url('fonts/anek-latin-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Anek Latin';font-weight:600;font-display:swap;src:url('fonts/anek-latin-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Anek Latin';font-weight:700;font-display:swap;src:url('fonts/anek-latin-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Mukta';font-weight:400;font-display:swap;src:url('fonts/mukta-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Mukta';font-weight:500;font-display:swap;src:url('fonts/mukta-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Mukta';font-weight:600;font-display:swap;src:url('fonts/mukta-latin-600-normal.woff2') format('woff2')}
+
+body{margin:0}
+.aj h1,.aj h2,.aj h3{font-family:'Anek Latin',sans-serif;margin:0;letter-spacing:-0.015em;text-wrap:balance}
+.aj p{margin:0}
+.aj a{color:#b9421d}.aj a:hover{color:#8f3014}
+.aj a.btn{color:#fff;background:#b9421d}.aj a.btn:hover{background:#983414}
+.aj a.nav{color:#132a2e;text-decoration:none}.aj a.nav:hover{color:#b9421d}
+.aj a.foot{color:#d5dfdc;text-decoration:none}.aj a.foot:hover{color:#fff}
+.aj :focus-visible{outline:3px solid #e7623a;outline-offset:3px}
+.aj summary{cursor:pointer;list-style:none}.aj summary::-webkit-details-marker{display:none}
+.aj .phone{display:none!important}
+@media (max-width:760px){.aj .desk{display:none!important}.aj .phone{display:flex!important}}
+</style>
+</head>
+<body>
+<div class="aj" style="background: #ffffff; color: #132a2e; font-family: Mukta, sans-serif; font-size: 18px; line-height: 1.6">
+
+<header style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a class="nav" href="#top" style="font-family: 'Anek Latin', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em">Akash Journey</a>
+<nav class="desk" aria-label="Main" style="display: flex; align-items: center; gap: 28px; font-weight: 500; font-size: 17px">
+<a class="nav" href="#tours">Tours</a>
+<a class="nav" href="#paths">Destinations</a>
+<a class="nav" href="#how">How it works</a>
+<a class="nav" href="#how">About</a>
+<a class="nav" href="#quote">Contact</a>
+<a class="btn" href="#quote" style="text-decoration: none; padding: 10px 20px; border-radius: 8px; font-weight: 600">Get a quote</a>
+</nav>
+<button class="phone" type="button" aria-label="Open menu" style="width: 44px; height: 44px; border: 1px solid #d5dfdc; border-radius: 8px; background: #ffffff; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="#132a2e" stroke-width="2" stroke-linecap="round"></path></svg></button>
+</header>
+
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: clamp(24px, 4vw, 52px) 24px clamp(28px, 3.4vw, 44px); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 64px">
+<h1 style="flex: 999 1 560px; min-width: 0; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.02; font-weight: 700">Private North India tours, with your own car and driver</h1>
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
+<p style="font-size: 19px; color: #4d6064">Delhi, Agra, Jaipur, Rajasthan and the Himalaya. Tell us your dates and we plan the route, hotels and guides around you.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px">
+<a class="btn" href="#quote" style="text-decoration: none; padding: 13px 26px; border-radius: 8px; font-weight: 600">Get my quote</a>
+<a href="#tours" style="font-weight: 600; padding: 9px 0; text-underline-offset: 5px">See tours</a>
+</div>
+</div>
+</section>
+
+<section aria-label="Golden Triangle route" style="background: #eef3f1">
+<img src="photos/hero.jpg" alt="The Taj Mahal in Agra rising from river mist at sunrise" style="display: block; width: 100%; height: clamp(280px, 42vw, 600px); object-fit: cover; object-position: 52% 45%">
+<div style="background: #132a2e; color: #ffffff">
+<div style="max-width: 1200px; margin: 0 auto; padding: 22px 24px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px">
+<ol aria-label="Golden Triangle route with drive times" style="list-style: none; margin: 0; padding: 0; flex: 999 1 330px; display: flex; align-items: center; gap: 10px; font-family: 'Anek Latin', sans-serif; font-weight: 600; font-size: clamp(17px, 2vw, 22px); line-height: 1.2">
+<li>Delhi</li>
+<li style="flex: 1 1 0; display: flex; align-items: center; gap: 8px; font-family: Mukta, sans-serif; font-size: 16px; font-weight: 400; color: #d5dfdc; white-space: nowrap"><span aria-hidden="true" style="flex: 1; height: 3px; background: #e7623a"></span>4 h<span aria-hidden="true" style="flex: 1; height: 3px; background: #e7623a"></span></li>
+<li>Agra</li>
+<li style="flex: 1 1 0; display: flex; align-items: center; gap: 8px; font-family: Mukta, sans-serif; font-size: 16px; font-weight: 400; color: #d5dfdc; white-space: nowrap"><span aria-hidden="true" style="flex: 1; height: 3px; background: #e7623a"></span>5 h<span aria-hidden="true" style="flex: 1; height: 3px; background: #e7623a"></span></li>
+<li>Jaipur</li>
+</ol>
+<a href="#tours" style="color: #f2b84b; font-weight: 600; text-underline-offset: 5px; padding: 8px 0">See the 6-day plan</a>
+</div>
+</div>
+</section>
+
+<section aria-label="What you get" style="border-bottom: 1px solid #d5dfdc">
+<ul style="list-style: none; max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 36px">
+<li><strong style="font-weight: 600">Private, never a group bus.</strong> <span style="color: #4d6064">The car is yours all day.</span></li>
+<li><strong style="font-weight: 600">The price we quote is the price you pay.</strong> <span style="color: #4d6064">You see what is included first.</span></li>
+<li><strong style="font-weight: 600">Help while you travel.</strong> <span style="color: #4d6064">Message us on WhatsApp during the trip.</span></li>
+</ul>
+</section>
+
+<section id="tours" style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: 32px">
+<h2 style="font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; font-weight: 700">Popular private tours</h2>
+<a href="#tours" style="font-weight: 600; text-underline-offset: 5px; padding: 8px 0">See all tours</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(256px, 1fr)); gap: 32px 24px">
+
+<article style="display: flex; flex-direction: column; gap: 14px">
+<img src="photos/jaipur.jpg" alt="Decorated horses passing Hawa Mahal in Jaipur" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px">
+<h3 style="font-size: 25px; line-height: 1.15; font-weight: 600"><a class="nav" href="#quote">Golden Triangle</a></h3>
+<p style="color: #b9421d; font-weight: 600; line-height: 1.4">Delhi, Agra, Jaipur</p>
+<p style="color: #4d6064; line-height: 1.5">Best for a first trip to India. The Taj Mahal at sunrise, forts and old bazaars.</p>
+<p style="margin-top: auto; padding-top: 12px; border-top: 1px solid #d5dfdc; line-height: 1.45"><strong style="font-weight: 600">6 days, private</strong><br>Price on request</p>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 14px">
+<img src="photos/taj-day.jpg" alt="The Taj Mahal and its reflecting pool at sunrise" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px">
+<h3 style="font-size: 25px; line-height: 1.15; font-weight: 600"><a class="nav" href="#quote">Taj Mahal in a day</a></h3>
+<p style="color: #b9421d; font-weight: 600; line-height: 1.4">Delhi, Agra, Delhi</p>
+<p style="color: #4d6064; line-height: 1.5">Best for a short stay in Delhi. Hotel pickup early, back the same evening.</p>
+<p style="margin-top: auto; padding-top: 12px; border-top: 1px solid #d5dfdc; line-height: 1.45"><strong style="font-weight: 600">1 day, private</strong><br>Price on request</p>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 14px">
+<img src="photos/jaisalmer.jpg" alt="The sandstone walls of Jaisalmer Fort above the city" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px">
+<h3 style="font-size: 25px; line-height: 1.15; font-weight: 600"><a class="nav" href="#quote">Rajasthan by road</a></h3>
+<p style="color: #b9421d; font-weight: 600; line-height: 1.4">Jaipur, Jodhpur, Jaisalmer, Udaipur</p>
+<p style="color: #4d6064; line-height: 1.5">Best for slow travellers. Desert camp, lake city and time to rest between drives.</p>
+<p style="margin-top: auto; padding-top: 12px; border-top: 1px solid #d5dfdc; line-height: 1.45"><strong style="font-weight: 600">10 days, private</strong><br>Price on request</p>
+</article>
+
+<article style="display: flex; flex-direction: column; gap: 14px">
+<img src="photos/manali.jpg" alt="Snowy mountains behind cedar trees in Manali" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px">
+<h3 style="font-size: 25px; line-height: 1.15; font-weight: 600"><a class="nav" href="#quote">Himachal hills</a></h3>
+<p style="color: #b9421d; font-weight: 600; line-height: 1.4">Shimla, Manali, Kullu</p>
+<p style="color: #4d6064; line-height: 1.5">Best for families and couples. Pine forest walks, cafés and mountain views.</p>
+<p style="margin-top: auto; padding-top: 12px; border-top: 1px solid #d5dfdc; line-height: 1.45"><strong style="font-weight: 600">5 days, private</strong><br>From ₹31,500 per person</p>
+</article>
+</div>
+</section>
+
+<section id="paths" aria-label="Choose your trip" style="background: #eef3f1">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(52px, 6vw, 84px) 24px; display: flex; flex-wrap: wrap; gap: 40px 72px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<h2 style="font-size: clamp(28px, 3vw, 38px); line-height: 1.12; font-weight: 700">Visiting India from abroad</h2>
+<p style="color: #4d6064">We meet you at arrivals, then stay with you to the last drop-off. Clear advice on visas, food, tipping and scams before you fly.</p>
+<a href="#quote" style="font-weight: 600; text-underline-offset: 5px; padding: 8px 0">Plan my first trip to India</a>
+</div>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<h2 style="font-size: clamp(28px, 3vw, 38px); line-height: 1.12; font-weight: 700">Travelling within India</h2>
+<p style="color: #4d6064">Himachal, Kashmir and Rajasthan for families and couples, with hotels to suit your budget and a car that stays with you.</p>
+<a href="#quote" style="font-weight: 600; text-underline-offset: 5px; padding: 8px 0">Plan a family holiday</a>
+</div>
+</div>
+</section>
+
+<section id="how" style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) 24px">
+<h2 style="font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; font-weight: 700; margin-bottom: 32px">From first message to first morning</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px 32px">
+<li style="border-top: 3px solid #e7623a; padding-top: 16px"><h3 style="font-size: 22px; font-weight: 600; line-height: 1.25; margin-bottom: 6px">1. Tell us your dates</h3><p style="color: #4d6064">Who is coming, how long you have, and what you want to see.</p></li>
+<li style="border-top: 3px solid #e7623a; padding-top: 16px"><h3 style="font-size: 22px; font-weight: 600; line-height: 1.25; margin-bottom: 6px">2. Get a plan and price</h3><p style="color: #4d6064">A day-by-day route with drive times, hotels and what is included.</p></li>
+<li style="border-top: 3px solid #e7623a; padding-top: 16px"><h3 style="font-size: 22px; font-weight: 600; line-height: 1.25; margin-bottom: 6px">3. Change anything</h3><p style="color: #4d6064">Add a night, skip a fort, choose a better hotel. We rework it.</p></li>
+<li style="border-top: 3px solid #e7623a; padding-top: 16px"><h3 style="font-size: 22px; font-weight: 600; line-height: 1.25; margin-bottom: 6px">4. Meet your driver</h3><p style="color: #4d6064">You have the name, number and car details before you land.</p></li>
+</ol>
+</section>
+
+<section style="background: #132a2e; color: #ffffff">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) 24px; display: flex; flex-wrap: wrap; gap: 44px 80px">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; font-weight: 700">What one day looks like</h2>
+<p style="color: #d5dfdc; max-width: 34em">An example from the Golden Triangle: day four, Agra to Jaipur. Times move to suit you and the season.</p>
+<img src="photos/taj-gate.jpg" alt="A woman looking at the Taj Mahal through a carved red archway" style="display: block; width: 100%; max-width: 480px; aspect-ratio: 8 / 7; object-fit: cover; border-radius: 12px; margin-top: 8px">
+</div>
+<ol style="flex: 1 1 380px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<li style="display: flex; gap: 22px"><span style="flex: 0 0 76px; padding-top: 1px; color: #f2b84b; font-weight: 600">6:00 am</span><div style="border-left: 3px solid #e7623a; padding: 0 0 30px 22px"><h3 style="font-size: 22px; font-weight: 600; line-height: 1.25">Taj Mahal at sunrise</h3><p style="color: #d5dfdc">Your local guide meets you at the gate.</p></div></li>
+<li style="display: flex; gap: 22px"><span style="flex: 0 0 76px; padding-top: 1px; color: #f2b84b; font-weight: 600">9:00 am</span><div style="border-left: 3px solid #e7623a; padding: 0 0 30px 22px"><h3 style="font-size: 22px; font-weight: 600; line-height: 1.25">Breakfast at your hotel</h3><p style="color: #d5dfdc">Time to shower and pack without a rush.</p></div></li>
+<li style="display: flex; gap: 22px"><span style="flex: 0 0 76px; padding-top: 1px; color: #f2b84b; font-weight: 600">11:00 am</span><div style="border-left: 3px solid #e7623a; padding: 0 0 30px 22px"><h3 style="font-size: 22px; font-weight: 600; line-height: 1.25">Fatehpur Sikri</h3><p style="color: #d5dfdc">A walk through the old Mughal capital, about an hour from Agra.</p></div></li>
+<li style="display: flex; gap: 22px"><span style="flex: 0 0 76px; padding-top: 1px; color: #f2b84b; font-weight: 600">1:30 pm</span><div style="border-left: 3px solid #e7623a; padding: 0 0 30px 22px"><h3 style="font-size: 22px; font-weight: 600; line-height: 1.25">Lunch, then the road to Jaipur</h3><p style="color: #d5dfdc">Around four hours, with stops whenever you ask.</p></div></li>
+<li style="display: flex; gap: 22px"><span style="flex: 0 0 76px; padding-top: 1px; color: #f2b84b; font-weight: 600">6:30 pm</span><div style="border-left: 3px solid #e7623a; padding: 0 0 0 22px"><h3 style="font-size: 22px; font-weight: 600; line-height: 1.25">Check in, evening free</h3><p style="color: #d5dfdc">Your driver suggests a good place for dinner.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section id="faq" style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) 24px; display: flex; flex-wrap: wrap; gap: 28px 80px">
+<h2 style="flex: 1 1 280px; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; font-weight: 700">Before you book</h2>
+<div style="flex: 2 1 480px; min-width: 0; border-top: 1px solid #d5dfdc">
+<details open style="border-bottom: 1px solid #d5dfdc; padding: 18px 0"><summary style="font-weight: 600; font-size: 20px; line-height: 1.4">Is the Taj Mahal open every day?</summary><p style="color: #4d6064; padding-top: 8px">No. It is closed on Fridays, so we plan your Agra day around it.</p></details>
+<details style="border-bottom: 1px solid #d5dfdc; padding: 18px 0"><summary style="font-weight: 600; font-size: 20px; line-height: 1.4">Is it safe to travel with a private driver?</summary><p style="color: #4d6064; padding-top: 8px">You get the driver's name, number and car details before you travel, and you can message us at any time during the trip.</p></details>
+<details style="border-bottom: 1px solid #d5dfdc; padding: 18px 0"><summary style="font-weight: 600; font-size: 20px; line-height: 1.4">Do I need a visa for India?</summary><p style="color: #4d6064; padding-top: 8px">Most foreign visitors do. Check the Indian government's official visa website for your passport before booking flights.</p></details>
+<details style="border-bottom: 1px solid #d5dfdc; padding: 18px 0"><summary style="font-weight: 600; font-size: 20px; line-height: 1.4">Can I change the plan after I book?</summary><p style="color: #4d6064; padding-top: 8px">Yes. Tell us what you want to change and we will confirm any difference in price first.</p></details>
+<details style="border-bottom: 1px solid #d5dfdc; padding: 18px 0"><summary style="font-weight: 600; font-size: 20px; line-height: 1.4">What about food and water?</summary><p style="color: #4d6064; padding-top: 8px">Drink sealed bottled water and choose busy, freshly cooked places. Tell us about allergies and diet in your enquiry.</p></details>
+<details style="border-bottom: 1px solid #d5dfdc; padding: 18px 0"><summary style="font-weight: 600; font-size: 20px; line-height: 1.4">How do payment and cancellation work?</summary><p style="color: #4d6064; padding-top: 8px">[YOUR PAYMENT AND CANCELLATION TERMS]</p></details>
+</div>
+</section>
+
+<section id="quote" style="background: #eef3f1">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) 24px; display: flex; flex-wrap: wrap; gap: 36px 80px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
+<h2 style="font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; font-weight: 700">Tell us about your trip</h2>
+<p style="color: #4d6064">Rough dates are fine. We reply with a route, a price and any questions we have.</p>
+<p>Prefer to talk?<br><a href="https://wa.me/919459232875" style="font-weight: 600; text-underline-offset: 5px; color: #0b7a3b">Ask on WhatsApp</a><br><a href="tel:+919459232875" style="font-weight: 600; text-underline-offset: 5px">+91 94592 32875</a><br><a href="mailto:info@akashjourney.com" style="font-weight: 600; text-underline-offset: 5px">info@akashjourney.com</a></p>
+</div>
+<form style="flex: 2 1 480px; min-width: 0; background: #ffffff; border: 1px solid #d5dfdc; border-radius: 12px; padding: clamp(20px, 3vw, 36px); box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 18px 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-tour" style="font-weight: 600; font-size: 16px">Tour</label><select id="f-tour" style="font: inherit; color: #132a2e; height: 50px; box-sizing: border-box; width: 100%; border: 1px solid #7f9390; border-radius: 8px; background: #ffffff; padding: 0 12px"><option>Golden Triangle</option><option>Taj Mahal in a day</option><option>Rajasthan by road</option><option>Himachal hills</option><option>Not sure yet</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-when" style="font-weight: 600; font-size: 16px">When</label><input id="f-when" type="text" placeholder="For example, March 2027" style="font: inherit; height: 50px; box-sizing: border-box; width: 100%; border: 1px solid #7f9390; border-radius: 8px; padding: 0 14px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-name" style="font-weight: 600; font-size: 16px">Your name</label><input id="f-name" type="text" style="font: inherit; height: 50px; box-sizing: border-box; width: 100%; border: 1px solid #7f9390; border-radius: 8px; padding: 0 14px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-mail" style="font-weight: 600; font-size: 16px">Email</label><input id="f-mail" type="email" style="font: inherit; height: 50px; box-sizing: border-box; width: 100%; border: 1px solid #7f9390; border-radius: 8px; padding: 0 14px"></div>
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px"><label for="f-msg" style="font-weight: 600; font-size: 16px">Who is coming, and what do you want to see?</label><textarea id="f-msg" rows="3" style="font: inherit; box-sizing: border-box; width: 100%; border: 1px solid #7f9390; border-radius: 8px; padding: 10px 14px; resize: vertical"></textarea></div>
+<button type="button" style="grid-column: 1 / -1; justify-self: start; font: inherit; font-weight: 600; color: #ffffff; background: #b9421d; border: 0; border-radius: 8px; padding: 13px 28px; cursor: pointer">Get my quote</button>
+</form>
+</div>
+</section>
+
+<footer style="background: #132a2e; color: #d5dfdc; font-size: 17px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px 40px">
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="color: #ffffff; font-family: 'Anek Latin', sans-serif; font-size: 24px; line-height: 1.2">Akash Journey</strong><span>Private tours across North India</span></div>
+<nav aria-label="Tours" style="display: flex; flex-direction: column; gap: 8px"><strong style="color: #ffffff; font-weight: 600">Tours</strong><a class="foot" href="#tours">Golden Triangle</a><a class="foot" href="#tours">Taj Mahal in a day</a><a class="foot" href="#tours">Rajasthan</a><a class="foot" href="#tours">Himachal</a></nav>
+<nav aria-label="Destinations" style="display: flex; flex-direction: column; gap: 8px"><strong style="color: #ffffff; font-weight: 600">Destinations</strong><a class="foot" href="#paths">Delhi</a><a class="foot" href="#paths">Agra</a><a class="foot" href="#paths">Rajasthan</a><a class="foot" href="#paths">Kashmir</a></nav>
+<nav aria-label="Company" style="display: flex; flex-direction: column; gap: 8px"><strong style="color: #ffffff; font-weight: 600">Company</strong><a class="foot" href="#top">About</a><a class="foot" href="#top">Blog</a><a class="foot" href="#quote">Contact</a><a class="foot" href="#top">Privacy</a></nav>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px 28px; font-size: 16px">© 2026 Akash Journey</div>
+</footer>
+
+<div class="phone" style="position: sticky; bottom: 0; z-index: 5; background: #ffffff; border-top: 1px solid #d5dfdc; padding: 10px 12px; gap: 8px; align-items: center">
+<a href="tel:+919459232875" style="flex: 1; text-align: center; padding: 10px 0; border: 1px solid #7f9390; border-radius: 8px; color: #132a2e; font-weight: 600; font-size: 17px; text-decoration: none">Call</a>
+<a href="https://wa.me/919459232875" style="flex: 1.2; text-align: center; padding: 11px 0; border-radius: 8px; background: #0b7a3b; color: #ffffff; font-weight: 600; font-size: 17px; text-decoration: none">WhatsApp</a>
+<a class="btn" href="#quote" style="flex: 1.4; text-align: center; padding: 11px 0; border-radius: 8px; font-weight: 600; font-size: 17px; text-decoration: none">Get a quote</a>
+</div>
+</div>
+</body>
+</html>
