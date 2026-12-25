@@ -90,6 +90,50 @@ All other tours show "Price on request" until you give a price and its basis.
 The old Delhi (₹12,500, 2 days / 1 night), Agra (₹14,800, 2 days / 1 night) and Rajasthan
 (₹32,500, 6 days / 5 nights) prices do not match any new tour's length, so they are not used.
 
+## Photos to download (Phase 3B, step 1)
+
+Downloading from Unsplash is blocked from this machine's tools (the site answers scripts with a
+bot check), so the files must be downloaded in a browser. For each row, open
+`https://unsplash.com/photos/<ID>/download?force=true`, save the full-size file into
+`design/photos/` under the name given, and the next step converts it to WebP.
+
+Every page below was read on 2026-12-25: each says "Free to use under the Unsplash License"
+(none is Unsplash+), and the location is quoted from the page. The photos themselves have not
+been looked at yet: each is checked for blur, darkness, heavy filters and watermarks before use.
+
+Full-size versions of the six starting photos (replace the small previews):
+
+| File | ID | Page |
+| --- | --- | --- |
+| `hero.jpg` | fU_RObkfzSs | https://unsplash.com/photos/taj-mahal-monument-emerges-from-morning-mist-fU_RObkfzSs |
+| `jaipur.jpg` | 6rDbvXzIVpQ | https://unsplash.com/photos/men-riding-decorated-horses-past-hawa-mahal-6rDbvXzIVpQ |
+| `taj-day.jpg` | DDiLYt_F88w | https://unsplash.com/photos/reflections-of-white-mosque-on-water-DDiLYt_F88w |
+| `jaisalmer.jpg` | ZITclJkZQc0 | https://unsplash.com/photos/a-view-of-a-city-from-a-hill-top-ZITclJkZQc0 |
+| `manali.jpg` | Tv3Vr1ikRyU | https://unsplash.com/photos/snow-capped-mountains-behind-pine-trees-under-a-blue-sky-Tv3Vr1ikRyU |
+| `taj-gate.jpg` | _Qtgj2nXqyY | https://unsplash.com/photos/woman-in-white-and-pink-dress-standing-on-red-and-white-concrete-building-during-daytime-_Qtgj2nXqyY |
+
+New photos, first choice (alternatives after each):
+
+| File | Use | ID | Photographer, location on the page | Page |
+| --- | --- | --- | --- | --- |
+| `delhi.jpg` | Delhi top photo; Golden Triangle day 2 | 7cY25VIvq7k | Aamir Ahmad, "Humayun's Tomb, Nizamuddin, Nizamuddin East, New Delhi, Delhi, India" | https://unsplash.com/photos/a-large-building-sitting-on-top-of-a-dirt-road-7cY25VIvq7k |
+| `amer-fort.jpg` | Golden Triangle day 5 | 1aU12W8kcu0 | Prashant Bamnawat, "Amer Fort, Devisinghpura, Amer, Jaipur, Rajasthan, India" | https://unsplash.com/photos/a-large-body-of-water-with-buildings-on-top-of-it-1aU12W8kcu0 |
+| `ranthambore.jpg` | Ranthambore tour card | Yc7rCKPmtRU | Dilip's Visual Journal, "Ranthambore National Park, Rajasthan, India" | https://unsplash.com/photos/tiger-hiding-in-tall-dry-grass-near-water-Yc7rCKPmtRU |
+| `varanasi.jpg` | Varanasi tour card | T5s48osIQTU | Srivatsan Balaji, "Varanasi, India" | https://unsplash.com/photos/boats-on-ganges-river-in-varanasi-T5s48osIQTU |
+| `dal-lake.jpg` | Kashmir tour card | 72GwiojCwoI | Isa, "Srinagar, Jammu and Kashmir" (houseboats on Dal Lake) | https://unsplash.com/photos/green-and-brown-wooden-house-on-lake-near-snow-covered-mountain-during-daytime-72GwiojCwoI |
+| `gulmarg.jpg` | Kashmir top photo | pseikeQ2gSk | Mohammad Harris, "Gulmarg, Gulmarg" | https://unsplash.com/photos/pseikeQ2gSk |
+| `shimla.jpg` | Himachal top photo | y3nWJ-QznP4 | Naman Pandey, "Shimla, Himachal Pradesh, India" | https://unsplash.com/photos/city-near-mountain-under-blue-sky-during-daytime-y3nWJ-QznP4 |
+| `udaipur.jpg` | Rajasthan top photo | S-4fVO3vC3c | Pranav Panchal, "Lake Pichola, Pichola, Udaipur, Rajasthan" | https://unsplash.com/photos/red-and-white-house-near-body-of-water-during-daytime-S-4fVO3vC3c |
+
+Alternatives, also checked:
+- Ranthambore: OhtREEDbxGo (Hrishikesh Gangoli, yawning tiger), SLyVj5uz6_I (Praniket Desai,
+  tiger on a forest path); both "Ranthambore National Park, Rajasthan, India".
+- Varanasi: nuZgg_nz3W4 (Martijn Vonk, "Varanasi, Uttar Pradesh, India", boats at sunset).
+  Rejected: msYvynSumB8, whose page gives no location.
+- Kashmir: VV0fF4EoZaI (Divya Agrawal, "Dal Lake, Srinagar", shikara);
+  4TgTWo1VJek (Akshat Vats, "Gulmarg", summer flower meadow).
+- Himachal: kULT8pZzlyk (Abhi Gupta, "Shimla, Himachal Pradesh, India", wooden house).
+
 ## Photos for Phase 3A
 
 - [ ] `delhi.jpg` and `amer-fort.jpg` are not in `design/photos/`, so they are not used. Add them there
