@@ -31,7 +31,7 @@ class TourSeeder extends Seeder
             );
 
             foreach ($days as $number => $day) {
-                $tour->days()->firstOrCreate(['day_number' => $number + 1], $day);
+                $tour->itinerary()->firstOrCreate(['day_number' => $number + 1], $day);
             }
 
             if ($tour->prices()->doesntExist()) {
@@ -64,7 +64,7 @@ class TourSeeder extends Seeder
                 'start_city' => 'Delhi',
                 'end_city' => 'Delhi',
                 'pace' => 'Moderate',
-                'best_for' => 'First trip to India',
+                'best_for' => 'a first trip to India',
                 'region' => 'golden-triangle',
                 'interests' => ['heritage', 'food'],
                 'is_featured' => true,
@@ -111,7 +111,7 @@ class TourSeeder extends Seeder
                 'start_city' => 'Delhi',
                 'end_city' => 'Delhi',
                 'pace' => 'Full day, early start',
-                'best_for' => 'Short stays in Delhi',
+                'best_for' => 'a short stay in Delhi',
                 'region' => 'golden-triangle',
                 'interests' => ['heritage'],
                 'is_featured' => true,
@@ -148,7 +148,7 @@ class TourSeeder extends Seeder
                 'start_city' => 'Delhi',
                 'end_city' => 'Udaipur',
                 'pace' => 'Relaxed',
-                'best_for' => 'Forts, palaces and desert',
+                'best_for' => 'slow travellers who want forts, palaces and the desert',
                 'region' => 'rajasthan',
                 'interests' => ['heritage', 'desert'],
                 'is_featured' => true,
@@ -198,7 +198,7 @@ class TourSeeder extends Seeder
                 'start_city' => 'Delhi',
                 'end_city' => 'Delhi',
                 'pace' => 'Moderate',
-                'best_for' => 'Heritage and a chance to see tigers',
+                'best_for' => 'history with a chance to see tigers',
                 'region' => 'golden-triangle',
                 'interests' => ['heritage', 'wildlife'],
                 'route' => [
@@ -246,7 +246,7 @@ class TourSeeder extends Seeder
                 'start_city' => 'Delhi',
                 'end_city' => 'Delhi',
                 'pace' => 'Moderate',
-                'best_for' => 'Heritage and the ghats of Varanasi',
+                'best_for' => 'history and the ghats of Varanasi',
                 'region' => 'golden-triangle',
                 'interests' => ['heritage', 'spiritual'],
                 'route' => [
@@ -295,7 +295,7 @@ class TourSeeder extends Seeder
                 'start_city' => 'Chandigarh',
                 'end_city' => 'Chandigarh',
                 'pace' => 'Moderate, with long mountain drives',
-                'best_for' => 'Mountains and cooler weather',
+                'best_for' => 'families and couples who want cooler mountain air',
                 'region' => 'himalaya',
                 'interests' => ['mountains'],
                 'route' => [
@@ -342,7 +342,7 @@ class TourSeeder extends Seeder
                 'start_city' => 'Srinagar',
                 'end_city' => 'Srinagar',
                 'pace' => 'Relaxed',
-                'best_for' => 'Lakes and mountain meadows',
+                'best_for' => 'lakes and mountain meadows',
                 'region' => 'himalaya',
                 'interests' => ['mountains'],
                 'route' => [

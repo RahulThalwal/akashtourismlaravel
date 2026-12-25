@@ -1764,3 +1764,34 @@ h1 {
         font-size: 8px
     }
 }
+
+/* Consent box and hidden bot trap on the old enquiry forms (added in Phase 1). */
+.legacy-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.legacy-consent input {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+}
+
+.legacy-consent a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.lead-form__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}

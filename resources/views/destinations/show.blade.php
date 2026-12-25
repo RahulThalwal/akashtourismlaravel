@@ -29,7 +29,7 @@
                     <p class="eyebrow"><span></span> {{ $destination['eyebrow'] }}</p>
                     <h1>{{ $destination['name'] }}<br><em>{{ $destination['title'] }}</em></h1>
                     <p>{{ $destination['description'] }}</p><a class="primary-button"
-                        href="mailto:info@akashjourney.com?subject={{ urlencode($destination['name'] . ' journey') }}">Plan
+                        href="{{ route('quote.create', ['destination' => \Illuminate\Support\Str::slug($destination['name'])]) }}">Plan
                         this journey <span>↗</span></a>
                 </div>
                 <div class="destination-detail-image"><img src="{{ $destination['image'] }}"

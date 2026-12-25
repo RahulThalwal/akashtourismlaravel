@@ -1,7 +1,7 @@
 <header class="site-header">
-            <a class="brand" href="{{ url('/') }}" aria-label="Akash Tourism home">
-                <img src="{{ asset('images/icon.png') }}" alt="Akash Tourism" class="brand-mark">
-                <span>Akash Tourism</span>
+            <a class="brand" href="{{ url('/') }}" aria-label="{{ config('site.name') }} home">
+                <img src="{{ asset('images/icon.png') }}" alt="" class="brand-mark">
+                <span>{{ config('site.name') }}</span>
             </a>
             <nav class="desktop-nav" aria-label="Primary navigation"><a href="{{ route('services') }}">Services</a><a
                     href="{{ route('airport-pickup-drop-service') }}">Airport pickup &amp; drop</a><a

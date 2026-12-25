@@ -1,0 +1,30 @@
+/* <x-cta-band>: the closing invitation at the end of a page. */
+
+@layer components {
+    .cta-band__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-5) var(--space-7);
+    }
+
+    .cta-band__text {
+        display: flex;
+        flex: 1 1 420px;
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .cta-band__title {
+        font-size: var(--text-h2-small);
+        line-height: var(--leading-h2-small);
+    }
+
+    .cta-band__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-3) 22px;
+    }
+}

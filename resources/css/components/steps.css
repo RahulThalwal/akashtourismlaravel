@@ -1,0 +1,25 @@
+/* <x-steps>: a real numbered sequence, each step under an orange rule. */
+
+@layer components {
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 28px var(--space-6);
+    }
+
+    .steps__item {
+        padding-top: var(--space-4);
+        border-top: 3px solid var(--brand);
+    }
+
+    .steps__title {
+        margin-bottom: 6px;
+        font-size: var(--text-step-title);
+        font-weight: 600;
+        line-height: var(--leading-step-title);
+    }
+
+    .steps__text {
+        color: var(--muted);
+    }
+}

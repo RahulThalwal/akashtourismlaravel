@@ -60,7 +60,7 @@
                     <div>
                         <h2>Contact us</h2>
                         <p>Questions about this policy? Email <a
-                                href="mailto:info@akashjourney.com">info@akashjourney.com</a>.</p>
+                                href="mailto:{{ config('site.email') }}">{{ config('site.email') }}</a>.</p>
                     </div>
                 </section>
             </div>

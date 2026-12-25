@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-CkmU-6Rl.css",
+    "file": "assets/app-D4JYtlI9.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -18,7 +18,7 @@
     ]
   },
   "resources/css/legacy.css": {
-    "file": "assets/legacy-Cu38ujoW.css",
+    "file": "assets/legacy-Cw2oDUvo.css",
     "src": "resources/css/legacy.css",
     "isEntry": true,
     "name": "legacy",
@@ -27,13 +27,13 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-l0sNRNKZ.js",
+    "file": "assets/app-p5hQBwXc.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
   },
   "resources/js/legacy.js": {
-    "file": "assets/legacy-B4MY7gQI.js",
+    "file": "assets/legacy-vJeH0B2v.js",
     "name": "legacy",
     "src": "resources/js/legacy.js",
     "isEntry": true

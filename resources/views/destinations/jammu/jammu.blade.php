@@ -36,7 +36,7 @@
                             through green meadows where the Himalayas fill every horizon.</p>
                         <div class="rj-actions">
                             <a class="rj-btn rj-btn--gold"
-                                href="mailto:info@akashjourney.com?subject=Jammu%20%26%20Kashmir%20journey">Plan this journey ↗</a>
+                                href="{{ route('quote.create', ['destination' => 'jammu-kashmir']) }}">Plan this journey ↗</a>
                             <a class="rj-btn rj-btn--ghost" href="#packages">See packages</a>
                         </div>
                     </div>
@@ -93,7 +93,7 @@
                                 <li>A short, easy pace for a long weekend</li>
                             </ul>
                             <a class="rj-btn rj-btn--gold"
-                                href="mailto:info@akashjourney.com?subject=Kashmir%203N-4D%20package">Get a quote ↗</a>
+                                href="{{ route('quote.create', ['destination' => 'jammu-kashmir']) }}">Get a quote ↗</a>
                         </article>
 
                         <article class="rj-pack">
@@ -109,7 +109,7 @@
                                 <li>Unhurried time in the meadows</li>
                             </ul>
                             <a class="rj-btn rj-btn--gold"
-                                href="mailto:info@akashjourney.com?subject=Kashmir%204N-5D%20package">Get a quote ↗</a>
+                                href="{{ route('quote.create', ['destination' => 'jammu-kashmir']) }}">Get a quote ↗</a>
                         </article>
 
                         <article class="rj-pack rj-pack--full"><span class="rj-pack-flag">Full circuit</span>
@@ -126,7 +126,7 @@
                                 <li>Ends with a final evening in Srinagar</li>
                             </ul>
                             <a class="rj-btn rj-btn--gold"
-                                href="mailto:info@akashjourney.com?subject=Kashmir%205N-6D%20package">Get a quote ↗</a>
+                                href="{{ route('quote.create', ['destination' => 'jammu-kashmir']) }}">Get a quote ↗</a>
                         </article>
                     </div>
                 </div>
@@ -188,7 +188,7 @@
                             <p>Tell us your dates and group size, and we'll shape the route around you.</p>
                         </div>
                         <a class="rj-btn rj-btn--gold"
-                            href="mailto:info@akashjourney.com?subject=Jammu%20%26%20Kashmir%20journey">Plan this journey ↗</a>
+                            href="{{ route('quote.create', ['destination' => 'jammu-kashmir']) }}">Plan this journey ↗</a>
                     </div>
                 </div>
             </section>

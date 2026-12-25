@@ -1,0 +1,24 @@
+/* <x-quote-section>: contact details on the left, the enquiry form on the right. Home, contact and get a quote. */
+
+@layer components {
+    .quote-section__aside {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+    }
+
+    .quote-section__title {
+        font-size: var(--text-h2);
+        line-height: var(--leading-h2);
+    }
+
+    h1.quote-section__title {
+        font-size: var(--text-h1);
+        line-height: var(--leading-h1);
+    }
+
+    .quote-section__contact a {
+        padding-block: 2px;
+    }
+}

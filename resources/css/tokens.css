@@ -86,15 +86,16 @@
     --field-border: #7f9390;
     --brand: #e7623a;
     --action: #b9421d;
-    --action-hover: #9c3717;
+    --action-hover: #983414;
+    --link-hover: #8f3014;
     --sun: #f2b84b;
     --whatsapp: #0b7a3b;
     --whatsapp-hover: #08632f;
     --error: #b3261e;
     --success: #0b7a3b;
     --on-dark: #ffffff;
-    --on-dark-muted: #c3d0cd;
     --line-on-dark: #34494d;
+    --shadow-menu: 0 8px 24px rgb(19 42 46 / 0.1);
 
     /* Type families */
     --font-heading: 'Anek Latin', system-ui, sans-serif;
@@ -111,6 +112,9 @@
     --text-lead: 20px;
     --text-body: 18px;
     --text-small: 16px;
+    --text-nav: 17px;
+    --text-logo: 26px;
+    --text-hero-lead: 19px;
 
     --leading-h1-home: 1.02;
     --leading-h1: 1.05;
@@ -121,6 +125,7 @@
     --leading-faq: 1.4;
     --leading-body: 1.6;
     --tracking-heading: -0.015em;
+    --tracking-logo: -0.02em;
 
     /* Spacing scale */
     --space-1: 4px;

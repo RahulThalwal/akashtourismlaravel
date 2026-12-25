@@ -1,0 +1,104 @@
+/* <x-button>: one primary style, one outline style, WhatsApp, and the text link. */
+
+@layer components {
+    .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        min-height: var(--touch-target);
+        padding: 13px 26px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-control);
+        font-family: var(--font-body);
+        font-size: var(--text-body);
+        font-weight: 600;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color var(--duration) var(--ease), border-color var(--duration) var(--ease), color var(--duration) var(--ease);
+    }
+
+    .button:active {
+        transform: translateY(1px);
+    }
+
+    .button:disabled,
+    .button[aria-disabled='true'] {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .button--primary {
+        background: var(--action);
+        color: var(--on-dark);
+    }
+
+    .button--primary:hover,
+    .button--primary:focus-visible {
+        background: var(--action-hover);
+        color: var(--on-dark);
+    }
+
+    .button--outline {
+        border-color: var(--field-border);
+        background: var(--paper);
+        color: var(--ink);
+    }
+
+    .button--outline:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+    }
+
+    .button--whatsapp {
+        background: var(--whatsapp);
+        color: var(--on-dark);
+    }
+
+    .button--whatsapp:hover {
+        background: var(--whatsapp-hover);
+        color: var(--on-dark);
+    }
+
+    .button--small {
+        padding: 10px 20px;
+    }
+
+    .button--block {
+        width: 100%;
+    }
+
+    /* The one text link style. */
+    .text-link {
+        display: inline-block;
+        padding-block: var(--space-2);
+        color: var(--action);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 5px;
+    }
+
+    .text-link:hover {
+        color: var(--link-hover);
+    }
+
+    .text-link--whatsapp {
+        color: var(--whatsapp);
+    }
+
+    .text-link--whatsapp:hover {
+        color: var(--whatsapp-hover);
+    }
+
+    /* On dark sections the link uses the sun colour, as in the design. */
+    .section--ink .text-link {
+        color: var(--sun);
+    }
+
+    .section--ink .text-link:hover {
+        color: var(--on-dark);
+    }
+}

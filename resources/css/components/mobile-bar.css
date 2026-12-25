@@ -1,0 +1,48 @@
+/*
+ * <x-mobile-bar>: Call, WhatsApp and Get a quote on phones.
+ * It is the last element on the page and sticks to the bottom of the screen, so at the
+ * end of the page it sits below the footer instead of covering it.
+ */
+
+@layer components {
+    .mobile-bar {
+        position: sticky;
+        bottom: 0;
+        z-index: 15;
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: 10px calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+        border-top: 1px solid var(--line);
+        background: var(--paper);
+    }
+
+    .mobile-bar .button {
+        flex: 1 1 0;
+        padding-inline: var(--space-2);
+        font-size: var(--text-nav);
+    }
+
+    .mobile-bar .button--whatsapp {
+        flex-grow: 1.2;
+    }
+
+    .mobile-bar .button--primary {
+        flex-grow: 1.4;
+    }
+
+    @media (min-width: 768px) {
+        .mobile-bar {
+            display: none;
+        }
+    }
+}
+
+/* Keep focused fields and anchors clear of the bar on phones. */
+@layer base {
+    @media (max-width: 767.98px) {
+        html {
+            scroll-padding-bottom: calc(var(--mobile-bar-height) + var(--space-4));
+        }
+    }
+}

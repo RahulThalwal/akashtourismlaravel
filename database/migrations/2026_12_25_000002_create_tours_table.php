@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('end_city', 100)->nullable();
             $table->string('pace', 100)->nullable();
             $table->string('best_months', 100)->nullable();
+            // Read after "Best for", for example "a first trip to India".
             $table->string('best_for', 255)->nullable();
             // Filter values for the tours list.
             $table->string('region', 50)->nullable()->index();

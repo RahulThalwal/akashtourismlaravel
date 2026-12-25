@@ -1,0 +1,69 @@
+/* <x-route-line>: the stops of a route, with real drive times between them. */
+
+@layer components {
+    /* Inline: the stops in one orange line, used on tour cards. */
+    .route-line--inline {
+        color: var(--action);
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    /* Strip: the dark band under a photo, with a line and drive time between stops. */
+    .route-line--strip {
+        background: var(--ink);
+        color: var(--on-dark);
+    }
+
+    .route-line__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px 40px;
+        padding-block: 22px 24px;
+    }
+
+    .route-line__stops {
+        display: flex;
+        flex: 999 1 330px;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-heading);
+        font-size: clamp(17px, 2vw, 22px);
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .route-line__leg {
+        display: flex;
+        flex: 1 1 0;
+        align-items: center;
+        gap: var(--space-2);
+        color: var(--line);
+        font-family: var(--font-body);
+        font-size: var(--text-small);
+        font-weight: 400;
+        white-space: nowrap;
+    }
+
+    .route-line__leg::before,
+    .route-line__leg::after {
+        content: '';
+        flex: 1;
+        height: 3px;
+        background: var(--brand);
+        transform-origin: left center;
+    }
+
+    /* The short draw, used in the homepage hero only. */
+    .route-line--animate .route-line__leg::before,
+    .route-line--animate .route-line__leg::after {
+        animation: route-line-draw 900ms var(--ease) both;
+    }
+
+    @keyframes route-line-draw {
+        from {
+            transform: scaleX(0);
+        }
+    }
+}

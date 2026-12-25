@@ -30,8 +30,8 @@
                     <p>Tell us what you are dreaming about. A slow week in the hills, a food-filled city break, or
                         something you have not imagined yet.</p>
                     <div class="contact-details">
-                        <a href="mailto:info@akashjourney.com"><span>Email</span>info@akashjourney.com</a>
-                        <a href="tel:+919459232875"><span>Call</span>+91 94592 32875</a>
+                        <a href="mailto:{{ config('site.email') }}"><span>Email</span>{{ config('site.email') }}</a>
+                        <a href="tel:{{ config('site.phone') }}"><span>Call</span>{{ config('site.phone_display') }}</a>
                     </div>
                 </div>
 
@@ -39,7 +39,7 @@
                     <p class="eyebrow"><span></span> Plan your journey</p>
 
                     @if ($errors->any())
-                        <p class="contact-error">Please check the form and try again.</p>
+                        <p class="contact-error">Please check the form and try again: {{ $errors->first() }}</p>
                     @endif
 
                     <form action="{{ route('contact.submit') }}" method="post">
@@ -55,6 +55,10 @@
                         <label for="contact-message">Tell us a little</label>
                         <textarea id="contact-message" name="message" rows="4" placeholder="Where are you thinking of going?">{{ old('message') }}</textarea>
 
+                        <label class="legacy-consent" for="contact-consent"><input id="contact-consent" name="consent" type="checkbox" value="1" required @checked(old('consent'))>
+                            I agree that {{ config('site.name') }} may use these details to reply to me, as set out in the <a href="{{ route('privacy') }}">privacy policy</a>.</label>
+                        <div class="lead-form__trap" aria-hidden="true"><label for="contact-website">Leave this empty</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
                         <button class="primary-button" type="submit">Send enquiry <span>&#8599;</span></button>
                     </form>
                 </div>
@@ -69,8 +73,6 @@
         </main>
         @include('partials.footer')
     </div>
-
-    @include('partials.contact-success-popup')
 
     <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search destinations" hidden>
         <div class="search-panel">

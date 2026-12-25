@@ -41,7 +41,10 @@
     }
 
     ul[class],
-    ol[class] {
+    ol[class],
+    nav ul,
+    nav ol,
+    address ul {
         padding: 0;
         list-style: none;
     }
@@ -99,22 +102,23 @@
         text-wrap: pretty;
     }
 
+    address {
+        font-style: normal;
+    }
+
     a {
         color: var(--action);
         font-weight: 600;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 3px;
+        text-underline-offset: 5px;
     }
 
     a:hover {
-        color: var(--action-hover);
-        text-decoration-thickness: 2px;
+        color: var(--link-hover);
     }
 
     :focus-visible {
-        outline: 3px solid var(--action);
-        outline-offset: 2px;
-        border-radius: 2px;
+        outline: 3px solid var(--brand);
+        outline-offset: 3px;
     }
 
     ::selection {

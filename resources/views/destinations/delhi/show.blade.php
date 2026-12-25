@@ -35,7 +35,7 @@
                             avenues in a capital where every street carries a few centuries of stories.</p>
                         <div class="rj-actions">
                             <a class="rj-btn rj-btn--gold"
-                                href="mailto:info@akashjourney.com?subject=Delhi%20journey">Plan this journey ↗</a>
+                                href="{{ route('quote.create', ['destination' => 'delhi']) }}">Plan this journey ↗</a>
                             <a class="rj-btn rj-btn--ghost" href="#packages">See packages</a>
                         </div>
                     </div>
@@ -91,7 +91,7 @@
                                 <li>Qutub Minar and a slow final day</li>
                             </ul>
                             <a class="rj-btn rj-btn--gold"
-                                href="mailto:info@akashjourney.com?subject=Delhi%203N-4D%20package">Get a quote ↗</a>
+                                href="{{ route('quote.create', ['destination' => 'delhi']) }}">Get a quote ↗</a>
                         </article>
 
                         <article class="rj-pack">
@@ -106,7 +106,7 @@
                                 <li>A relaxed return to Delhi</li>
                             </ul>
                             <a class="rj-btn rj-btn--gold"
-                                href="mailto:info@akashjourney.com?subject=Delhi%204N-5D%20package">Get a quote ↗</a>
+                                href="{{ route('quote.create', ['destination' => 'delhi']) }}">Get a quote ↗</a>
                         </article>
 
                         <article class="rj-pack rj-pack--full"><span class="rj-pack-flag">Full circuit</span>
@@ -122,7 +122,7 @@
                                 <li>Ends back in Delhi</li>
                             </ul>
                             <a class="rj-btn rj-btn--gold"
-                                href="mailto:info@akashjourney.com?subject=Delhi%205N-6D%20package">Get a quote ↗</a>
+                                href="{{ route('quote.create', ['destination' => 'delhi']) }}">Get a quote ↗</a>
                         </article>
                     </div>
                 </div>
@@ -184,7 +184,7 @@
                             <p>Tell us your dates and group size, and we'll shape the route around you.</p>
                         </div>
                         <a class="rj-btn rj-btn--gold"
-                            href="mailto:info@akashjourney.com?subject=Delhi%20journey">Plan this journey ↗</a>
+                            href="{{ route('quote.create', ['destination' => 'delhi']) }}">Plan this journey ↗</a>
                     </div>
                 </div>
             </section>

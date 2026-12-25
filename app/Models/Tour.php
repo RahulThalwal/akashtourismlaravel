@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Route;
 
 class Tour extends Model
 {
@@ -42,7 +43,8 @@ class Tour extends Model
         return 'slug';
     }
 
-    public function days(): HasMany
+    /** The day-by-day plan. Not called days(): that name is the number-of-days column. */
+    public function itinerary(): HasMany
     {
         return $this->hasMany(TourDay::class)->orderBy('day_number');
     }
@@ -65,6 +67,14 @@ class Tour extends Model
     public function scopeOrdered(Builder $query): Builder
     {
         return $query->orderBy('sort_order')->orderBy('name');
+    }
+
+    /** The tour page, or the quote form with this tour chosen until tour pages exist. */
+    public function url(): string
+    {
+        return Route::has('tours.show')
+            ? route('tours.show', $this)
+            : route('quote.create', ['tour' => $this->slug]);
     }
 
     public function menuName(): string

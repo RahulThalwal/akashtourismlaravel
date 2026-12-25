@@ -37,7 +37,7 @@
                             horizon.</p>
                         <div class="rj-actions">
                             <a class="rj-btn rj-btn--gold"
-                                href="mailto:info@akashjourney.com?subject=Himachal%20Pradesh%20journey">Plan this journey ↗</a>
+                                href="{{ route('quote.create', ['destination' => 'himachal-pradesh']) }}">Plan this journey ↗</a>
                             <a class="rj-btn rj-btn--ghost" href="#packages">See packages</a>
                         </div>
                     </div>
@@ -94,7 +94,7 @@
                                 <li>A short, easy pace for a long weekend</li>
                             </ul>
                             <a class="rj-btn rj-btn--gold"
-                                href="mailto:info@akashjourney.com?subject=Himachal%203N-4D%20package">Get a quote ↗</a>
+                                href="{{ route('quote.create', ['destination' => 'himachal-pradesh']) }}">Get a quote ↗</a>
                         </article>
 
                         <article class="rj-pack">
@@ -110,7 +110,7 @@
                                 <li>Unhurried time among the pines</li>
                             </ul>
                             <a class="rj-btn rj-btn--gold"
-                                href="mailto:info@akashjourney.com?subject=Himachal%204N-5D%20package">Get a quote ↗</a>
+                                href="{{ route('quote.create', ['destination' => 'himachal-pradesh']) }}">Get a quote ↗</a>
                         </article>
 
                         <article class="rj-pack rj-pack--full"><span class="rj-pack-flag">Full circuit</span>
@@ -127,7 +127,7 @@
                                 <li>Ends with a calm evening in the hills</li>
                             </ul>
                             <a class="rj-btn rj-btn--gold"
-                                href="mailto:info@akashjourney.com?subject=Himachal%205N-6D%20package">Get a quote ↗</a>
+                                href="{{ route('quote.create', ['destination' => 'himachal-pradesh']) }}">Get a quote ↗</a>
                         </article>
                     </div>
                 </div>
@@ -191,7 +191,7 @@
                             <p>Tell us your dates and group size, and we'll shape the route around you.</p>
                         </div>
                         <a class="rj-btn rj-btn--gold"
-                            href="mailto:info@akashjourney.com?subject=Himachal%20Pradesh%20journey">Plan this journey ↗</a>
+                            href="{{ route('quote.create', ['destination' => 'himachal-pradesh']) }}">Plan this journey ↗</a>
                     </div>
                 </div>
             </section>

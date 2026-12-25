@@ -1,47 +1,4 @@
-@php
-    $homeFaqs = [
-        [
-            'question' => 'What are the best tourist places to visit in India?',
-            'answer' => 'India offers a wide range of destinations, including Rajasthan for royal palaces and heritage, Kerala for backwaters, Goa for beaches, Kashmir for mountain scenery, Himachal Pradesh for hill stations, and Agra for the Taj Mahal. The best destination depends on your interests, budget, and travel dates.',
-        ],
-        [
-            'question' => 'What is the best time to visit India?',
-            'answer' => 'October to March is generally a popular time to explore many parts of India because of the milder weather. Summer is suitable for several Himalayan destinations, while the monsoon season offers lush landscapes in places such as Kerala and Meghalaya. The ideal time varies by region.',
-        ],
-        [
-            'question' => 'How much does an India tour package cost?',
-            'answer' => 'The cost of an India tour package depends on the destination, trip duration, hotel category, transport, meals, and activities. Budget trips can be more affordable, while luxury holidays and customised itineraries cost more. Request a personalised quote to match your travel budget.',
-        ],
-        [
-            'question' => 'Which are the best places to visit in India with family?',
-            'answer' => 'Popular family holiday destinations include Jaipur, Udaipur, Kerala, Goa, Shimla, Manali, Ooty, and Mysuru. Families can choose from sightseeing tours, nature experiences, wildlife parks, cultural attractions, and relaxing resort stays.',
-        ],
-        [
-            'question' => 'Which are the best honeymoon destinations in India?',
-            'answer' => 'Kashmir, Manali, Shimla, Udaipur, Kerala, Andaman and Nicobar Islands, and Goa are popular honeymoon choices. Couples can select a destination based on whether they prefer mountains, beaches, romantic houseboat stays, luxury resorts, or sightseeing.',
-        ],
-        [
-            'question' => 'How can I plan a trip to India on a budget?',
-            'answer' => 'To plan an affordable India trip, book transport in advance, compare accommodation options, travel during the shoulder season, and prioritise destinations within the same region. Choosing a customised package can also help you manage transport, hotel, and sightseeing expenses.',
-        ],
-        [
-            'question' => 'Which are the best hill stations to visit in India?',
-            'answer' => 'Popular hill stations include Manali, Shimla, Mussoorie, Darjeeling, Ooty, Munnar, Coorg, and Nainital. The best choice depends on the season, preferred activities, accessibility, and whether you want adventure, relaxation, or scenic views.',
-        ],
-        [
-            'question' => 'Which are the best beach destinations in India?',
-            'answer' => 'Goa, the Andaman and Nicobar Islands, Lakshadweep, Varkala, and Gokarna are popular beach destinations. Travellers can enjoy beach relaxation, water activities, coastal scenery, and local cuisine, depending on the destination and season.',
-        ],
-        [
-            'question' => 'How many days are enough to explore India?',
-            'answer' => 'A short trip of 3–5 days is suitable for one city or a nearby region. A 7–10-day itinerary allows travellers to explore several destinations within one region, while a longer trip is better for discovering multiple parts of India.',
-        ],
-        [
-            'question' => 'What are the best places for a weekend trip in India?',
-            'answer' => 'Popular weekend destinations include Rishikesh, Jaipur, Agra, Mussoorie, Lonavala, Udaipur, and Pondicherry. The best option depends on your departure city, available travel time, and preferred experience.',
-        ],
-    ];
-@endphp
+{{-- $homeFaqs: published FAQs about our own tours, from the faqs table (see routes/web.php). --}}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -58,15 +15,15 @@
         'seoType' => 'website',
         'seoSchema' => [
             '@context' => 'https://schema.org',
-            '@graph' => [
+            '@graph' => array_values(array_filter([
                 [
                     '@type' => 'TravelAgency',
-                    'name' => 'Akash Tourism',
+                    'name' => config('site.name'),
                     'url' => rtrim(env('SEO_SITE_URL', 'https://akashjourney.com'), '/'),
                     'description' => 'Thoughtful journeys across India.',
                     'areaServed' => ['Delhi', 'Agra', 'Jammu & Kashmir', 'Himachal Pradesh'],
                 ],
-                [
+                empty($homeFaqs) ? null : [
                     '@type' => 'FAQPage',
                     'mainEntity' => array_map(fn (array $faq) => [
                         '@type' => 'Question',
@@ -77,7 +34,7 @@
                         ],
                     ], $homeFaqs),
                 ],
-            ],
+            ])),
         ],
     ])
     @vite(['resources/css/legacy.css', 'resources/js/legacy.js'])
@@ -295,6 +252,7 @@
             </section>
             @include('partials.latest-blogs', ['blogs' => $latestBlogs])
 
+            @if (! empty($homeFaqs))
             <section class="home-faq" aria-labelledby="home-faq-title">
                 <div class="home-faq-inner">
                     <span class="eyebrow">Good to know</span>
@@ -307,6 +265,7 @@
                     @endforeach
                 </div>
             </section>
+            @endif
 
             <section class="journal-strip" id="journal">
                 <div class="journal-bg"
@@ -324,17 +283,25 @@
                         @csrf
                         <div class="form-row">
                             <label for="jc-name">Name</label>
-                            <input id="jc-name" name="name" type="text" placeholder="Your name" required>
+                            <input id="jc-name" name="name" type="text" placeholder="Your name" value="{{ old('name') }}" required>
                         </div>
                         <div class="form-row">
                             <label for="jc-email">Email</label>
                             <input id="jc-email" name="email" type="email" placeholder="you@email.com"
-                                required>
+                                value="{{ old('email') }}" required>
                         </div>
                         <div class="form-row">
                             <label for="jc-message">Message</label>
-                            <textarea id="jc-message" name="message" rows="3" placeholder="Tell us where you'd like to go" required></textarea>
+                            <textarea id="jc-message" name="message" rows="3" placeholder="Tell us where you'd like to go" required>{{ old('message') }}</textarea>
                         </div>
+                        <div class="form-row">
+                        <label class="legacy-consent" for="jc-consent"><input id="jc-consent" name="consent" type="checkbox" value="1" required @checked(old('consent'))>
+                            I agree that {{ config('site.name') }} may use these details to reply to me, as set out in the <a href="{{ route('privacy') }}">privacy policy</a>.</label>
+                        <div class="lead-form__trap" aria-hidden="true"><label for="jc-website">Leave this empty</label><input id="jc-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+                        </div>
+                        @if ($errors->any())
+                            <p class="form-row" role="alert">{{ $errors->first() }}</p>
+                        @endif
                         <button type="submit" class="form-submit">Send message <span>↗</span></button>
                     </form>
                 </div>
@@ -342,7 +309,6 @@
         </main>
         @include('partials.footer')
     </div>
-    @include('partials.contact-success-popup')
     <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search destinations" hidden>
         <div class="search-panel"><button class="modal-close" type="button" aria-label="Close search">×</button>
             <p class="eyebrow dark"><span></span> Find your next story</p>

@@ -182,7 +182,7 @@
                 <div>
                     <p class="eyebrow dark"><span></span> Ready when you are</p>
                     <h2>Let’s make a little<br><em>room for wonder.</em></h2>
-                </div><a class="primary-button" href="mailto:info@akashjourney.com">Plan my journey <span>↗</span></a>
+                </div><a class="primary-button" href="{{ route('quote.create') }}">Plan my journey <span>↗</span></a>
             </section>
         </main>
         @include('partials.footer')

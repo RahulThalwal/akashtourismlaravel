@@ -1,0 +1,58 @@
+/* <x-tour-card>: photo, name, route, best for, then length and price lined up at the bottom. */
+
+@layer components {
+    .tour-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        height: 100%;
+    }
+
+    .tour-card__image {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: var(--radius-card);
+        object-fit: cover;
+        background: var(--mist);
+    }
+
+    .tour-card__title {
+        font-size: var(--text-card-title);
+        font-weight: 600;
+        line-height: var(--leading-card-title);
+    }
+
+    /* One link covers the whole card. */
+    .tour-card__link {
+        color: var(--ink);
+        text-decoration: none;
+    }
+
+    .tour-card__link::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: var(--radius-card);
+    }
+
+    .tour-card:hover .tour-card__link {
+        color: var(--action);
+    }
+
+    .tour-card__best-for {
+        color: var(--muted);
+        line-height: 1.5;
+    }
+
+    .tour-card__facts {
+        margin-top: auto;
+        padding-top: var(--space-3);
+        border-top: 1px solid var(--line);
+        line-height: 1.45;
+    }
+
+    .tour-card__length {
+        font-weight: 600;
+    }
+}

@@ -1,0 +1,94 @@
+/* Form fields: label, hint, control and error message. Used by <x-lead-form>. */
+
+@layer components {
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+    }
+
+    .field--full {
+        grid-column: 1 / -1;
+    }
+
+    .field__label {
+        font-size: var(--text-small);
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    .field__optional {
+        color: var(--muted);
+        font-weight: 400;
+    }
+
+    .field__hint {
+        color: var(--muted);
+        font-size: var(--text-small);
+        line-height: 1.4;
+    }
+
+    .field__control {
+        width: 100%;
+        min-height: var(--control-height);
+        padding: 0 14px;
+        border: 1px solid var(--field-border);
+        border-radius: var(--radius-control);
+        background: var(--paper);
+        color: var(--ink);
+        font-size: var(--text-body);
+        line-height: 1.4;
+    }
+
+    .field__control:hover {
+        border-color: var(--ink);
+    }
+
+    .field__control:focus-visible {
+        border-color: var(--ink);
+        outline-offset: 0;
+    }
+
+    .field__control[aria-invalid='true'] {
+        border: 2px solid var(--error);
+    }
+
+    select.field__control {
+        padding-inline: 12px;
+    }
+
+    textarea.field__control {
+        min-height: 120px;
+        padding-block: 10px;
+        resize: vertical;
+    }
+
+    .field__error {
+        color: var(--error);
+        font-size: var(--text-small);
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    /* Checkbox with its label beside it. */
+    .check {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-3);
+        min-height: var(--touch-target);
+    }
+
+    .check__input {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        margin-top: 2px;
+        accent-color: var(--action);
+    }
+
+    .check__label {
+        font-size: var(--text-small);
+        line-height: 1.5;
+    }
+}

@@ -1,5 +1,5 @@
 @php
-    $siteName = 'Akash Tourism';
+    $siteName = config('site.name');
     $siteUrl = rtrim(env('SEO_SITE_URL', 'https://akashjourney.com'), '/');
     $seoTitle = $seoTitle ?? $siteName;
     $seoDescription = $seoDescription ?? 'Thoughtful journeys through Delhi, Agra, Jammu & Kashmir, and Himachal Pradesh.';

@@ -40,7 +40,7 @@
                             lives on in every courtyard, market, and sunset over the dunes.</p>
                         <div class="rj-actions">
                             <a class="rj-btn rj-btn--gold"
-                                href="mailto:info@akashjourney.com?subject=Rajasthan%20journey">Plan this journey ↗</a>
+                                href="{{ route('quote.create', ['destination' => 'rajasthan-tour']) }}">Plan this journey ↗</a>
                             <a class="rj-btn rj-btn--ghost" href="#packages">See packages</a>
                         </div>
                     </div>
@@ -90,19 +90,19 @@
                             <p class="rj-pack-len">3N / 4D</p>
                             <ul class="rj-pack-route" aria-label="Cities"><li class="c-jaipur">Jaipur</li><li class="c-jodhpur">Jodhpur</li></ul>
                             <ul class="rj-pack-list"><li>Amer Fort, City Palace and the old-city bazaars</li><li>Mehrangarh Fort and the blue lanes of Jodhpur</li><li>A short, easy pace for a long weekend</li></ul>
-                            <a class="rj-btn rj-btn--gold" href="mailto:info@akashjourney.com?subject=Rajasthan%203N-4D%20package">Get a quote ↗</a>
+                            <a class="rj-btn rj-btn--gold" href="{{ route('quote.create', ['destination' => 'rajasthan-tour']) }}">Get a quote ↗</a>
                         </article>
                         <article class="rj-pack">
                             <p class="rj-pack-len">4N / 5D</p>
                             <ul class="rj-pack-route" aria-label="Cities"><li class="c-jaipur">Jaipur</li><li class="c-jodhpur">Jodhpur</li><li class="c-udaipur">Udaipur</li></ul>
                             <ul class="rj-pack-list"><li>Two days in Jaipur, one in Jodhpur</li><li>Lake Pichola boat ride in Udaipur</li><li>City Palace at dusk</li></ul>
-                            <a class="rj-btn rj-btn--gold" href="mailto:info@akashjourney.com?subject=Rajasthan%204N-5D%20package">Get a quote ↗</a>
+                            <a class="rj-btn rj-btn--gold" href="{{ route('quote.create', ['destination' => 'rajasthan-tour']) }}">Get a quote ↗</a>
                         </article>
                         <article class="rj-pack rj-pack--full"><span class="rj-pack-flag">Full circuit</span>
                             <p class="rj-pack-len">5N / 6D</p>
                             <ul class="rj-pack-route" aria-label="Cities"><li class="c-jaipur">Jaipur</li><li class="c-jodhpur">Jodhpur</li><li class="c-jaisalmer">Jaisalmer</li><li class="c-udaipur">Udaipur</li></ul>
                             <ul class="rj-pack-list"><li>Everything above, plus Jaisalmer fort</li><li>Camel safari and a night in the Thar Desert</li><li>Ends in Udaipur</li></ul>
-                            <a class="rj-btn rj-btn--gold" href="mailto:info@akashjourney.com?subject=Rajasthan%205N-6D%20package">Get a quote ↗</a>
+                            <a class="rj-btn rj-btn--gold" href="{{ route('quote.create', ['destination' => 'rajasthan-tour']) }}">Get a quote ↗</a>
                         </article>
                     </div>
                 </div>
@@ -164,7 +164,7 @@
                             <p>Tell us your dates and group size, and we'll shape the route around you.</p>
                         </div>
                         <a class="rj-btn rj-btn--gold"
-                            href="mailto:info@akashjourney.com?subject=Rajasthan%20journey">Plan this journey ↗</a>
+                            href="{{ route('quote.create', ['destination' => 'rajasthan-tour']) }}">Plan this journey ↗</a>
                     </div>
                 </div>
             </section>
