@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\TourController;
@@ -10,10 +11,16 @@ Route::view('/about', 'about')->name('about');
 Route::view('/privacy', 'privacy')->name('privacy');
 Route::view('/contact', 'contact')->name('contact');
 Route::view('/airport-pickup-drop-service', 'airpot')->name('airport-pickup-drop-service');
-Route::view('/rajasthan-tour', 'destinations.rajasthan.rajasthan')->name('destinations.rajasthan');
-Route::view('/delhi', 'destinations.delhi.show')->name('destinations.delhi');
-Route::view('/jammu-kashmir', 'destinations.jammu.jammu')->name('destinations.jammu-kashmir');
-Route::view('/himachal-pradesh', 'destinations.himachal.himachal')->name('destinations.himachal-pradesh');
+
+// Destination pages keep their old URLs. These names are still used by older views.
+foreach ([
+    'rajasthan-tour' => 'destinations.rajasthan',
+    'delhi' => 'destinations.delhi',
+    'jammu-kashmir' => 'destinations.jammu-kashmir',
+    'himachal-pradesh' => 'destinations.himachal-pradesh',
+] as $slug => $name) {
+    Route::get('/'.$slug, [DestinationController::class, 'show'])->defaults('slug', $slug)->name($name);
+}
 // Enquiries. Both forms save a lead first, then email; see LeadController.
 Route::post('/contact', [LeadController::class, 'store'])
     ->defaults('lead_type', 'contact')
@@ -31,16 +38,13 @@ if (app()->environment('local', 'testing')) {
     Route::view('/_preview/components', 'preview.components')->name('preview.components');
 }
 
-$destinations = [
-    'agra' => ['name' => 'Agra', 'eyebrow' => 'A monument to wonder', 'title' => 'Let the marble glow.', 'description' => 'Go beyond a single photograph. Agra rewards early starts, slower walks, and the stories held in every carved and inlaid detail.', 'image' => 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1400&q=85', 'duration' => '2 Days / 1 Night'],
-    'himachal-pradesh' => ['name' => 'Himachal Pradesh', 'eyebrow' => 'Take the scenic route', 'title' => 'Make room for mountain time.', 'description' => 'Trade busy days for pine trails, small cafés, warm homestays, and the kind of mornings that do not need an agenda.', 'image' => 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1400&q=85', 'duration' => '5 Days / 4 Nights'],
-];
 
 $blogs = require resource_path('views/blog/data.php');
 
 Route::get('/', HomeController::class)->name('home');
 
 // One view serves every published tour; drafts return 404.
+Route::get('/tours', [TourController::class, 'index'])->name('tours.index');
 Route::get('/tours/{slug}', [TourController::class, 'show'])->name('tours.show');
 
 Route::get('/blog', function () use ($blogs) {
@@ -55,8 +59,8 @@ Route::get('/blog/{slug}', function (string $slug) use ($blogs) {
     return view('blog.show', ['blog' => $blogs[$slug], 'slug' => $slug]);
 })->name('blog.show');
 
-Route::get('/{slug}', function (string $slug) use ($destinations) {
-    abort_unless(isset($destinations[$slug]), 404);
-
-    return view('destinations.show', ['destination' => $destinations[$slug]]);
-})->name('destinations.show');
+// Every destination page: /delhi, /agra, /rajasthan-tour, /jammu-kashmir, /himachal-pradesh.
+// Keep this last: it matches any single word not taken above.
+Route::get('/{slug}', [DestinationController::class, 'show'])
+    ->where('slug', '[a-z0-9-]+')
+    ->name('destinations.show');

@@ -24,7 +24,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer(['layouts.app', 'pages.*', 'tours.*', 'preview.*'], NavigationComposer::class);
+        View::composer(['layouts.app', 'pages.*', 'tours.*', 'destinations.*', 'preview.*'], NavigationComposer::class);
 
         // Enquiry forms: a few tries a minute per visitor, and a daily cap against floods.
         RateLimiter::for('leads', function (Request $request) {

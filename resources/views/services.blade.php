@@ -65,7 +65,7 @@
                         <div class="service-icon">◌</div>
                         <div>
                             <h3>Local experiences</h3>
-                            <p>Meet the makers, cooks, guides, and storytellers who make each destination more than a
+                            <p>Meet the makers, cooks and storytellers who make each destination more than a
                                 backdrop.</p>
                         </div><span class="service-arrow">↗</span>
                     </article>

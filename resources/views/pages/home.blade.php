@@ -8,12 +8,12 @@
 
 @section('seo')
     <x-seo title="Private North India tours with your own car and driver"
-        description="Private tours of Delhi, Agra, Jaipur, Rajasthan, Himachal and Kashmir. Tell us your dates and we plan the route, hotels and guides around you." />
+        description="Private tours of Delhi, Agra, Jaipur, Rajasthan, Himachal and Kashmir. Tell us your dates and we plan the route and hotels around you." />
 @endsection
 
 @section('content')
     <x-page-hero home title="Private North India tours, with your own car and driver" photo="hero">
-        <p>Delhi, Agra, Jaipur, Rajasthan and the Himalaya. Tell us your dates and we plan the route, hotels and guides around you.</p>
+        <p>Delhi, Agra, Jaipur, Rajasthan and the Himalaya. Tell us your dates and we plan the route{{ $claims['guides_arranged'] ? ', hotels and guides' : ' and hotels' }} around you.</p>
         <x-slot:action>
             <div class="page-hero__actions">
                 <x-button href="#quote">Get my quote</x-button>

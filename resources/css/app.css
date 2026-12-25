@@ -26,3 +26,4 @@
 /* Page styles: one file per page, only for what that page truly needs. */
 @import './pages/home.css';
 @import './pages/tour.css';
+@import './pages/destination.css';

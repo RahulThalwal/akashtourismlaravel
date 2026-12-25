@@ -1,94 +1,121 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">@include('partials.seo', [
-        'seoTitle' => $destination['name'] . ' Travel Guide | Akash Tourism',
-        'seoDescription' => $destination['description'],
-        'seoImage' => $destination['image'],
-        'seoType' => 'website',
-        'seoSchema' => [
-            '@context' => 'https://schema.org',
-            '@type' => 'TouristDestination',
-            'name' => $destination['name'],
-            'description' => $destination['description'],
-            'image' => $destination['image'],
-            'touristType' => 'Leisure travelers',
-        ],
-    ])@vite(['resources/css/legacy.css', 'resources/js/legacy.js'])
-</head>
+{{--
+    One view for every destination (REDESIGN.md, "Layout of each page type": destination page).
+    $hero and each sight's photo are already cleared by the controller when a tour card below uses them.
+--}}
 
-<body class="destination-page">
-    <div class="site-shell">
-              @include('partials.navbar')
-        <main>
-            <section class="destination-detail-hero">
-                <div class="destination-detail-copy"><a class="back-to-blog" href="{{ url('/#destinations') }}">← All
-                        destinations</a>
-                    <p class="eyebrow"><span></span> {{ $destination['eyebrow'] }}</p>
-                    <h1>{{ $destination['name'] }}<br><em>{{ $destination['title'] }}</em></h1>
-                    <p>{{ $destination['description'] }}</p><a class="primary-button"
-                        href="{{ route('quote.create', ['destination' => \Illuminate\Support\Str::slug($destination['name'])]) }}">Plan
-                        this journey <span>↗</span></a>
+@php
+    $tourCount = $tours->count();
+@endphp
+
+@section('seo')
+    <x-seo :title="$destination->seo_title ?: $destination->name.': private tours with a car and driver'"
+        :description="$destination->seo_description ?: $destination->summary"
+        :image="$hero ? 'images/photos/'.$hero.'-'.last(config('photos.'.$hero.'.widths')).'.webp' : null" />
+@endsection
+
+@section('content')
+    <x-page-hero :title="$destination->name" :breadcrumb="[['label' => $destination->name]]" :photo="$hero">
+        @if ($destination->summary)
+            <p>{{ $destination->summary }}</p>
+        @endif
+        <x-slot:action>
+            <x-button href="#enquire">Plan a trip here</x-button>
+        </x-slot:action>
+    </x-page-hero>
+
+    <section class="section" aria-labelledby="about-title">
+        <div class="container split">
+            <div class="split__aside">
+                <h2 id="about-title">About {{ $destination->name }}</h2>
+                <dl class="destination-facts">
+                    @if ($destination->best_months)
+                        <div class="destination-facts__item">
+                            <dt>Best months</dt>
+                            <dd>{{ $destination->best_months }}</dd>
+                        </div>
+                    @endif
+                    @if ($destination->days_needed)
+                        <div class="destination-facts__item">
+                            <dt>Time needed</dt>
+                            <dd>{{ $destination->days_needed }}</dd>
+                        </div>
+                    @endif
+                    @if ($tourCount > 0)
+                        <div class="destination-facts__item">
+                            <dt>Our tours</dt>
+                            <dd><a href="#tours">{{ trans_choice('{1} :count tour visits|[2,*] :count tours visit', $tourCount, ['count' => $tourCount]) }} {{ $destination->name }}</a></dd>
+                        </div>
+                    @endif
+                </dl>
+            </div>
+            <div class="split__main destination-intro">
+                <p>{{ $destination->description ?: $destination->summary }}</p>
+            </div>
+        </div>
+    </section>
+
+    @if ($sights->isNotEmpty())
+        <section class="section section--mist" aria-labelledby="sights-title">
+            <div class="container">
+                <h2 class="section__title" id="sights-title">What to see</h2>
+                <ul class="destination-sights">
+                    @foreach ($sights as $sight)
+                        <li @class(['destination-sights__item', 'destination-sights__item--photo' => $sight['photo']])>
+                            @if ($sight['photo'])
+                                <x-photo :name="$sight['photo']" class="destination-sights__photo" sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 88vw" />
+                            @endif
+                            <h3 class="destination-sights__name">{{ $sight['name'] }}</h3>
+                            @if ($sight['text'])
+                                <p class="destination-sights__text">{{ $sight['text'] }}</p>
+                            @endif
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </section>
+    @endif
+
+    <section class="section" id="tours" aria-labelledby="tours-title">
+        <div class="container">
+            <div class="section__header">
+                <h2 id="tours-title">Private tours that visit {{ $destination->name }}</h2>
+                @if ($toursIndexUrl)
+                    <a class="text-link" href="{{ $toursIndexUrl }}">See all tours</a>
+                @endif
+            </div>
+            @if ($tourCount > 0)
+                <div class="card-grid card-grid--three">
+                    @foreach ($tours as $tour)
+                        <x-tour-card :tour="$tour" />
+                    @endforeach
                 </div>
-                <div class="destination-detail-image"><img src="{{ $destination['image'] }}"
-                        alt="{{ $destination['name'] }} travel destination"><span>{{ $destination['duration'] }} /
-                        AKASH TOURISM</span></div>
-            </section>
-            <section class="destination-detail-info">
-                <p class="eyebrow dark"><span></span> A considered escape</p>
-                <h2>Come for the view.<br><em>Stay for the feeling.</em></h2>
-                <div>
-                    <p>Every Akash Tourism route is designed around more than a landmark. We pair the essential sights
-                        with local encounters, thoughtful stays, and enough open space to make the day your own.</p><a
-                        class="text-link" href="{{ route('services') }}">View travel services <span>↗</span></a>
-                </div>
-            </section>
-            @if(isset($destination['highlights']))
-<section class="destination-highlights">
-    <p class="eyebrow dark"><span></span> Trip highlights</p>
-    <h2>What makes it<br><em>unforgettable.</em></h2>
-    <ul>
-        @foreach($destination['highlights'] as $highlight)
-            <li>{{ $highlight }}</li>
-        @endforeach
-    </ul>
-</section>
-@endif
+            @else
+                <p class="muted">We plan trips here on request. Tell us your dates and what you would like to see.</p>
+            @endif
+        </div>
+    </section>
 
-@if(isset($destination['itinerary']))
-<section class="destination-itinerary">
-    <p class="eyebrow dark"><span></span> Suggested route</p>
-    <h2>Your days<br><em>on the ground.</em></h2>
-    <div class="itinerary-list">
-        @foreach($destination['itinerary'] as $stop)
-            <div class="itinerary-item">
-                <span class="itinerary-day">{{ $stop['day'] }}</span>
-                <div>
-                    <h3>{{ $stop['title'] }}</h3>
-                    <p>{{ $stop['description'] }}</p>
+    @if ($faqs->isNotEmpty())
+        <section class="section" aria-labelledby="destination-faq-title">
+            <div class="container split">
+                <div class="split__aside">
+                    <h2 id="destination-faq-title">Questions about {{ $destination->name }}</h2>
+                </div>
+                <div class="split__main">
+                    <x-faq :items="$faqs" schema />
                 </div>
             </div>
-        @endforeach
-    </div>
-</section>
-@endif
-        </main>
-        @include('partials.footer')
-    </div>
-    <div class="search-modal" role="dialog" aria-modal="true" aria-label="Search destinations" hidden>
-        <div class="search-panel"><button class="modal-close" type="button" aria-label="Close search">×</button>
-            <p class="eyebrow dark"><span></span> Find your next story</p>
-            <h2>Where will you<br><em>wander?</em></h2>
-            <form data-search-form><label for="destination-search">Search a place</label>
-                <div class="search-input"><input id="destination-search" type="search"
-                        placeholder="Try 'mountains' or 'Agra'"><button type="submit"
-                        aria-label="Submit search">↗</button></div>
-                <p class="search-result" aria-live="polite"></p>
-            </form>
-        </div>
-    </div>
-</body>
+        </section>
+    @endif
 
-</html>
+    <x-quote-section id="enquire" :title="'Plan your trip to '.$destination->name" :whatsapp="$whatsappUrl">
+        <x-slot:intro>Rough dates are fine. We reply with a route and a price for your group.</x-slot:intro>
+        <x-lead-form id="destination-lead" :action="route('quote.store')" :tours="$navTours" :destinations="$navDestinations" :selected="'destination:'.$destination->slug" />
+    </x-quote-section>
+@endsection
+
+@section('mobile-bar')
+    <x-mobile-bar :whatsapp="$whatsappUrl" quote="#enquire" />
+@endsection

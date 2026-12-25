@@ -10,11 +10,18 @@ use Illuminate\Database\Seeder;
  * The seven tours from REDESIGN.md. Every tour starts as a draft (published_at null)
  * with a draft itinerary, until the owner approves it. See CONTENT-NEEDED.md.
  *
- * Safe to run again: it only creates tours, days and prices that are missing, and only
- * fills photo and card-line fields that are still empty. It never overwrites edits.
+ * Safe to run again:
+ * - While a tour's itinerary is still a draft (itinerary_is_draft = true), its text, route
+ *   and day-by-day plan are refreshed from this file, so draft changes reach every copy.
+ * - Once the owner approves a plan (itinerary_is_draft = false), the tour is never changed.
+ * - Tour photos are only filled in where empty. Prices are only added to a tour that has none.
+ *   Nothing is ever deleted, and published_at is never changed.
  */
 class TourSeeder extends Seeder
 {
+    /** Fields that are only set when empty, so a chosen photo is never replaced. */
+    private const FILL_ONLY = ['card_image', 'gallery'];
+
     public function run(): void
     {
         $destinations = Destination::pluck('id', 'slug');
@@ -30,8 +37,10 @@ class TourSeeder extends Seeder
                 $data + ['sort_order' => $order + 1, 'itinerary_is_draft' => true, 'published_at' => null],
             );
 
-            // Photos and card lines were added after the first release of this seeder: fill them in where empty.
-            foreach (['card_image', 'gallery', 'card_line'] as $field) {
+            if ($tour->itinerary_is_draft) {
+                $tour->fill(collect($data)->except(self::FILL_ONLY)->all());
+            }
+            foreach (self::FILL_ONLY as $field) {
                 if (blank($tour->{$field}) && filled($data[$field] ?? null)) {
                     $tour->{$field} = $data[$field];
                 }
@@ -39,11 +48,17 @@ class TourSeeder extends Seeder
             $tour->save();
 
             foreach ($days as $number => $day) {
-                $tourDay = $tour->itinerary()->firstOrCreate(['day_number' => $number + 1], $day);
+                $image = $day['image'] ?? null;
+                unset($day['image']);
 
-                if (blank($tourDay->image) && filled($day['image'] ?? null)) {
-                    $tourDay->update(['image' => $day['image']]);
+                $tourDay = $tour->itinerary()->firstOrNew(['day_number' => $number + 1]);
+                if (! $tourDay->exists || $tour->itinerary_is_draft) {
+                    // A draft day is replaced whole, its photo too: days move when a plan changes.
+                    $tourDay->fill($day + ['drive_time' => null, 'meals' => null, 'overnight' => null, 'image' => $image]);
+                } elseif (blank($tourDay->image) && $image) {
+                    $tourDay->image = $image;
                 }
+                $tourDay->save();
             }
 
             if ($tour->prices()->doesntExist()) {
@@ -107,19 +122,23 @@ class TourSeeder extends Seeder
                     'Monument entry fees',
                     'Lunches and dinners',
                 ],
+                'notes' => [
+                    'If day 3 or day 4 is a Friday, when the Taj Mahal is closed, we visit it on the other day.',
+                    'Day 6 suits flights after about 6 pm. For an earlier flight, add a night in Delhi.',
+                ],
                 'days_plan' => [
                     ['title' => 'Arrive in Delhi', 'description' => 'Your driver meets you at the airport and takes you to your hotel. The rest of the day is yours to rest.', 'overnight' => 'Delhi'],
                     ['title' => 'Old and New Delhi', 'description' => 'Jama Masjid and the lanes of Chandni Chowk in the morning, then Humayun\'s Tomb, India Gate and Qutub Minar.', 'overnight' => 'Delhi'],
-                    ['title' => 'Drive to Agra', 'description' => 'Drive to Agra on the expressway. Agra Fort in the afternoon, then the Taj Mahal from Mehtab Bagh at sunset.', 'drive_time' => 'about 4 h', 'overnight' => 'Agra'],
+                    ['title' => 'Drive to Agra', 'description' => 'Drive to Agra on the expressway. Agra Fort in the afternoon, then the Taj Mahal from Mehtab Bagh at sunset. If day 4 is a Friday, we visit the Taj Mahal itself this afternoon.', 'drive_time' => 'about 4 h', 'overnight' => 'Agra'],
                     ['title' => 'Taj Mahal at sunrise, drive to Jaipur', 'description' => 'The Taj Mahal at sunrise, back to the hotel for breakfast, then the drive to Jaipur with a stop at Fatehpur Sikri. '.$tajFriday, 'drive_time' => 'about 5 h', 'overnight' => 'Jaipur', 'image' => 'hero'],
                     ['title' => 'Jaipur', 'description' => 'Amber Fort in the morning, then City Palace, Jantar Mantar, Hawa Mahal and the old city bazaars.', 'overnight' => 'Jaipur'],
-                    ['title' => 'Drive to Delhi and fly home', 'description' => 'Drive back to Delhi for your flight. Your driver takes you straight to the airport.', 'drive_time' => 'about 5 to 6 h'],
+                    ['title' => 'Drive to Delhi and fly home', 'description' => 'Drive back to Delhi and straight to the airport. This suits flights after about 6 pm; for an earlier flight, add a night in Delhi.', 'drive_time' => 'about 5 to 6 h'],
                 ],
                 'destinations' => ['delhi', 'agra', 'rajasthan-tour'],
             ],
             [
                 'slug' => 'taj-mahal-day-trip-from-delhi',
-                'card_line' => 'Early pickup at your Delhi hotel, back the same evening.',
+                'card_line' => 'A long day: about 8 hours in the car, back in Delhi the same evening.',
                 'card_image' => 'taj-day',
                 'name' => 'Taj Mahal day trip from Delhi',
                 'short_name' => 'Taj Mahal day trip',
@@ -128,7 +147,7 @@ class TourSeeder extends Seeder
                 'nights' => 0,
                 'start_city' => 'Delhi',
                 'end_city' => 'Delhi',
-                'pace' => 'Full day, early start',
+                'pace' => 'A long day, with about 8 hours in the car',
                 'best_for' => 'a short stay in Delhi',
                 'region' => 'golden-triangle',
                 'interests' => ['heritage'],
@@ -151,59 +170,69 @@ class TourSeeder extends Seeder
                     'Monument entry fees',
                     'Lunch',
                 ],
+                'notes' => [
+                    'This is a long day, with about 8 hours in the car: about 4 hours each way.',
+                    'Not available on Fridays, when the Taj Mahal is closed.',
+                ],
                 'days_plan' => [
-                    ['title' => 'Delhi to Agra and back', 'description' => 'An early pickup at your Delhi hotel, then the expressway to Agra. The Taj Mahal, lunch, then Agra Fort before the drive back to Delhi in the evening. '.$tajFriday, 'drive_time' => 'about 4 h each way'],
+                    ['title' => 'Delhi to Agra and back', 'description' => 'An early pickup at your Delhi hotel, then the expressway to Agra. The Taj Mahal, lunch, then Agra Fort before the drive back to Delhi in the evening. A long day, with about 8 hours in the car. Not on Fridays, when the Taj Mahal is closed.', 'drive_time' => 'about 4 h each way'],
                 ],
                 'destinations' => ['agra', 'delhi'],
             ],
             [
                 'slug' => 'rajasthan-private-tour',
-                'card_line' => 'A night at a desert camp near Jaisalmer and two days by Lake Pichola in Udaipur.',
+                'card_line' => 'A night at a desert camp near Jaisalmer, the Ranakpur temple and two nights in Udaipur.',
                 'card_image' => 'jaisalmer',
                 'name' => 'Rajasthan private tour',
                 'short_name' => 'Rajasthan',
-                'summary' => 'Jaipur, Jodhpur, Jaisalmer and Udaipur in ten days, at a pace that leaves time to look around.',
+                'summary' => 'Jaipur, Jodhpur, Jaisalmer and Udaipur in ten days, with the Ranakpur temple on the way.',
                 'days' => 10,
                 'nights' => 9,
-                'start_city' => 'Delhi',
+                'start_city' => 'Jaipur',
                 'end_city' => 'Udaipur',
-                'pace' => 'Relaxed',
+                'pace' => 'Relaxed, with some long drives',
                 'best_for' => 'slow travellers who want forts, palaces and the desert',
                 'region' => 'rajasthan',
                 'interests' => ['heritage', 'desert'],
                 'is_featured' => true,
                 'route' => [
-                    ['name' => 'Delhi'],
-                    ['name' => 'Jaipur', 'drive' => 'about 5 h'],
+                    ['name' => 'Jaipur'],
                     ['name' => 'Jodhpur', 'drive' => 'about 6 h'],
                     ['name' => 'Jaisalmer', 'drive' => 'about 5 h'],
-                    ['name' => 'Udaipur', 'drive' => 'about 9 h'],
+                    ['name' => 'Jodhpur', 'drive' => 'about 5 h'],
+                    ['name' => 'Ranakpur', 'drive' => 'about 3 h'],
+                    ['name' => 'Udaipur', 'drive' => 'about 2.5 h'],
                 ],
                 'highlights' => [
                     'Amber Fort and the old city of Jaipur',
                     'Mehrangarh Fort above the blue houses of Jodhpur',
                     'Jaisalmer Fort and a night at a desert camp',
+                    'The carved marble Jain temple at Ranakpur',
                     'Lake Pichola and the City Palace in Udaipur',
                 ],
                 'inclusions' => [
                     'Private air-conditioned car and driver for the whole trip',
+                    'Pickup in Jaipur and drop in Udaipur',
                     '9 nights in hotels at the level you choose, one of them at a desert camp',
                 ],
                 'exclusions' => [
-                    'Flights',
+                    'Travel to Jaipur and from Udaipur',
                     'Monument entry fees',
                     'Lunches and dinners',
                 ],
+                'notes' => [
+                    'The tour starts in Jaipur and ends in Udaipur, so you need a flight or train to Jaipur and from Udaipur.',
+                ],
                 'days_plan' => [
-                    ['title' => 'Delhi to Jaipur', 'description' => 'Pickup in Delhi and the drive to Jaipur. Evening free in the old city.', 'drive_time' => 'about 5 h', 'overnight' => 'Jaipur'],
+                    ['title' => 'Arrive in Jaipur', 'description' => 'Pickup at Jaipur airport or station and transfer to your hotel. Evening free in the old city.', 'overnight' => 'Jaipur'],
                     ['title' => 'Jaipur', 'description' => 'Amber Fort, City Palace, Hawa Mahal and the bazaars.', 'overnight' => 'Jaipur'],
                     ['title' => 'Drive to Jodhpur', 'description' => 'A long road day across Rajasthan, with stops on the way.', 'drive_time' => 'about 6 h', 'overnight' => 'Jodhpur'],
                     ['title' => 'Jodhpur', 'description' => 'Mehrangarh Fort, Jaswant Thada and the clock tower market.', 'overnight' => 'Jodhpur'],
                     ['title' => 'Drive to Jaisalmer', 'description' => 'Into the Thar desert. Sunset at Bada Bagh.', 'drive_time' => 'about 5 h', 'overnight' => 'Jaisalmer'],
                     ['title' => 'Jaisalmer and the desert camp', 'description' => 'Jaisalmer Fort and the havelis in the morning, then out to the dunes for the night.', 'overnight' => 'Desert camp near Jaisalmer'],
-                    ['title' => 'Long drive to Udaipur', 'description' => 'A full day on the road with stops for meals and rest. No sightseeing today.', 'drive_time' => 'about 9 h', 'overnight' => 'Udaipur'],
+                    ['title' => 'Back to Jodhpur', 'description' => 'Drive back to Jodhpur, which breaks the long road to Udaipur in two. Evening free.', 'drive_time' => 'about 5 h', 'overnight' => 'Jodhpur'],
+                    ['title' => 'To Udaipur via Ranakpur', 'description' => 'Drive south through the Aravalli hills to the Jain temple at Ranakpur, then on to Udaipur.', 'drive_time' => 'about 3 h, then 2.5 h', 'overnight' => 'Udaipur'],
                     ['title' => 'Udaipur', 'description' => 'City Palace, Jagdish Temple and a boat on Lake Pichola.', 'overnight' => 'Udaipur'],
-                    ['title' => 'Udaipur, an easy day', 'description' => 'A free day to rest after the long drive, or to see Saheliyon ki Bari and the old city at your own pace.', 'overnight' => 'Udaipur'],
                     ['title' => 'Leave from Udaipur', 'description' => 'Drop at Udaipur airport or station.'],
                 ],
                 'destinations' => ['rajasthan-tour'],
@@ -219,6 +248,7 @@ class TourSeeder extends Seeder
                 'start_city' => 'Delhi',
                 'end_city' => 'Delhi',
                 'pace' => 'Moderate',
+                'best_months' => 'October to June',
                 'best_for' => 'history with a chance to see tigers',
                 'region' => 'golden-triangle',
                 'interests' => ['heritage', 'wildlife'],
@@ -231,7 +261,7 @@ class TourSeeder extends Seeder
                 ],
                 'highlights' => [
                     'Old Delhi and Humayun\'s Tomb',
-                    'The Taj Mahal at sunrise',
+                    'The Taj Mahal',
                     'Two jeep safaris in Ranthambore National Park',
                     'Amber Fort and the old city of Jaipur',
                 ],
@@ -245,24 +275,29 @@ class TourSeeder extends Seeder
                     'Monument entry fees and safari permits',
                     'Lunches and dinners',
                 ],
+                'notes' => [
+                    'Ranthambore\'s season is October to June. The park\'s main zones close in the monsoon.',
+                    'Safari permits are limited and sell out, so they are booked as early as possible.',
+                    'If day 3 is a Friday, when the Taj Mahal is closed, we visit it early on day 4 instead.',
+                ],
                 'days_plan' => [
                     ['title' => 'Arrive in Delhi', 'description' => 'Airport pickup and transfer to your hotel.', 'overnight' => 'Delhi'],
                     ['title' => 'Old and New Delhi', 'description' => 'Chandni Chowk, Jama Masjid, Humayun\'s Tomb and Qutub Minar.', 'overnight' => 'Delhi'],
-                    ['title' => 'Drive to Agra', 'description' => 'Agra Fort in the afternoon and the Taj Mahal from Mehtab Bagh at sunset.', 'drive_time' => 'about 4 h', 'overnight' => 'Agra'],
-                    ['title' => 'Taj Mahal at sunrise, drive to Ranthambore', 'description' => 'The Taj Mahal at sunrise, then the drive to Ranthambore. '.$tajFriday, 'drive_time' => 'about 6 h', 'overnight' => 'Ranthambore'],
+                    ['title' => 'Drive to Agra, the Taj Mahal', 'description' => 'Drive to Agra. Agra Fort, then the Taj Mahal in the afternoon.', 'drive_time' => 'about 4 h', 'overnight' => 'Agra'],
+                    ['title' => 'Drive to Ranthambore', 'description' => 'Leave after breakfast for Ranthambore. If day 3 was a Friday, we visit the Taj Mahal early this morning before we go. '.$tajFriday, 'drive_time' => 'about 6 h', 'overnight' => 'Ranthambore'],
                     ['title' => 'Ranthambore safaris', 'description' => 'A morning and an afternoon jeep safari in the national park. Sightings are never certain.', 'overnight' => 'Ranthambore'],
                     ['title' => 'Drive to Jaipur', 'description' => 'Drive to Jaipur and spend the afternoon in the old city bazaars.', 'drive_time' => 'about 4 h', 'overnight' => 'Jaipur'],
                     ['title' => 'Jaipur', 'description' => 'Amber Fort, City Palace and Hawa Mahal.', 'overnight' => 'Jaipur'],
-                    ['title' => 'Drive to Delhi and fly home', 'description' => 'Drive back to Delhi and straight to the airport.', 'drive_time' => 'about 5 to 6 h'],
+                    ['title' => 'Drive to Delhi and fly home', 'description' => 'Drive back to Delhi and straight to the airport. This suits flights after about 6 pm.', 'drive_time' => 'about 5 to 6 h'],
                 ],
                 'destinations' => ['delhi', 'agra', 'rajasthan-tour'],
             ],
             [
                 'slug' => 'golden-triangle-varanasi',
-                'card_line' => 'A short flight from Jaipur for the evening aarti and a sunrise boat on the Ganges.',
+                'card_line' => 'Delhi, Jaipur and Agra by road, then an evening flight to Varanasi for a day on the Ganges.',
                 'name' => 'Golden Triangle with Varanasi',
                 'short_name' => 'Golden Triangle with Varanasi',
-                'summary' => 'Delhi, Agra and Jaipur by road, then a short flight to Varanasi on the Ganges.',
+                'summary' => 'Delhi, Jaipur and Agra by road, then a flight to Varanasi on the Ganges.',
                 'days' => 8,
                 'nights' => 7,
                 'start_city' => 'Delhi',
@@ -273,49 +308,54 @@ class TourSeeder extends Seeder
                 'interests' => ['heritage', 'spiritual'],
                 'route' => [
                     ['name' => 'Delhi'],
-                    ['name' => 'Agra', 'drive' => 'about 4 h'],
-                    ['name' => 'Jaipur', 'drive' => 'about 5 h'],
+                    ['name' => 'Jaipur', 'drive' => 'about 5 to 6 h'],
+                    ['name' => 'Agra', 'drive' => 'about 5 h'],
+                    ['name' => 'Delhi', 'drive' => 'about 4 h'],
                     ['name' => 'Varanasi', 'drive' => 'flight'],
                     ['name' => 'Delhi', 'drive' => 'flight'],
                 ],
                 'highlights' => [
                     'Old Delhi and Humayun\'s Tomb',
-                    'The Taj Mahal at sunrise',
                     'Amber Fort in Jaipur',
-                    'Evening aarti on the ghats and a sunrise boat on the Ganges',
+                    'The Taj Mahal',
+                    'A sunrise boat on the Ganges and the evening aarti on the ghats',
                     'Sarnath, where the Buddha gave his first sermon',
                 ],
                 'inclusions' => [
-                    'Private air-conditioned car and driver in Delhi, Agra and Jaipur',
-                    'Car and local guide in Varanasi',
+                    'Private air-conditioned car and driver in Delhi, Jaipur and Agra',
+                    'Car and driver in Varanasi',
                     '7 nights in hotels at the level you choose',
                 ],
                 'exclusions' => [
-                    'Domestic flights from Jaipur to Varanasi and Varanasi to Delhi',
+                    'Flights from Delhi to Varanasi and back (we help you choose them)',
                     'International flights and your India visa',
                     'Monument entry fees',
+                ],
+                'notes' => [
+                    'Flights to and from Varanasi are not included. We help you choose them.',
+                    'If day 6 is a Friday, when the Taj Mahal is closed, we visit it on day 5 instead.',
                 ],
                 'days_plan' => [
                     ['title' => 'Arrive in Delhi', 'description' => 'Airport pickup and transfer to your hotel.', 'overnight' => 'Delhi'],
                     ['title' => 'Old and New Delhi', 'description' => 'Chandni Chowk, Jama Masjid, Humayun\'s Tomb and Qutub Minar.', 'overnight' => 'Delhi'],
-                    ['title' => 'Drive to Agra', 'description' => 'Agra Fort in the afternoon and the Taj Mahal from Mehtab Bagh at sunset.', 'drive_time' => 'about 4 h', 'overnight' => 'Agra'],
-                    ['title' => 'Taj Mahal at sunrise, drive to Jaipur', 'description' => 'The Taj Mahal at sunrise, then the drive to Jaipur via Fatehpur Sikri. '.$tajFriday, 'drive_time' => 'about 5 h', 'overnight' => 'Jaipur', 'image' => 'hero'],
+                    ['title' => 'Drive to Jaipur', 'description' => 'Drive to Jaipur. Afternoon in the old city bazaars.', 'drive_time' => 'about 5 to 6 h', 'overnight' => 'Jaipur'],
                     ['title' => 'Jaipur', 'description' => 'Amber Fort, City Palace and Hawa Mahal.', 'overnight' => 'Jaipur'],
-                    ['title' => 'Fly to Varanasi', 'description' => 'Drop at Jaipur airport for the flight to Varanasi. Evening aarti on the ghats.', 'overnight' => 'Varanasi'],
-                    ['title' => 'Varanasi and Sarnath', 'description' => 'A boat on the Ganges at sunrise, the old city lanes, then Sarnath in the afternoon.', 'overnight' => 'Varanasi'],
+                    ['title' => 'Drive to Agra', 'description' => 'Drive to Agra with a stop at Fatehpur Sikri. Agra Fort in the afternoon. If day 6 is a Friday, we visit the Taj Mahal this afternoon instead.', 'drive_time' => 'about 5 h', 'overnight' => 'Agra'],
+                    ['title' => 'Taj Mahal, then an evening flight to Varanasi', 'description' => 'The Taj Mahal in the morning, then the drive to Delhi airport for an evening flight to Varanasi. '.$tajFriday, 'drive_time' => 'about 4 h, then a flight', 'overnight' => 'Varanasi', 'image' => 'hero'],
+                    ['title' => 'Varanasi and Sarnath', 'description' => 'A boat on the Ganges at sunrise and the old city lanes, Sarnath in the afternoon, then the evening aarti on the ghats.', 'overnight' => 'Varanasi'],
                     ['title' => 'Fly to Delhi', 'description' => 'Flight back to Delhi for your connection home.'],
                 ],
                 'destinations' => ['delhi', 'agra', 'rajasthan-tour'],
             ],
             [
                 'slug' => 'himachal-tour-package',
-                'card_line' => 'Shimla and Manali, with the road through the Kullu valley between them.',
+                'card_line' => 'Shimla, then two full days around Manali, with the Kullu valley road between them.',
                 'card_image' => 'manali',
                 'name' => 'Himachal tour package',
                 'short_name' => 'Himachal',
-                'summary' => 'Shimla and Manali in five days, by private car on the mountain roads.',
-                'days' => 5,
-                'nights' => 4,
+                'summary' => 'Shimla and Manali in six days, by private car on the mountain roads.',
+                'days' => 6,
+                'nights' => 5,
                 'start_city' => 'Chandigarh',
                 'end_city' => 'Chandigarh',
                 'pace' => 'Moderate, with long mountain drives',
@@ -333,25 +373,30 @@ class TourSeeder extends Seeder
                     'The road along the Beas river through the Kullu valley',
                     'Hadimba Temple and Old Manali',
                     'Solang Valley',
+                    'A free day in Manali',
                 ],
                 'inclusions' => [
                     'Private car and driver for the whole trip',
-                    '4 nights in hotels at the level you choose',
+                    '5 nights in hotels at the level you choose',
                 ],
                 'exclusions' => [
                     'Travel to Chandigarh',
                     'Activity fees in Solang Valley',
                     'Lunches and dinners',
                 ],
+                'notes' => [
+                    'Two days are long mountain drives. Snow can close roads near Manali and Solang in winter.',
+                ],
                 'days_plan' => [
                     ['title' => 'Chandigarh to Shimla', 'description' => 'Pickup in Chandigarh and the climb into the hills. Evening on Mall Road.', 'drive_time' => 'about 3 to 4 h', 'overnight' => 'Shimla'],
                     ['title' => 'Shimla and Kufri', 'description' => 'The Ridge, Christ Church and Jakhu Temple, with a trip out to Kufri.', 'overnight' => 'Shimla'],
                     ['title' => 'Drive to Manali', 'description' => 'A long mountain road through the Kullu valley, with stops on the way.', 'drive_time' => 'about 7 to 8 h', 'overnight' => 'Manali'],
                     ['title' => 'Manali and Solang Valley', 'description' => 'Hadimba Temple and Old Manali, then Solang Valley.', 'overnight' => 'Manali'],
+                    ['title' => 'Manali at your own pace', 'description' => 'A free day: the hot springs at Vashisht, a walk in the cedar forest, or the cafés of Old Manali.', 'overnight' => 'Manali'],
                     ['title' => 'Drive to Chandigarh', 'description' => 'The drive back down to Chandigarh for your onward travel.', 'drive_time' => 'about 8 h'],
                 ],
-                // Same length as the old "Himachal, slowly" package, but that card names no places.
-                // Hidden ("Price on request") until the owner confirms it is this route.
+                // From the old "Himachal, slowly" package (5 days / 4 nights, no places named).
+                // The tour is now 6 days, so it is held back: the site shows "Price on request".
                 'prices' => [
                     ['price_per_person' => 31500, 'currency' => 'INR', 'source' => 'Old services page: Himachal, 5 days / 4 nights', 'needs_confirmation' => true],
                 ],
@@ -389,8 +434,12 @@ class TourSeeder extends Seeder
                 ],
                 'exclusions' => [
                     'Flights to and from Srinagar',
-                    'Gondola tickets',
+                    'Gulmarg gondola tickets (we help you book them)',
                     'Lunches and dinners',
+                ],
+                'notes' => [
+                    'Check your government\'s travel advice for Jammu and Kashmir before you book, and again before you travel.',
+                    'Gondola tickets are not included and often sell out. We help you book them.',
                 ],
                 'days_plan' => [
                     ['title' => 'Arrive in Srinagar', 'description' => 'Airport pickup, then a shikara ride on Dal Lake and a night on a houseboat.', 'overnight' => 'Houseboat on Dal Lake'],

@@ -51,19 +51,27 @@ These are in the `faqs` table with `needs_confirmation` set. They are hidden in 
 
 ## Tours: draft itineraries for approval
 
-All seven tours are seeded as drafts with draft day-by-day plans (only the Golden Triangle is
-published, on local previews). Drive hours are door to door, without stops. Tick a tour once its
-route, days and inclusions are right.
+Updated in Phase 3A with your changes. All seven tours are seeded as drafts and stay hidden in
+production; they are published only on the local review site. While a tour's
+`itinerary_is_draft` is true, re-running the seeder refreshes its text and days; once you approve
+it (set the flag to false) the seeder never touches it again. Drive hours are door to door,
+without stops. Each plan and its "Good to know" notes are marked "owner to confirm".
 
-| Tour | Days | Route, with drive hours | Doubtful |
+| Tour | Days | Route, with drive hours | Still doubtful |
 | --- | --- | --- | --- |
-| [ ] Golden Triangle | 6 days / 5 nights | Delhi, 4 h Agra, 5 h Jaipur, 5–6 h Delhi | Day 4 is long: Taj at sunrise, then 5 h to Jaipur with Fatehpur Sikri. Day 6 drives 5–6 h before the flight, so only evening flights work. Taj closed Fridays: the order depends on arrival day. "Airport pickup and drop" is an inclusion to confirm. |
-| [ ] Taj Mahal day trip | 1 day | Delhi, 4 h Agra, 4 h Delhi | About 8 h in the car in one day. Pickup time not confirmed. Not possible on Fridays. |
-| [ ] Rajasthan | 10 days / 9 nights | Delhi, 5 h Jaipur, 6 h Jodhpur, 5 h Jaisalmer, 9 h Udaipur | Day 7 (Jaisalmer to Udaipur, about 9 h) is very long; a night in Jodhpur or Ranakpur would split it. No night in Delhi. Ends in Udaipur, so guests need a flight or train out. Desert camp night to confirm. |
-| [ ] Golden Triangle with Ranthambore | 8 days / 7 nights | Delhi, 4 h Agra, 6 h Ranthambore, 4 h Jaipur, 5–6 h Delhi | Day 4: Taj at sunrise, then 6 h. Safari permits must be booked well ahead, and the main park zones close in the monsoon (about July to September): check dates. |
-| [ ] Golden Triangle with Varanasi | 8 days / 7 nights | Delhi, 4 h Agra, 5 h Jaipur, flight Varanasi, flight Delhi | Direct Jaipur to Varanasi flights are few and may need a change. "Car and local guide in Varanasi" is listed as included: confirm the guide. Flights are excluded: say who books them. |
-| [ ] Himachal | 5 days / 4 nights | Chandigarh, 3–4 h Shimla, 7–8 h Manali, 8 h Chandigarh | Two of five days are long mountain drives. Snow can close roads near Manali and Solang in winter. Price held back (see Prices). |
-| [ ] Kashmir | 4 days / 3 nights | Srinagar, 1.5 h Gulmarg, 1.5 h Srinagar | Gondola tickets sell out: who books them? "Airport pickup and drop in Srinagar" to confirm. |
+| [ ] Golden Triangle | 6 days / 5 nights | Delhi, 4 h Agra, 5 h Jaipur, 5–6 h Delhi | Day 6 suits flights after about 6 pm, otherwise an extra night in Delhi. If day 3 or 4 is a Friday, the Taj is visited on the other day. "Airport pickup and drop" to confirm. |
+| [ ] Taj Mahal day trip | 1 day | Delhi, 4 h Agra, 4 h Delhi | A long day, about 8 h in the car. Not on Fridays. Pickup time still needed. |
+| [ ] Rajasthan | 10 days / 9 nights | Jaipur, 6 h Jodhpur, 5 h Jaisalmer, 5 h Jodhpur, 3 h Ranakpur, 2.5 h Udaipur | Starts in Jaipur and ends in Udaipur: guests travel there and back themselves (stated as not included). Day 8 is long: about 5.5 h of driving plus the Ranakpur temple. Desert camp night to confirm. |
+| [ ] Golden Triangle with Ranthambore | 8 days / 7 nights | Delhi, 4 h Agra, 6 h Ranthambore, 4 h Jaipur, 5–6 h Delhi | Taj on the afternoon of day 3; leave after breakfast on day 4 (early Taj visit on day 4 if day 3 is a Friday, which makes the 6 h drive start late). Season October to June; safari permits limited and booked early. |
+| [ ] Golden Triangle with Varanasi | 8 days / 7 nights | Delhi, 5–6 h Jaipur, 5 h Agra, 4 h Delhi, flight Varanasi, flight Delhi | Day 6 is tight: Taj at sunrise, 4 h to Delhi, then an evening flight. Taj on day 5 if day 6 is a Friday. Flights not included; we help choose them. The local guide was removed until you confirm it. |
+| [ ] Himachal | 6 days / 5 nights | Chandigarh, 3–4 h Shimla, 7–8 h Manali, 8 h Chandigarh | Extra night in Manali added. Two long mountain drives. Snow can close roads near Manali in winter. Price on request (see Prices). |
+| [ ] Kashmir | 4 days / 3 nights | Srinagar, 1.5 h Gulmarg, 1.5 h Srinagar | Gondola tickets not included; we help book them. Note added to check your government's travel advice. "Airport pickup and drop in Srinagar" to confirm. Its old price (₹28,900) is still shown: confirm it. |
+
+## Guides
+
+Every claim that we arrange guides is hidden until you confirm it (`claims.guides_arranged` in
+`config/site.php`, now false). Removed: the homepage "hotels and guides", the Varanasi guide
+inclusion, and "guides" in the services page list.
 
 ## Prices
 
@@ -76,11 +84,20 @@ everywhere until you confirm it. To show it, clear that flag on the price in `to
 | Tour | Price | Source |
 | --- | --- | --- |
 | Kashmir, 4 days / 3 nights | ₹28,900 per person | Old services page, "Kashmir, softly", 4 days / 3 nights: Dal Lake, houseboat, Gulmarg |
-| Himachal, 5 days / 4 nights | ₹31,500 per person | Old services page, "Himachal, slowly", 5 days / 4 nights. The old card names no places, so please confirm it is the same trip |
+| Himachal, 5 days / 4 nights | ₹31,500 per person | Old services page, "Himachal, slowly", 5 days / 4 nights. The tour is now 6 days / 5 nights, so this price no longer matches: it stays hidden until you give a new one |
 
 All other tours show "Price on request" until you give a price and its basis.
 The old Delhi (₹12,500, 2 days / 1 night), Agra (₹14,800, 2 days / 1 night) and Rajasthan
 (₹32,500, 6 days / 5 nights) prices do not match any new tour's length, so they are not used.
+
+## Photos for Phase 3A
+
+- [ ] `delhi.jpg` and `amer-fort.jpg` are not in `design/photos/`, so they are not used. Add them there
+  and they can be converted and placed on the Delhi page and the Golden Triangle.
+- [ ] Ranthambore, Varanasi and Kashmir tours have no card photo: their cards show a plain grey block.
+- [ ] Destination hero photos are missing for Delhi, Rajasthan, Himachal and Kashmir. Agra uses
+  `hero`. A page never repeats a photo its tour cards already show, so Rajasthan cannot use
+  `jaipur` or `jaisalmer`, and Himachal cannot use `manali`.
 
 ## Photos
 

@@ -13,7 +13,7 @@ class Destination extends Model
     use HasPublishedAt;
 
     protected $fillable = [
-        'slug', 'name', 'short_name', 'summary', 'description', 'best_months', 'days_needed',
+        'slug', 'name', 'short_name', 'summary', 'description', 'best_months', 'days_needed', 'sights',
         'hero_image', 'card_image', 'seo_title', 'seo_description', 'sort_order', 'published_at',
     ];
 
@@ -22,6 +22,7 @@ class Destination extends Model
         return [
             'published_at' => 'datetime',
             'sort_order' => 'integer',
+            'sights' => 'array',
         ];
     }
 

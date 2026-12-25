@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Destination;
 use App\Models\Faq;
 use App\Models\Tour;
 use Illuminate\Database\Seeder;
@@ -97,6 +98,45 @@ class FaqSeeder extends Seeder
             foreach ($faqs as $order => $faq) {
                 Faq::firstOrCreate(
                     ['tour_id' => $tourIds[$slug], 'question' => $faq['question']],
+                    $faq + ['sort_order' => $order + 1, 'published_at' => now()],
+                );
+            }
+        }
+
+        // Destination pages: short, checkable facts only.
+        $destinations = [
+            'delhi' => [
+                ['question' => 'Is the Red Fort open every day?', 'answer' => 'No. The Red Fort is closed on Mondays, so Old Delhi days are planned around it.'],
+                ['question' => 'How do I get around Old Delhi?', 'answer' => 'On foot or by cycle rickshaw. Many lanes are too narrow for cars, so cars stop at the edge of the old city.'],
+            ],
+            'agra' => [
+                ['question' => 'Is the Taj Mahal open every day?', 'answer' => 'No. It is closed on Fridays. On other days it opens about 30 minutes before sunrise.'],
+                ['question' => 'Can I see the Taj Mahal on a Friday?', 'answer' => 'Not from inside the grounds. Mehtab Bagh, across the river, has a clear view of it.'],
+            ],
+            'rajasthan-tour' => [
+                ['question' => 'How long are the drives in Rajasthan?', 'answer' => 'Most drives between the main cities take 4 to 6 hours. Jaisalmer is the farthest, so routes often spend a night in Jodhpur on the way in and out.'],
+                ['question' => 'Is Rajasthan very hot?', 'answer' => 'From April to June days are very hot, often over 40°C. October to March is cooler and the most popular time to go.'],
+            ],
+            'himachal-pradesh' => [
+                ['question' => 'Are the mountain roads open all year?', 'answer' => 'Most are, but snow can close roads near Manali and Solang between December and February.'],
+                ['question' => 'How high are Shimla and Manali?', 'answer' => 'Both are at about 2,000 to 2,300 metres, which most people manage well.'],
+            ],
+            'jammu-kashmir' => [
+                ['question' => 'Is it safe to visit Kashmir?', 'answer' => 'Check your government\'s travel advice for Jammu and Kashmir before you book, and again before you travel.'],
+                ['question' => 'When is there snow in Gulmarg?', 'answer' => 'Usually from December to March.'],
+            ],
+        ];
+
+        $destinationIds = Destination::whereIn('slug', array_keys($destinations))->pluck('id', 'slug');
+
+        foreach ($destinations as $slug => $faqs) {
+            if (! isset($destinationIds[$slug])) {
+                continue;
+            }
+
+            foreach ($faqs as $order => $faq) {
+                Faq::firstOrCreate(
+                    ['destination_id' => $destinationIds[$slug], 'question' => $faq['question']],
                     $faq + ['sort_order' => $order + 1, 'published_at' => now()],
                 );
             }

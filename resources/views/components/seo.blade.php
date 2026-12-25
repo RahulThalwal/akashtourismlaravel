@@ -1,6 +1,6 @@
 {{--
     Title, description, canonical, Open Graph and the Organization structured data.
-    <x-seo title="Golden Triangle Tour, 6 Days: Private Car and Guide" description="..." />
+    <x-seo title="Golden Triangle tour, 6 days: private car and driver" description="..." />
     The site name is added to the title unless the title already contains it.
 --}}
 @props([

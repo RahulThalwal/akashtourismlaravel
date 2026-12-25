@@ -302,4 +302,47 @@
     .tour-table th {
         font-weight: 600;
     }
+
+    .tour-places {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2) var(--space-5);
+    }
+
+    /* The tours list: filters, result count and empty state. */
+    .tour-filters {
+        display: grid;
+        gap: var(--space-4);
+        align-items: end;
+        margin-bottom: var(--space-5);
+        padding: var(--space-5);
+        border-radius: var(--radius-card);
+        background: var(--mist);
+    }
+
+    .tour-filters__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-3) var(--space-5);
+    }
+
+    .tour-filters__count {
+        margin-bottom: var(--space-5);
+        color: var(--muted);
+    }
+
+    .tour-filters__empty {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-3);
+        max-width: 40em;
+    }
+
+    @media (min-width: 768px) {
+        .tour-filters {
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        }
+    }
 }

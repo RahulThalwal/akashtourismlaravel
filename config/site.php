@@ -51,6 +51,8 @@ return [
         'driver_details_before_arrival' => false,
         // "Your local guide meets you at the gate." (what one day looks like, Taj Mahal)
         'local_guide_at_taj' => false,
+        // "We plan the route, hotels and guides around you." (homepage hero; otherwise "route and hotels")
+        'guides_arranged' => false,
     ],
 
     // Public pages that are built but not published until content is supplied.

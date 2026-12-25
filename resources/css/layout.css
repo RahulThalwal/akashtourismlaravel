@@ -65,6 +65,23 @@
         gap: var(--space-6) var(--space-5);
     }
 
+    /* Lists of tours: one column on phones, two on tablets, three from 1024px. */
+    .card-grid--three {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (min-width: 640px) {
+        .card-grid--three {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .card-grid--three {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
     .stack {
         display: flex;
         flex-direction: column;

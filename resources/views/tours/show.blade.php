@@ -91,6 +91,20 @@
                     @endif
                 </section>
 
+                @if (! empty($tour->notes))
+                    <section class="tour-block" aria-labelledby="notes-title">
+                        <h2 class="tour-block__title" id="notes-title">Good to know</h2>
+                        @if ($tour->itinerary_is_draft)
+                            <p><x-confirm>these notes are for the owner to confirm</x-confirm></p>
+                        @endif
+                        <ul class="tour-highlights">
+                            @foreach ($tour->notes as $note)
+                                <li>{{ $note }}</li>
+                            @endforeach
+                        </ul>
+                    </section>
+                @endif
+
                 @if (! empty($tour->highlights))
                     <section class="tour-block" aria-labelledby="highlights-title">
                         <h2 class="tour-block__title" id="highlights-title">Highlights</h2>
@@ -106,7 +120,7 @@
                     <section class="tour-block" id="plan" aria-labelledby="plan-title">
                         <h2 class="tour-block__title" id="plan-title">Day by day</h2>
                         @if ($tour->itinerary_is_draft)
-                            <p><x-confirm>this day-by-day plan is a draft for the owner to approve</x-confirm></p>
+                            <p><x-confirm>this day-by-day plan is a draft for the owner to confirm</x-confirm></p>
                         @endif
                         <ol class="tour-days">
                             @foreach ($tour->itinerary as $day)
@@ -202,10 +216,21 @@
                         <li>Add a night anywhere on the route, or slow the pace.</li>
                         <li>Choose a different hotel level for some nights.</li>
                         @foreach ($extensions as $extension)
-                            <li><a href="{{ $extension->url() }}">{{ $extension->name }}</a>, {{ $extension->durationLabel() }}</li>
+                            <li><a class="text-link" href="{{ $extension->url() }}">{{ $extension->name }}</a>, {{ $extension->durationLabel() }}</li>
                         @endforeach
                     </ul>
                 </section>
+
+                @if ($tour->destinations->isNotEmpty())
+                    <section class="tour-block" aria-labelledby="places-title">
+                        <h2 class="tour-block__title" id="places-title">Places on this trip</h2>
+                        <ul class="tour-places">
+                            @foreach ($tour->destinations->sortBy('pivot.sort_order') as $place)
+                                <li><a class="text-link" href="{{ route('destinations.show', $place->slug) }}">{{ $place->name }}</a></li>
+                            @endforeach
+                        </ul>
+                    </section>
+                @endif
 
                 @if ($faqs->isNotEmpty())
                     <section class="tour-block" aria-labelledby="tour-faq-title">

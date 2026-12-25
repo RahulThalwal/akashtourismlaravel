@@ -23,7 +23,8 @@ class ContentModelsTest extends TestCase
 
         $this->assertSame(7, Tour::count());
         $this->assertSame(0, Tour::published()->count(), 'Tours start as drafts.');
-        $this->assertSame(12, Faq::count());
+        // 12 homepage and tour questions, plus two for each of the five destinations.
+        $this->assertSame(22, Faq::count());
         $this->assertSame(2, TourPrice::count());
     }
 
@@ -57,7 +58,8 @@ class ContentModelsTest extends TestCase
 
         Tour::with('itinerary')->get()->filter->visitsAgra()->each(function (Tour $tour) {
             $this->assertTrue(
-                $tour->itinerary->contains(fn ($day) => str_contains($day->description, 'closed on Fridays')),
+                $tour->itinerary->contains(fn ($day) => str_contains($day->description, 'closed on Fridays'))
+                    || collect($tour->notes)->contains(fn ($note) => str_contains($note, 'Friday')),
                 "{$tour->slug} should mention that the Taj Mahal is closed on Fridays."
             );
         });

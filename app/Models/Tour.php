@@ -17,7 +17,7 @@ class Tour extends Model
     protected $fillable = [
         'slug', 'name', 'short_name', 'summary', 'days', 'nights', 'start_city', 'end_city', 'pace',
         'best_months', 'best_for', 'card_line', 'region', 'interests', 'route', 'highlights', 'inclusions',
-        'exclusions', 'gallery', 'hero_image', 'card_image', 'price_basis', 'itinerary_is_draft',
+        'exclusions', 'notes', 'gallery', 'hero_image', 'card_image', 'price_basis', 'itinerary_is_draft',
         'seo_title', 'seo_description', 'sort_order', 'is_featured', 'published_at',
     ];
 
@@ -31,6 +31,7 @@ class Tour extends Model
             'highlights' => 'array',
             'inclusions' => 'array',
             'exclusions' => 'array',
+            'notes' => 'array',
             'gallery' => 'array',
             'itinerary_is_draft' => 'boolean',
             'is_featured' => 'boolean',
