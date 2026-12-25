@@ -57,6 +57,12 @@
         color: var(--action);
     }
 
+    /* No photo: a coloured rule instead of an empty box. */
+    .post-card--no-photo {
+        padding-top: var(--space-4);
+        border-top: 4px solid var(--brand);
+    }
+
     .post-card--first {
         margin-bottom: var(--space-8);
     }
@@ -226,7 +232,13 @@
     }
 
     @media (min-width: 1024px) {
-        .post-card--first {
+        /* No photo: a coloured rule instead of an empty box. */
+    .post-card--no-photo {
+        padding-top: var(--space-4);
+        border-top: 4px solid var(--brand);
+    }
+
+    .post-card--first {
             display: grid;
             grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
             align-items: center;

@@ -123,8 +123,7 @@ size or orientation, so check it is landscape and at least 2000px wide when you 
   - VV0fF4EoZaI, Divya Agrawal, "Dal Lake, Srinagar", shikara (Dal Lake is already the Kashmir
     card photo, so a mountain view is better here):
     https://unsplash.com/photos/man-in-red-shirt-riding-on-brown-boat-on-lake-during-daytime-VV0fF4EoZaI
-- Not used: `gulmarg.jpg` (dark, portrait) and `ranthambore.jpg` (the tiger is hidden). They are in
-  `design/photos/` but not committed; delete them or replace them with the photos above.
+- `gulmarg.jpg` and `ranthambore.jpg` were rejected and deleted.
 
 ## Pages rebuilt in Phase 3B
 
@@ -135,19 +134,39 @@ size or orientation, so check it is landscape and at least 2000px wide when you 
 - [ ] Booking terms (`/booking-terms`): booking, payment, changes and cancellation. The page is
   built but returns 404 until you supply the terms and set `booking_terms_published` to true.
 - [ ] Privacy policy: please review it. It describes what the forms actually store. Still to
-  confirm: how long enquiries and bookings are kept. If analytics is added in Phase 4, the policy
+  confirm: how long enquiries and bookings are kept. Until you confirm it, the live page states no
+  retention period (the section shows only on local previews). If analytics is added in Phase 4, the policy
   must say so.
-- [ ] Blog photo `blog-nirmal` (the old `public/images/nirmal.jpg`): who owns this photo of
-  Nirmal Purja? Replace or remove it if you do not have the right to use it.
-- [ ] Blog photos `blog-delhi-food`, `blog-agra`, `blog-himachal` and `blog-islands` were the old
-  blog's Unsplash photos, now self-hosted. Their Unsplash pages (and locations) are not known;
-  the Himachal post's photo may not be in Himachal.
-- [ ] Unused old images in `public/images/` (airport page): `4871_13_9_2026_13_17_6_1_DSC_2298.jpeg`,
-  `paul-hanaoka-…`, `waldemar-brandt-…`, `giftey-dhaliwal-…`, `nick-fewings-…`. Delete them?
+- [ ] Blog photos. The old blog photos had no known source or owner and were removed. The Agra post
+  now uses `hero` and the Kashmir and Rajasthan posts use their confirmed photos. For the others,
+  save the file into `design/photos/` from `https://unsplash.com/photos/<ID>/download?force=true`
+  (each page checked: free under the Unsplash License, location quoted from the page):
+  - `blog-delhi-food.jpg`, "A plate-by-plate guide to Delhi": JZg6JVZW0DE, Brijender Dua,
+    "Chandni Chowk, New Delhi, Delhi, India", street vendor serving choley-kulchey:
+    https://unsplash.com/photos/a-group-of-people-cooking-in-a-kitchen-JZg6JVZW0DE
+  - `blog-himachal.jpg`, "A café trail through the Himachal hills": F_JmfiVXxnE, Utkarxh Rathore,
+    "Old Manali, Manali, Himachal Pradesh, India", village beside a mountain river:
+    https://unsplash.com/photos/F_JmfiVXxnE (no café photo from Himachal was found)
+  - `blog-islands.jpg`, "Skip the Maldives": LQ_SoWQDk84, Anuj Chauhan, "Lakshadweep, India",
+    a lagoon: https://unsplash.com/photos/islet-on-sea-LQ_SoWQDk84
+  - The Nirmal Purja post stays without a photo.
+- [ ] Arrival pickups are not confirmed, so "We meet you at arrivals", the "Airport pickup and
+  drop" inclusions and the airport pickups in the day plans were removed. Tell us if pickups are
+  offered and we will add them back.
+- [ ] Blog posts, for you to check (not rewritten):
+  - Read times are too long: Delhi food "6 min", Agra "5 min", Kashmir "7 min" and Himachal
+    "4 min" are two short paragraphs each; Nirmal Purja "7 min" is about 300 words.
+  - Nirmal Purja: "six months and six days" (2019) is no longer the record; Kristin Harila and
+    Tenjen Sherpa climbed all 14 in 92 days in 2023.
+  - Islands: the title's "Cost Half the Price" is an unchecked saving; "hidden" is a stretch for
+    Gili Air and Koh Rong. It is also off-topic for a North India business.
+  - Rajasthan: Mandawa Fort is now a hotel (Castle Mandawa); the 7-day sample plan differs from
+    the 10-day tour; the "Rajasthan Tourism describes..." quotes have no source.
+  - No airport transfer offers, contact details, prices or reviews were found in the posts.
 
 ## Other images
 
 - [ ] Photos of your own drivers, cars and guests (with permission), which the brief prefers to
   empty monuments.
-- [ ] `public/images/DSC_2298.jpeg`: who owns it? Not used until confirmed.
+- `DSC_2298.jpeg` and the five old airport-page images were deleted (owner unknown, unused).
 - [ ] Logo as SVG. Only `public/images/icon.png` (792 x 677, 570 KB) exists.

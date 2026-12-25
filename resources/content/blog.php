@@ -15,7 +15,7 @@ return [
         'location' => 'Delhi, India',
         'read_time' => '6 min read',
         'date' => '12 September 2024',
-        'photo' => 'blog-delhi-food',
+        'photo' => null, // Wanted: blog-delhi-food (see CONTENT-NEEDED.md)
         'tour' => 'golden-triangle-tour',
         'destination' => 'delhi',
         'intro' => 'Delhi is best understood one bite at a time. Follow the smoke, the spice, and the stories around every shared table.',
@@ -31,7 +31,7 @@ return [
         'location' => 'Agra, Uttar Pradesh',
         'read_time' => '5 min read',
         'date' => '04 September 2024',
-        'photo' => 'blog-agra',
+        'photo' => 'hero',
         'tour' => 'golden-triangle-tour',
         'destination' => 'agra',
         'intro' => 'The Taj is only the beginning. Spend a little longer in Agra and the city reveals a quieter, more textured kind of wonder.',
@@ -63,7 +63,7 @@ return [
         'location' => 'Himachal Pradesh, India',
         'read_time' => '4 min read',
         'date' => '16 August 2024',
-        'photo' => 'blog-himachal',
+        'photo' => null, // Wanted: blog-himachal (see CONTENT-NEEDED.md)
         'tour' => 'himachal-tour-package',
         'destination' => 'himachal-pradesh',
         'intro' => 'Trade traffic for pine trails and find the small cafés that make Himachal feel like a place you could stay forever.',
@@ -79,7 +79,7 @@ return [
         'location' => 'The Himalayas, Nepal',
         'read_time' => '7 min read',
         'date' => '15 September 2024',
-        'photo' => 'blog-nirmal',
+        'photo' => null, // The old photo was removed: its owner is not known.
         'intro' => 'Known as Nims or Nimsdai, Nirmal Purja has changed the way the world talks about high-altitude adventure, courage, and possibility.',
         'keywords' => 'Nirmal Purja, Nims, Nimsdai, Project Possible, 14 Peaks, Himalayan mountaineering',
         'sections' => [
@@ -275,7 +275,7 @@ return [
         'location' => 'Lakshadweep, Philippines, Indonesia & Cambodia',
         'read_time' => '8 min read',
         'date' => '16 October 2026',
-        'photo' => 'blog-islands',
+        'photo' => null, // Wanted: blog-islands (see CONTENT-NEEDED.md)
         'intro' => 'The Maldives has long been the dream destination for travellers seeking turquoise lagoons, white-sand beaches, overwater villas and unforgettable sunsets. But there is one thing that can make this tropical paradise less appealing: the price. Between luxury resorts, seaplane transfers and expensive dining, a Maldives vacation can quickly stretch beyond budget.',
         'body' => [
             'The good news? You don\'t need to spend a fortune to enjoy beautiful islands, crystal-clear waters and a relaxing tropical escape.',

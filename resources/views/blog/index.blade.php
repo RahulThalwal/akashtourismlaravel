@@ -15,7 +15,7 @@
     <section class="section blog-list" aria-label="Posts">
         <div class="container">
             @if ($first)
-                <article class="post-card post-card--first">
+                <article @class(['post-card', 'post-card--first', 'post-card--no-photo' => ! $first['photo']])>
                     @if ($first['photo'])
                         <x-photo :name="$first['photo']" class="post-card__photo" priority sizes="(min-width: 1024px) 660px, 100vw" />
                     @endif
@@ -35,7 +35,7 @@
             @if ($posts->isNotEmpty())
                 <div class="blog-list__grid">
                     @foreach ($posts as $post)
-                        <article class="post-card">
+                        <article @class(['post-card', 'post-card--no-photo' => ! $post['photo']])>
                             @if ($post['photo'])
                                 <x-photo :name="$post['photo']" class="post-card__photo" sizes="(min-width: 768px) 46vw, 100vw" />
                             @endif

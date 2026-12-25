@@ -74,9 +74,9 @@
                 <h2 class="home-paths__title">Visiting India from abroad</h2>
                 <p class="muted">
                     @if ($claims['private_car_all_day'])
-                        We meet you at arrivals, then stay with you to the last drop-off.
+                        Your car and driver stay with you to the last drop-off.
                     @else
-                        We meet you at arrivals and plan every day up to the last drop-off.
+                        We plan every day of the trip, up to the last drop-off.
                     @endif
                     Clear advice on visas, food, tipping and scams before you fly.
                 </p>

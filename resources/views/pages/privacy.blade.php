@@ -35,12 +35,11 @@
             <h2>Cookies</h2>
             <p>The site uses a session cookie and a security token so the forms work. It does not load advertising cookies.</p>
 
-            <h2>How long we keep it</h2>
-            @if (app()->isProduction())
-                <p>Only as long as we need it to reply to you and arrange your trip, and as long as the law requires for bookings.</p>
-            @else
+            {{-- No retention period is stated until the owner confirms one (CONTENT-NEEDED.md). --}}
+            @unless (app()->isProduction())
+                <h2>How long we keep it</h2>
                 <p><x-confirm>how long enquiries and bookings are kept</x-confirm></p>
-            @endif
+            @endunless
 
             <h2>Your choices</h2>
             <p>You can ask us to show you, correct or delete the details we hold about you. Email <a href="mailto:{{ config('site.email') }}">{{ config('site.email') }}</a> and we will do it.</p>

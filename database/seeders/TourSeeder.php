@@ -114,7 +114,6 @@ class TourSeeder extends Seeder
                 ],
                 'inclusions' => [
                     'Private air-conditioned car and driver for the whole trip',
-                    'Airport pickup and drop in Delhi',
                     '5 nights in hotels at the level you choose',
                 ],
                 'exclusions' => [
@@ -127,7 +126,7 @@ class TourSeeder extends Seeder
                     'Day 6 suits flights after about 6 pm. For an earlier flight, add a night in Delhi.',
                 ],
                 'days_plan' => [
-                    ['title' => 'Arrive in Delhi', 'description' => 'Your driver meets you at the airport and takes you to your hotel. The rest of the day is yours to rest.', 'overnight' => 'Delhi'],
+                    ['title' => 'Arrive in Delhi', 'description' => 'Arrive in Delhi and check in at your hotel. The rest of the day is yours to rest.', 'overnight' => 'Delhi'],
                     ['title' => 'Old and New Delhi', 'description' => 'Jama Masjid and the lanes of Chandni Chowk in the morning, then Humayun\'s Tomb, India Gate and Qutub Minar.', 'overnight' => 'Delhi', 'image' => 'delhi'],
                     ['title' => 'Drive to Agra', 'description' => 'Drive to Agra on the expressway. Agra Fort in the afternoon, then the Taj Mahal from Mehtab Bagh at sunset. If day 4 is a Friday, we visit the Taj Mahal itself this afternoon.', 'drive_time' => 'about 4 h', 'overnight' => 'Agra'],
                     ['title' => 'Taj Mahal at sunrise, drive to Jaipur', 'description' => 'The Taj Mahal at sunrise, back to the hotel for breakfast, then the drive to Jaipur with a stop at Fatehpur Sikri. '.$tajFriday, 'drive_time' => 'about 5 h', 'overnight' => 'Jaipur', 'image' => 'hero'],
@@ -214,7 +213,6 @@ class TourSeeder extends Seeder
                 ],
                 'inclusions' => [
                     'Private air-conditioned car and driver for the whole trip',
-                    'Pickup in Jaipur and drop in Udaipur',
                     '9 nights in hotels at the level you choose, one of them at a desert camp',
                 ],
                 'exclusions' => [
@@ -226,7 +224,7 @@ class TourSeeder extends Seeder
                     'The tour starts in Jaipur and ends in Udaipur, so you need a flight or train to Jaipur and from Udaipur.',
                 ],
                 'days_plan' => [
-                    ['title' => 'Arrive in Jaipur', 'description' => 'Pickup at Jaipur airport or station and transfer to your hotel. Evening free in the old city.', 'overnight' => 'Jaipur'],
+                    ['title' => 'Arrive in Jaipur', 'description' => 'Arrive in Jaipur and check in at your hotel. Evening free in the old city.', 'overnight' => 'Jaipur'],
                     ['title' => 'Jaipur', 'description' => 'Amber Fort, City Palace, Hawa Mahal and the bazaars.', 'overnight' => 'Jaipur'],
                     ['title' => 'Drive to Jodhpur', 'description' => 'A long road day across Rajasthan, with stops on the way.', 'drive_time' => 'about 6 h', 'overnight' => 'Jodhpur'],
                     ['title' => 'Jodhpur', 'description' => 'Mehrangarh Fort, Jaswant Thada and the clock tower market.', 'overnight' => 'Jodhpur'],
@@ -271,7 +269,6 @@ class TourSeeder extends Seeder
                 ],
                 'inclusions' => [
                     'Private air-conditioned car and driver for the whole trip',
-                    'Airport pickup and drop in Delhi',
                     '7 nights in hotels at the level you choose',
                 ],
                 'exclusions' => [
@@ -285,7 +282,7 @@ class TourSeeder extends Seeder
                     'If day 3 is a Friday, when the Taj Mahal is closed, we visit it early on day 4 instead.',
                 ],
                 'days_plan' => [
-                    ['title' => 'Arrive in Delhi', 'description' => 'Airport pickup and transfer to your hotel.', 'overnight' => 'Delhi'],
+                    ['title' => 'Arrive in Delhi', 'description' => 'Arrive in Delhi and check in at your hotel.', 'overnight' => 'Delhi'],
                     ['title' => 'Old and New Delhi', 'description' => 'Chandni Chowk, Jama Masjid, Humayun\'s Tomb and Qutub Minar.', 'overnight' => 'Delhi'],
                     ['title' => 'Drive to Agra, the Taj Mahal', 'description' => 'Drive to Agra. Agra Fort, then the Taj Mahal in the afternoon.', 'drive_time' => 'about 4 h', 'overnight' => 'Agra'],
                     ['title' => 'Drive to Ranthambore', 'description' => 'Leave after breakfast for Ranthambore. If day 3 was a Friday, we visit the Taj Mahal early this morning before we go. '.$tajFriday, 'drive_time' => 'about 6 h', 'overnight' => 'Ranthambore'],
@@ -342,7 +339,7 @@ class TourSeeder extends Seeder
                     'If day 6 is a Friday, when the Taj Mahal is closed, we visit it on day 5 instead.',
                 ],
                 'days_plan' => [
-                    ['title' => 'Arrive in Delhi', 'description' => 'Airport pickup and transfer to your hotel.', 'overnight' => 'Delhi'],
+                    ['title' => 'Arrive in Delhi', 'description' => 'Arrive in Delhi and check in at your hotel.', 'overnight' => 'Delhi'],
                     ['title' => 'Old and New Delhi', 'description' => 'Chandni Chowk, Jama Masjid, Humayun\'s Tomb and Qutub Minar.', 'overnight' => 'Delhi'],
                     ['title' => 'Drive to Jaipur', 'description' => 'Drive to Jaipur. Afternoon in the old city bazaars.', 'drive_time' => 'about 5 to 6 h', 'overnight' => 'Jaipur'],
                     ['title' => 'Jaipur', 'description' => 'Amber Fort, City Palace and Hawa Mahal.', 'overnight' => 'Jaipur'],
@@ -395,7 +392,7 @@ class TourSeeder extends Seeder
                     'Two days are long mountain drives. Snow can close roads near Manali and Solang in winter.',
                 ],
                 'days_plan' => [
-                    ['title' => 'Chandigarh to Shimla', 'description' => 'Pickup in Chandigarh and the climb into the hills. Evening on Mall Road.', 'drive_time' => 'about 3 to 4 h', 'overnight' => 'Shimla'],
+                    ['title' => 'Chandigarh to Shimla', 'description' => 'Start in Chandigarh and climb into the hills. Evening on Mall Road.', 'drive_time' => 'about 3 to 4 h', 'overnight' => 'Shimla'],
                     ['title' => 'Shimla and Kufri', 'description' => 'The Ridge, Christ Church and Jakhu Temple, with a trip out to Kufri.', 'overnight' => 'Shimla'],
                     ['title' => 'Drive to Manali', 'description' => 'A long mountain road through the Kullu valley, with stops on the way.', 'drive_time' => 'about 7 to 8 h', 'overnight' => 'Manali'],
                     ['title' => 'Manali and Solang Valley', 'description' => 'Hadimba Temple and Old Manali, then Solang Valley.', 'overnight' => 'Manali'],
@@ -438,7 +435,6 @@ class TourSeeder extends Seeder
                 ],
                 'inclusions' => [
                     'Private car and driver for the whole trip',
-                    'Airport pickup and drop in Srinagar',
                     '3 nights, one of them on a houseboat',
                 ],
                 'exclusions' => [
@@ -451,7 +447,7 @@ class TourSeeder extends Seeder
                     'Gondola tickets are not included and often sell out. We help you book them.',
                 ],
                 'days_plan' => [
-                    ['title' => 'Arrive in Srinagar', 'description' => 'Airport pickup, then a shikara ride on Dal Lake and a night on a houseboat.', 'overnight' => 'Houseboat on Dal Lake'],
+                    ['title' => 'Arrive in Srinagar', 'description' => 'Arrive in Srinagar, then a shikara ride on Dal Lake and a night on a houseboat.', 'overnight' => 'Houseboat on Dal Lake'],
                     ['title' => 'Day trip to Gulmarg', 'description' => 'The meadows of Gulmarg and the gondola ride, then back to Srinagar.', 'drive_time' => 'about 1.5 h each way', 'overnight' => 'Srinagar'],
                     ['title' => 'Srinagar', 'description' => 'The Mughal gardens of Nishat and Shalimar Bagh, and the old city.', 'overnight' => 'Srinagar'],
                     ['title' => 'Leave from Srinagar', 'description' => 'Drop at Srinagar airport.'],

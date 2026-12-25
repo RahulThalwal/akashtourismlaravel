@@ -68,14 +68,20 @@ class ContentPagesTest extends TestCase
             ->assertDontSee('Our office');
     }
 
-    public function test_every_blog_url_still_works_with_self_hosted_photos(): void
+    public function test_every_blog_url_still_works_with_confirmed_photos_only(): void
     {
         foreach (Blog::all() as $post) {
-            $this->get('/blog/'.$post['slug'])
-                ->assertOk()
-                ->assertSee($post['title'])
-                ->assertSee('images/photos/'.$post['photo'].'-', false);
+            $response = $this->get('/blog/'.$post['slug'])->assertOk()->assertSee($post['title']);
+
+            if ($post['photo']) {
+                $this->assertNotNull(config('photos.'.$post['photo']), $post['slug']);
+                $response->assertSee('images/photos/'.$post['photo'].'-', false);
+            }
         }
+
+        // Photos with no known owner or source are gone.
+        $this->get('/blog/who-is-nirmal-purja-nimsdai')->assertDontSee('images/photos/', false);
+        $this->assertNull(config('photos.blog-nirmal'));
 
         $this->get('/blog/no-such-post')->assertNotFound();
     }
@@ -135,9 +141,16 @@ class ContentPagesTest extends TestCase
 
         foreach ($files as $file) {
             $text = file_get_contents($file);
-            foreach (['Akash Tourism', 'wanderly', 'akashtourism.in', '9876543210', 'airport-pickup-drop-service'] as $banned) {
+            foreach (['Akash Tourism', 'wanderly', 'akashtourism.in', '9876543210', 'airport-pickup-drop-service', 'meet you at arrivals', 'meets you at the airport', 'Airport pickup'] as $banned) {
                 $this->assertStringNotContainsStringIgnoringCase($banned, $text, "$banned in $file");
             }
         }
+    }
+
+    public function test_privacy_states_no_retention_period_until_confirmed(): void
+    {
+        $this->app['env'] = 'production';
+
+        $this->get('/privacy')->assertOk()->assertDontSee('How long we keep it')->assertDontSee('[CONFIRM');
     }
 }
