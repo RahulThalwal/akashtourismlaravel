@@ -262,7 +262,7 @@ class LeadSubmissionTest extends TestCase
         $this->get(route('thank-you'))
             ->assertOk()
             ->assertSee('While you wait')
-            ->assertSee($other->days.' days, private')
+            ->assertSee('<span class="tour-card__badge">'.$other->days.' days</span>', false)
             ->assertSee('Price on request')
             ->assertDontSee('31,500')
             ->assertDontSee('class="tour-card__link" href="'.route('quote.create', ['tour' => 'golden-triangle-tour']).'"', false);

@@ -1,6 +1,7 @@
 {{--
     The enquiry form.
     <x-lead-form :action="route('quote.store')" :tours="$navTours" :destinations="$navDestinations" selected="tour:golden-triangle-tour" />
+    month="2027-03" adults="4": a month and a number of adults chosen in the homepage enquiry bar.
 
     variant="full"  two steps: your trip, then about you (quote page, contact, tour pages).
     variant="short" one step: trip, month, name, email, message (homepage).
@@ -14,6 +15,8 @@
     'tours' => [],
     'destinations' => [],
     'selected' => null,
+    'month' => null,
+    'adults' => null,
     'variant' => 'full',
     'id' => 'lead',
     'contact' => false,
@@ -22,19 +25,8 @@
 @php
     $short = $variant === 'short';
 
-    $tripOptions = ['' => 'Not sure yet'];
-    if (collect($tours)->isNotEmpty()) {
-        $tripOptions['Tours'] = collect($tours)->mapWithKeys(fn ($t) => ['tour:'.$t->slug => $t->name])->all();
-    }
-    if (collect($destinations)->isNotEmpty()) {
-        $tripOptions['Places'] = collect($destinations)->mapWithKeys(fn ($d) => ['destination:'.$d->slug => $d->name])->all();
-    }
-
-    $months = ['' => 'Not sure yet'];
-    foreach (range(0, 17) as $offset) {
-        $month = now()->startOfMonth()->addMonthsNoOverflow($offset);
-        $months[$month->format('Y-m')] = $month->format('F Y');
-    }
+    $tripOptions = \App\Support\LeadOptions::trips($tours, $destinations);
+    $months = \App\Support\LeadOptions::months();
 
     $hotelLevels = ['' => 'No preference'] + \App\Models\TourPrice::HOTEL_LEVELS;
 
@@ -68,14 +60,14 @@
         @endunless
         <div class="lead-form__grid">
             <x-field name="trip" label="Tour or place" type="select" :id="$fieldIds['trip']" :options="$tripOptions" :value="$selected" :full="! $short" />
-            <x-field name="travel_month" :label="$short ? 'When' : 'Travel month'" type="select" :id="$fieldIds['travel_month']" :options="$months" />
+            <x-field name="travel_month" :label="$short ? 'When' : 'Travel month'" type="select" :id="$fieldIds['travel_month']" :options="$months" :value="$month" />
             @unless ($short)
                 <x-field name="travel_date" label="Or an exact start date" type="date" :id="$fieldIds['travel_date']" :min="now()->toDateString()" optional />
                 <div class="check field--full">
                     <input class="check__input" type="checkbox" name="flexible_dates" value="1" id="{{ $id }}-flexible-dates" @checked(old('flexible_dates'))>
                     <label class="check__label" for="{{ $id }}-flexible-dates">My dates are flexible</label>
                 </div>
-                <x-field name="adults" label="Adults" type="number" :id="$fieldIds['adults']" min="1" max="30" inputmode="numeric" value="2" />
+                <x-field name="adults" label="Adults" type="number" :id="$fieldIds['adults']" min="1" max="30" inputmode="numeric" :value="$adults ?? 2" />
                 <x-field name="children" label="Children under 12" type="number" :id="$fieldIds['children']" min="0" max="20" inputmode="numeric" value="0" />
                 <x-field name="hotel_level" label="Hotel level" type="select" :id="$fieldIds['hotel_level']" :options="$hotelLevels" full />
             @endunless

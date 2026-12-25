@@ -36,22 +36,4 @@
         width: 100%;
         height: clamp(240px, 32vw, 460px);
     }
-
-    /* Homepage: larger H1 and a taller photo. */
-    .page-hero--home .page-hero__title {
-        font-size: var(--text-h1-home);
-        line-height: var(--leading-h1-home);
-    }
-
-    .page-hero--home .page-hero__image {
-        height: clamp(280px, 42vw, 600px);
-    }
-
-    /* The text and buttons beside the H1. */
-    .page-hero__actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--space-3) 22px;
-    }
 }

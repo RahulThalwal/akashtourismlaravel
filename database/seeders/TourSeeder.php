@@ -239,7 +239,8 @@ class TourSeeder extends Seeder
             ],
             [
                 'slug' => 'golden-triangle-ranthambore',
-                // No card photo until a clear Ranthambore tiger photo is chosen (CONTENT-NEEDED.md).
+                // Amer Fort until a clear Ranthambore tiger photo arrives (CONTENT-NEEDED.md).
+                'card_image' => 'amer-fort',
                 'gallery' => ['taj-day', 'amer-fort', 'delhi'],
                 'card_line' => 'Two jeep safaris in Ranthambore National Park between Agra and Jaipur.',
                 'name' => 'Golden Triangle with Ranthambore',

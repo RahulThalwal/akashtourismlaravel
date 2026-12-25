@@ -43,12 +43,13 @@ class HomeAndTourPagesTest extends TestCase
             ->assertOk()
             ->assertSee('Private North India tours, with your own car and driver')
             ->assertSee('Popular private tours')
+            ->assertSee('Start a quote')
+            ->assertSee('Where do you want to go?')
             ->assertSee('Visiting India from abroad')
-            ->assertSee('From first message to first morning')
             ->assertSee('What one day looks like')
             ->assertSee('Before you book')
             ->assertSee('Tell us about your trip')
-            ->assertSee('See the 6-day plan')
+            ->assertSee('6 days')
             ->assertSee(route('tours.show', 'golden-triangle-tour'), false)
             ->assertDontSee('Taj Mahal day trip</a>', false)
             ->assertDontSee('aria-label="Breadcrumb"', false);
@@ -75,19 +76,58 @@ class HomeAndTourPagesTest extends TestCase
         }
 
         $response->assertDontSee('dinner')
-            ->assertDontSee('aria-label="What you get"', false)
-            ->assertSee('4. Travel');
+            ->assertSee('<h3 class="steps__title">Travel</h3>', false);
     }
 
     public function test_each_claim_appears_once_the_owner_confirms_it(): void
     {
         config(['site.claims' => array_fill_keys(array_keys(config('site.claims')), true)]);
 
-        $response = $this->get('/')->assertOk()->assertSee('aria-label="What you get"', false);
+        $response = $this->get('/')->assertOk();
 
         foreach (self::UNCONFIRMED_CLAIMS as $claim) {
             $response->assertSee($claim);
         }
+    }
+
+    public function test_the_enquiry_bar_carries_place_month_and_people_into_the_quote_form(): void
+    {
+        $this->publish('golden-triangle-tour');
+        $month = now()->addMonths(2)->format('Y-m');
+
+        // A plain GET form, so it works without JavaScript.
+        $this->get('/')
+            ->assertSee('method="get" action="'.route('quote.create').'" aria-label="Start a quote"', false)
+            ->assertSee('name="people"', false);
+
+        $this->get(route('quote.create', ['trip' => 'tour:golden-triangle-tour', 'travel_month' => $month, 'people' => '4']))
+            ->assertOk()
+            ->assertSee('<option value="tour:golden-triangle-tour" selected>', false)
+            ->assertSee('<option value="'.$month.'" selected>', false)
+            ->assertSee('value="4" id="lead-adults" name="adults"', false);
+    }
+
+    public function test_the_quote_page_ignores_values_that_are_not_on_its_lists(): void
+    {
+        $this->get(route('quote.create', ['trip' => '<script>', 'travel_month' => '1999-01', 'people' => '99']))
+            ->assertOk()
+            ->assertDontSee('<script>', false)
+            ->assertDontSee('1999-01')
+            ->assertDontSee('value="99"', false)
+            ->assertSee('value="2" id="lead-adults" name="adults"', false);
+    }
+
+    public function test_no_photo_appears_twice_on_the_homepage(): void
+    {
+        Tour::query()->update(['published_at' => now()->subDay()]);
+
+        $html = $this->get('/')->assertOk()->getContent();
+        preg_match_all('/\ssrc="[^"]*images\/photos\/([a-z-]+)-\d+\.webp"/', $html, $matches);
+
+        $this->assertNotEmpty($matches[1]);
+        $this->assertSame(array_unique($matches[1]), $matches[1]);
+        // Every tour card on the homepage has a photo.
+        $this->assertStringNotContainsString('tour-card--no-photo', $html);
     }
 
     public function test_homepage_without_published_tours_leaves_the_tour_parts_out(): void
@@ -95,7 +135,6 @@ class HomeAndTourPagesTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertDontSee('Popular private tours')
-            ->assertDontSee('See the 6-day plan')
             ->assertDontSee('href="#tours"', false);
     }
 
@@ -174,8 +213,8 @@ class HomeAndTourPagesTest extends TestCase
         // Delhi, Agra, Jaipur, Delhi: four stops.
         $this->get(route('tours.show', 'golden-triangle-tour'))->assertSee('route-line--long', false);
 
-        // The homepage strip has three stops and stays a line.
-        $this->get('/')->assertSee('route-line--strip', false)->assertDontSee('route-line--long', false);
+        // Tour cards list each place once, in a line: no drive-time strip.
+        $this->get('/')->assertSee('Delhi, Agra, Jaipur</p>', false)->assertDontSee('route-line--long', false);
     }
 
     public function test_draft_and_unknown_tours_return_404(): void

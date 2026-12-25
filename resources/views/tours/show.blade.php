@@ -272,7 +272,7 @@
         <section class="section" aria-labelledby="related-title">
             <div class="container">
                 <h2 class="section__title" id="related-title">Other private tours</h2>
-                <div class="card-grid">
+                <div class="card-grid card-grid--three">
                     @foreach ($related as $other)
                         <x-tour-card :tour="$other" />
                     @endforeach

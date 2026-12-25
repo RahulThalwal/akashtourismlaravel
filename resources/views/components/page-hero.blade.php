@@ -8,22 +8,18 @@
     </x-page-hero>
 
     subtitle: an optional slot under the H1 (the route on tour pages).
-    home:  the homepage version: larger H1 and photo, and no breadcrumb.
     photo: a key from config/photos.php.
 --}}
 @props([
     'title',
     'breadcrumb' => [],
     'photo' => null,
-    'home' => false,
 ])
 
-<section {{ $attributes->class(['page-hero', 'page-hero--home' => $home]) }} aria-labelledby="page-title">
+<section {{ $attributes->class('page-hero') }} aria-labelledby="page-title">
     <div class="container page-hero__inner">
         <div class="page-hero__heading">
-            @unless ($home)
-                <x-breadcrumb :items="$breadcrumb" />
-            @endunless
+            <x-breadcrumb :items="$breadcrumb" />
             <h1 class="page-hero__title" id="page-title">{{ $title }}</h1>
             {{ $subtitle ?? '' }}
         </div>

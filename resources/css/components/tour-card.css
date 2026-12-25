@@ -1,20 +1,58 @@
-/* <x-tour-card>: photo, name, route, best for, then length and price lined up at the bottom. */
+/* <x-tour-card>: a bordered card. Photo with a length badge, name, route, best for, then price and "View tour". */
 
 @layer components {
     .tour-card {
         position: relative;
         display: flex;
         flex-direction: column;
-        gap: 14px;
         height: 100%;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        background: var(--paper);
+        transition: box-shadow var(--duration) var(--ease);
+    }
+
+    .tour-card:hover {
+        box-shadow: var(--shadow-card);
+    }
+
+    /* A card that takes a whole or half row keeps a photo no taller than the others. */
+    .tour-card__media {
+        position: relative;
+        max-height: 270px;
+        aspect-ratio: 3 / 2;
+        overflow: hidden;
     }
 
     .tour-card__image {
         width: 100%;
-        aspect-ratio: 4 / 3;
-        border-radius: var(--radius-card);
-        object-fit: cover;
-        background: var(--mist);
+        height: 100%;
+        transition: transform 500ms var(--ease);
+    }
+
+    .tour-card:hover .tour-card__image {
+        transform: scale(1.04);
+    }
+
+    .tour-card__badge {
+        position: absolute;
+        bottom: 14px;
+        left: 14px;
+        padding: 3px 12px;
+        border-radius: 6px;
+        background: var(--sun);
+        color: var(--ink);
+        font-size: var(--text-small);
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    .tour-card__body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 20px 22px;
     }
 
     .tour-card__title {
@@ -33,36 +71,63 @@
         content: '';
         position: absolute;
         inset: 0;
-        border-radius: var(--radius-card);
+        z-index: 1;
     }
 
     .tour-card:hover .tour-card__link {
         color: var(--action);
     }
 
+    .tour-card__route {
+        margin-top: var(--space-1);
+        color: var(--action);
+        font-size: var(--text-small);
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
     .tour-card__best-for {
+        margin: 10px 0 18px;
         color: var(--muted);
         line-height: 1.5;
     }
 
     .tour-card__facts {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--space-1) var(--space-3);
         margin-top: auto;
-        padding-top: var(--space-3);
+        padding-top: 14px;
         border-top: 1px solid var(--line);
         line-height: 1.45;
     }
 
-    .tour-card__length {
+    .tour-card__more {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--action);
         font-weight: 600;
+        white-space: nowrap;
     }
 
-    /* No photo yet: a coloured rule instead of an empty box. */
+    .tour-card:hover .tour-card__more .icon {
+        transform: translateX(3px);
+    }
+
+    /* No photo yet: a coloured rule and the badge inside the card, never an empty box. */
     .tour-card--no-photo {
-        padding-top: var(--space-4);
         border-top: 4px solid var(--brand);
     }
 
-    .tour-card--no-photo .tour-card__facts {
-        margin-top: 0;
+    .tour-card--no-photo .tour-card__media {
+        aspect-ratio: auto;
+        padding: 20px 22px 0;
+    }
+
+    .tour-card--no-photo .tour-card__badge {
+        position: static;
+        display: inline-block;
     }
 }

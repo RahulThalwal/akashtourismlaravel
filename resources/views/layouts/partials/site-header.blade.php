@@ -1,12 +1,16 @@
 {{--
     Site header. Menus list only published tours and destinations.
     Dropdowns are <details>, so they open by click, keyboard and touch without JavaScript.
-    On phones, resources/js/modules/menu.js folds the menu behind the toggle; without
+    Below 1024px, resources/js/modules/menu.js folds the menu behind the toggle; without
     JavaScript the menu simply stays open under the logo.
+    The phone number shows from 1280px; "Get a quote" from 640px (phones have the bottom bar).
 --}}
 <header class="site-header" data-site-header>
     <div class="container site-header__inner">
         <a class="site-header__logo" href="{{ route('home') }}">{{ config('site.name') }}</a>
+
+        <a class="site-header__phone" href="tel:{{ config('site.phone') }}" data-track="call_click">{{ config('site.phone_display') }}</a>
+        <span class="site-header__cta"><x-button :href="route('quote.create')">Get a quote</x-button></span>
 
         <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle hidden>
             <x-icon name="menu" data-icon-open />
@@ -50,9 +54,6 @@
                 </li>
                 <li class="site-nav__item">
                     <a class="site-nav__link" href="{{ route('contact') }}" @if (request()->routeIs('contact')) aria-current="page" @endif>Contact</a>
-                </li>
-                <li class="site-nav__cta">
-                    <x-button :href="route('quote.create')" size="small">Get a quote</x-button>
                 </li>
             </ul>
         </nav>

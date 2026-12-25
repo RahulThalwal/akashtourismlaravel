@@ -57,14 +57,14 @@
                 <x-button href="#">Get my quote</x-button>
                 <x-button href="#" variant="outline">See the day-by-day plan</x-button>
                 <x-button href="#" variant="whatsapp">Ask on WhatsApp</x-button>
-                <x-button size="small">Get a quote</x-button>
+                <x-button>Get a quote</x-button>
                 <x-button disabled>Sending…</x-button>
                 <a class="text-link" href="#">See all tours</a>
             </div>
         </div>
     </section>
 
-    <x-route-line variant="strip" :stops="$sampleTour->route" label="Golden Triangle route" animate>
+    <x-route-line variant="strip" :stops="$sampleTour->route" label="Golden Triangle route">
         <a class="text-link" href="#">See the 6-day plan</a>
     </x-route-line>
 

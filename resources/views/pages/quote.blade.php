@@ -8,6 +8,6 @@
 @section('content')
     <x-quote-section title="Get a quote" :heading-level="1" :breadcrumb="[['label' => 'Get a quote']]">
         <x-slot:intro>Tell us roughly when you want to travel and who is coming. We reply with a route, a price and any questions we have.</x-slot:intro>
-        <x-lead-form :action="route('quote.store')" :tours="$navTours" :destinations="$navDestinations" :selected="$selectedTrip" />
+        <x-lead-form :action="route('quote.store')" :tours="$navTours" :destinations="$navDestinations" :selected="$selectedTrip" :month="$selectedMonth" :adults="$selectedPeople" />
     </x-quote-section>
 @endsection

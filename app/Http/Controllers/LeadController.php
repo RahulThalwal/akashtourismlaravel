@@ -6,6 +6,7 @@ use App\Http\Requests\StoreLeadRequest;
 use App\Models\Lead;
 use App\Models\Tour;
 use App\Support\LeadNotifier;
+use App\Support\LeadOptions;
 use App\Support\WhatsApp;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -14,16 +15,25 @@ use Illuminate\View\View;
 
 class LeadController extends Controller
 {
-    /** The "Get a quote" page. ?tour=slug or ?destination=slug preselects the trip. */
+    /**
+     * The "Get a quote" page. ?tour=slug or ?destination=slug preselects the trip.
+     * The homepage enquiry bar sends ?trip=tour:slug&travel_month=Y-m&people=2: values that
+     * are not on the form's own lists are ignored, so nothing from the URL is echoed back.
+     */
     public function create(Request $request): View
     {
         $selected = match (true) {
+            LeadOptions::trip($request->query('trip')) !== null => $request->query('trip'),
             is_string($request->query('tour')) => 'tour:'.$request->query('tour'),
             is_string($request->query('destination')) => 'destination:'.$request->query('destination'),
             default => null,
         };
 
-        return view('pages.quote', ['selectedTrip' => $selected]);
+        return view('pages.quote', [
+            'selectedTrip' => $selected,
+            'selectedMonth' => LeadOptions::month($request->query('travel_month')),
+            'selectedPeople' => LeadOptions::peopleCount($request->query('people')),
+        ]);
     }
 
     public function store(StoreLeadRequest $request, LeadNotifier $notifier): RedirectResponse|JsonResponse

@@ -31,9 +31,38 @@
         flex-grow: 1.4;
     }
 
+    .whatsapp-float {
+        display: none;
+    }
+
     @media (min-width: 768px) {
         .mobile-bar {
             display: none;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 15;
+            display: grid;
+            place-items: center;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: var(--whatsapp);
+            box-shadow: var(--shadow-float);
+            color: var(--on-dark);
+        }
+
+        .whatsapp-float:hover {
+            background: var(--whatsapp-hover);
+            color: var(--on-dark);
+        }
+
+        .whatsapp-float .icon {
+            width: 30px;
+            height: 30px;
         }
     }
 }

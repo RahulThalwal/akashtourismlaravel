@@ -5,6 +5,8 @@
         <x-slot:intro>Rough dates are fine...</x-slot:intro>
         <x-lead-form ... />
     </x-quote-section>
+    An `aside` slot replaces the intro and contact details under the title (the homepage
+    shows its numbered steps and a WhatsApp button there).
 --}}
 @props([
     'title',
@@ -20,21 +22,25 @@
                 <x-breadcrumb :items="$breadcrumb" />
             @endif
             <h{{ $headingLevel }} class="quote-section__title" id="quote-section-title">{{ $title }}</h{{ $headingLevel }}>
-            @isset($intro)
-                <p class="muted">{{ $intro }}</p>
-            @endisset
-            @if (config('site.reply_time'))
-                <p>We reply {{ config('site.reply_time') }}.</p>
-            @endif
-            <address class="quote-section__contact">
-                Prefer to talk?<br>
-                <a class="text-link--whatsapp" href="{{ $whatsapp ?? \App\Support\WhatsApp::link() }}" data-track="whatsapp_click">Ask on WhatsApp</a><br>
-                <a href="tel:{{ config('site.phone') }}" data-track="call_click">{{ config('site.phone_display') }}</a><br>
-                <a href="mailto:{{ config('site.email') }}">{{ config('site.email') }}</a>
-                @if (config('site.address'))
-                    <br><span class="muted">{{ config('site.address') }}</span>
+            @isset($aside)
+                {{ $aside }}
+            @else
+                @isset($intro)
+                    <p class="muted">{{ $intro }}</p>
+                @endisset
+                @if (config('site.reply_time'))
+                    <p>We reply {{ config('site.reply_time') }}.</p>
                 @endif
-            </address>
+                <address class="quote-section__contact">
+                    Prefer to talk?<br>
+                    <a class="text-link--whatsapp" href="{{ $whatsapp ?? \App\Support\WhatsApp::link() }}" data-track="whatsapp_click">Ask on WhatsApp</a><br>
+                    <a href="tel:{{ config('site.phone') }}" data-track="call_click">{{ config('site.phone_display') }}</a><br>
+                    <a href="mailto:{{ config('site.email') }}">{{ config('site.email') }}</a>
+                    @if (config('site.address'))
+                        <br><span class="muted">{{ config('site.address') }}</span>
+                    @endif
+                </address>
+            @endisset
         </div>
         <div class="split__main">
             {{ $slot }}

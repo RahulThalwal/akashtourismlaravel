@@ -35,6 +35,7 @@ class DestinationSeeder extends Seeder
         return [
             [
                 'slug' => 'delhi',
+                'card_image' => 'delhi',
                 'hero_image' => 'delhi',
                 'name' => 'Delhi',
                 'summary' => 'Old Delhi lanes, Mughal tombs and New Delhi avenues. Most North India trips start here.',
@@ -52,6 +53,7 @@ class DestinationSeeder extends Seeder
             ],
             [
                 'slug' => 'agra',
+                'card_image' => 'taj-gate',
                 'name' => 'Agra',
                 'summary' => 'The Taj Mahal, Agra Fort and the river views behind them.',
                 'description' => 'Agra is the city of the Taj Mahal, on the Yamuna river about four hours by road from Delhi. Agra Fort, the tomb of Itimad-ud-Daulah and the Mehtab Bagh garden across the river are all close by, and Fatehpur Sikri is about an hour away. The Taj Mahal is closed on Fridays.',
@@ -68,6 +70,7 @@ class DestinationSeeder extends Seeder
             ],
             [
                 'slug' => 'rajasthan-tour',
+                'card_image' => 'udaipur',
                 'hero_image' => 'udaipur',
                 'name' => 'Rajasthan',
                 'summary' => 'Forts, palaces and desert cities: Jaipur, Jodhpur, Jaisalmer and Udaipur.',
@@ -85,6 +88,7 @@ class DestinationSeeder extends Seeder
             ],
             [
                 'slug' => 'himachal-pradesh',
+                'card_image' => 'shimla',
                 'hero_image' => 'shimla',
                 'name' => 'Himachal Pradesh',
                 'short_name' => 'Himachal',
@@ -103,6 +107,7 @@ class DestinationSeeder extends Seeder
             ],
             [
                 'slug' => 'jammu-kashmir',
+                'card_image' => 'dal-lake',
                 // No top photo until a bright landscape Kashmir photo is chosen (CONTENT-NEEDED.md).
                 'name' => 'Jammu & Kashmir',
                 'short_name' => 'Kashmir',

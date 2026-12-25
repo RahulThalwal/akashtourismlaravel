@@ -8,10 +8,10 @@
         display: flex;
         flex-direction: column;
         gap: var(--space-5);
-        padding: clamp(20px, 3vw, 36px);
-        border: 1px solid var(--line);
+        padding: 22px;
         border-radius: var(--radius-card);
         background: var(--paper);
+        box-shadow: var(--shadow-form);
         color: var(--ink);
     }
 
@@ -70,8 +70,27 @@
         gap: var(--space-3) var(--space-5);
     }
 
-    .lead-form__actions[hidden] {
-        display: none;
+    /* The short form (homepage): one grid, and the button across the whole form. */
+    .lead-form--short {
+        gap: 18px;
+    }
+
+    .lead-form--short .lead-form__actions {
+        margin-top: 0;
+    }
+
+    .lead-form--short .lead-form__actions .button {
+        width: 100%;
+    }
+
+    @media (min-width: 640px) {
+        .lead-form {
+            padding: 34px;
+        }
+
+        .lead-form--short .lead-form__grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
     }
 
     .lead-form__status {

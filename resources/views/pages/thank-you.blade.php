@@ -41,7 +41,7 @@
                 <div class="section__header">
                     <h2 id="more-tours">While you wait</h2>
                 </div>
-                <div class="card-grid">
+                <div class="card-grid card-grid--three">
                     @foreach ($moreTours as $tour)
                         <x-tour-card :tour="$tour" />
                     @endforeach
