@@ -1,0 +1,39 @@
+/* <x-page-hero>: breadcrumb, H1 on the left, short text and one action on the right, wide photo below. */
+
+@layer components {
+    .page-hero__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: var(--space-5) 64px;
+        padding-block: clamp(24px, 4vw, 52px) clamp(28px, 3.4vw, 44px);
+    }
+
+    .page-hero__heading {
+        display: flex;
+        flex: 999 1 560px;
+        flex-direction: column;
+        gap: var(--space-4);
+        min-width: 0;
+    }
+
+    .page-hero__title {
+        font-size: var(--text-h1);
+        line-height: var(--leading-h1);
+    }
+
+    .page-hero__aside {
+        display: flex;
+        flex: 1 1 340px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        color: var(--muted);
+        font-size: var(--text-hero-lead);
+    }
+
+    .page-hero__image {
+        width: 100%;
+        height: clamp(240px, 32vw, 460px);
+    }
+}

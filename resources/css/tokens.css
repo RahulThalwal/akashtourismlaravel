@@ -1,0 +1,130 @@
+/*
+ * Design tokens. The only file in the project with hex codes.
+ * Values come from REDESIGN.md, "Colour tokens" and "Visual specification".
+ */
+
+/* Fonts are self-hosted from public/fonts (licences: public/fonts/OFL-*.txt). Latin only:
+   no page uses extended Latin letters, which would fall back to the system font. */
+@font-face {
+    font-family: 'Anek Latin';
+    font-style: normal;
+    font-weight: 600 700;
+    font-display: swap;
+    src: url('/fonts/anek-latin-var-latin.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Mukta';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/mukta-400-latin.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Mukta';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/mukta-500-latin.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Mukta';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/mukta-600-latin.woff2') format('woff2');
+}
+
+:root {
+    /* Colour */
+    --ink: #132a2e;
+    --muted: #4d6064;
+    --paper: #ffffff;
+    --mist: #eef3f1;
+    --line: #d5dfdc;
+    --field-border: #7f9390;
+    --brand: #e7623a;
+    --action: #b9421d;
+    --action-hover: #983414;
+    --link-hover: #8f3014;
+    --sun: #f2b84b;
+    --whatsapp: #0b7a3b;
+    --whatsapp-hover: #08632f;
+    --error: #b3261e;
+    --on-dark: #ffffff;
+    /* Footer only (REDESIGN.md, "Footer colours"). */
+    --sand: #f8eedd;
+    --sand-text: #5b4f3f;
+    --sand-line: #e6d6bb;
+    --shadow-menu: 0 8px 24px rgb(19 42 46 / 0.1);
+    --shadow-card: 0 14px 34px rgb(19 42 46 / 0.15);
+    --shadow-raised: 0 14px 40px rgb(19 42 46 / 0.18);
+    --shadow-form: 0 10px 34px rgb(19 42 46 / 0.1);
+    --shadow-float: 0 8px 24px rgb(19 42 46 / 0.3);
+    /* Dark fades over photos, so white text stays readable. */
+    --overlay-strong: rgb(13 31 35 / 0.86);
+    --overlay: rgb(13 31 35 / 0.68);
+    --overlay-faint: rgb(13 31 35 / 0.08);
+    --overlay-ghost: rgb(13 31 35 / 0.35);
+    /* The arrow on select boxes, in the action colour. */
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 7.5 5 5 5-5' fill='none' stroke='%23b9421d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+
+    /* Type families */
+    --font-heading: 'Anek Latin', system-ui, sans-serif;
+    --font-body: 'Mukta', system-ui, sans-serif;
+
+    /* Type sizes, phone to desktop */
+    --text-h1-home: clamp(38px, 4.7vw, 64px);
+    --text-h1: clamp(36px, 4.6vw, 60px);
+    --text-h2: clamp(30px, 3.3vw, 44px);
+    --text-h2-small: clamp(26px, 2.4vw, 30px);
+    --text-card-title: 25px;
+    --text-step-title: 22px;
+    --text-faq: 19px;
+    --text-lead: 18px;
+    --text-body: 17px;
+    --text-small: 16px;
+    --text-nav: 17px;
+    --text-logo: 27px;
+    --text-hero-lead: 20px;
+
+    --leading-h1-home: 1.05;
+    --leading-h1: 1.05;
+    --leading-h2: 1.12;
+    --leading-h2-small: 1.12;
+    --leading-card-title: 1.15;
+    --leading-step-title: 1.25;
+    --leading-faq: 1.4;
+    --leading-body: 1.55;
+    --tracking-heading: -0.015em;
+    --tracking-logo: -0.02em;
+
+    /* Spacing scale */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 72px;
+    --section-y: clamp(52px, 5.6vw, 80px);
+    --gutter: 24px;
+
+    /* Size */
+    --container: 1200px;
+    --control-height: 50px;
+    --touch-target: 44px;
+    --header-height: 76px;
+    --mobile-bar-height: 64px;
+
+    /* Radius */
+    --radius-card: 14px;
+    --radius-control: 8px;
+
+    /* Motion */
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --duration: 180ms;
+}

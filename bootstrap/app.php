@@ -11,7 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Remembers UTM tags and an outside referrer for the enquiry a visitor may send later.
+        $middleware->web(append: [
+            \App\Http\Middleware\CaptureAttribution::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

@@ -1,0 +1,31 @@
+/* <x-breadcrumb> */
+
+@layer components {
+    .breadcrumb ol {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1) var(--space-2);
+        font-size: var(--text-small);
+        color: var(--muted);
+    }
+
+    .breadcrumb li {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+    }
+
+    .breadcrumb li + li::before {
+        content: '/';
+        color: var(--field-border);
+    }
+
+    .breadcrumb a {
+        color: var(--muted);
+        font-weight: 400;
+    }
+
+    .breadcrumb a:hover {
+        color: var(--action);
+    }
+}

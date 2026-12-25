@@ -1,0 +1,546 @@
+/* Container, sections, skip link, header and footer. Sizes follow design/home.html. */
+
+@layer layout {
+    .container {
+        width: 100%;
+        max-width: calc(var(--container) + 2 * var(--gutter));
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+    }
+
+    .section {
+        padding-block: var(--section-y);
+    }
+
+    .section--mist {
+        background: var(--mist);
+    }
+
+    .section--ink {
+        background: var(--ink);
+        color: var(--on-dark);
+    }
+
+    .section__header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: var(--space-2) var(--space-6);
+        margin-bottom: var(--space-6);
+    }
+
+    /* A section heading with no link beside it: 32px to the content. */
+    .section__title {
+        margin-bottom: var(--space-6);
+    }
+
+    /* The grey line under a section heading. */
+    .section__lead {
+        max-width: 60ch;
+        margin-top: var(--space-2);
+        color: var(--muted);
+        font-size: var(--text-lead);
+    }
+
+    .section--ink .section__lead {
+        color: var(--line);
+    }
+
+    .section--ink .section__lead a {
+        color: var(--sun);
+    }
+
+    .section__intro {
+        max-width: 40em;
+        color: var(--muted);
+    }
+
+    /* Two columns that stack on phones: text beside a form, a heading beside a list. */
+    .split {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 36px 80px;
+    }
+
+    .split__aside {
+        flex: 1 1 300px;
+        min-width: 0;
+    }
+
+    .split__main {
+        flex: 2 1 480px;
+        min-width: 0;
+    }
+
+    /* Cards in a row: 24px across, 32px down. */
+    /* auto-fill, so one or two cards keep their size instead of stretching across the row. */
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(256px, 100%), 1fr));
+        gap: var(--space-6) var(--space-5);
+    }
+
+    /*
+     * Lists of tours: one column on phones, two on tablets, three from 1024px.
+     * Rows always look complete: on tablets an odd last card takes the whole row, and from
+     * 1024px a short last row of one or two cards is shared out in halves (6-column grid).
+     */
+    .card-grid--three {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    @media (min-width: 640px) {
+        .card-grid--three {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .card-grid--three > :last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .card-grid--three {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+
+        .card-grid--three > *,
+        .card-grid--three > :last-child:nth-child(odd) {
+            grid-column: span 2;
+        }
+
+        .card-grid--three:has(> :last-child:nth-child(3n + 2)) > :nth-last-child(-n + 2),
+        .card-grid--three:has(> :last-child:nth-child(3n + 4)) > :nth-last-child(-n + 4) {
+            grid-column: span 3;
+        }
+    }
+
+    .stack {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+    }
+
+    .muted {
+        color: var(--muted);
+    }
+
+    /* Utility: the hidden attribute always wins over a component's display value. */
+    [hidden] {
+        display: none !important;
+    }
+
+    .visually-hidden:not(:focus):not(:active) {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        overflow: hidden !important;
+        clip-path: inset(50%) !important;
+        white-space: nowrap !important;
+    }
+
+    /* Skip link: hidden until it receives keyboard focus. */
+    .skip-link {
+        position: absolute;
+        top: var(--space-2);
+        left: var(--space-2);
+        z-index: 100;
+        padding: var(--space-3) var(--space-4);
+        border-radius: var(--radius-control);
+        background: var(--ink);
+        color: var(--on-dark);
+        transform: translateY(-200%);
+    }
+
+    .skip-link:focus {
+        color: var(--on-dark);
+        transform: none;
+    }
+
+    /* Header: sticks to the top once JavaScript runs (without it, the open phone menu would
+       cover the page). */
+    .site-header {
+        position: relative;
+        z-index: 20;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+    }
+
+    .site-header[data-menu] {
+        position: sticky;
+        top: 0;
+    }
+
+    .site-header__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-3) var(--space-5);
+        min-height: 64px;
+        padding-block: var(--space-2);
+    }
+
+    .site-header__logo {
+        display: block;
+        flex: 0 0 auto;
+        margin-right: auto;
+        color: var(--ink);
+        font-family: var(--font-heading);
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: var(--tracking-logo);
+        line-height: 1.2;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .site-header__logo img {
+        display: block;
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+    }
+
+    .site-header__logo:hover {
+        color: var(--ink);
+    }
+
+    .site-header__phone,
+    .site-header__cta {
+        display: none;
+    }
+
+    .site-header__phone {
+        order: 2;
+        color: var(--ink);
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    .site-header__phone:hover {
+        color: var(--action);
+    }
+
+    .site-header__cta {
+        order: 3;
+        white-space: nowrap;
+    }
+
+    .site-header__toggle {
+        display: inline-flex;
+        order: 4;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        border: 1px solid var(--field-border);
+        border-radius: var(--radius-control);
+        background: var(--paper);
+        color: var(--ink);
+    }
+
+    /* With JavaScript the menu folds away behind the toggle. Without it, it stays open. */
+    .site-header[data-menu='closed'] .site-nav {
+        display: none;
+    }
+
+    .site-header[data-menu='open'] .site-nav {
+        max-height: calc(100dvh - 80px);
+        overflow-y: auto;
+    }
+
+    .site-nav {
+        flex: 1 1 100%;
+        order: 5;
+        font-size: var(--text-nav);
+        font-weight: 500;
+    }
+
+    .site-nav__list {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--line);
+    }
+
+    .site-nav__item {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .site-nav__link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-1);
+        min-height: var(--touch-target);
+        padding-block: var(--space-2);
+        color: var(--ink);
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .site-nav__link::-webkit-details-marker {
+        display: none;
+    }
+
+    .site-nav__link:hover,
+    .site-nav__link[aria-current='page'] {
+        color: var(--action);
+    }
+
+    .site-nav__dropdown[open] .icon {
+        transform: rotate(180deg);
+    }
+
+    .site-nav__menu {
+        padding: 0 0 var(--space-3) var(--space-4);
+    }
+
+    .site-nav__menu a {
+        display: block;
+        padding-block: var(--space-2);
+        color: var(--ink);
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .site-nav__menu a:hover {
+        color: var(--action);
+    }
+
+    .site-nav__all {
+        border-top: 1px solid var(--line);
+        margin-top: var(--space-2);
+    }
+
+    .site-nav__menu .site-nav__all a {
+        color: var(--action);
+        font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+        .site-header__cta {
+            display: block;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .site-header__inner {
+            flex-wrap: nowrap;
+            gap: var(--space-6);
+            min-height: var(--header-height);
+        }
+
+        .site-header__logo {
+            font-size: var(--text-logo);
+        }
+
+        .site-header__toggle {
+            display: none;
+        }
+
+        .site-header[data-menu='closed'] .site-nav,
+        .site-nav {
+            display: block;
+            flex: 0 1 auto;
+            order: 1;
+        }
+
+        .site-nav__list {
+            flex-direction: row;
+            align-items: center;
+            gap: 28px;
+            border-top: 0;
+        }
+
+        .site-nav__item {
+            position: relative;
+            border-bottom: 0;
+        }
+
+        .site-nav__link {
+            justify-content: flex-start;
+        }
+
+        .site-nav__menu {
+            position: absolute;
+            top: calc(100% + var(--space-2));
+            left: calc(-1 * var(--space-4));
+            min-width: 260px;
+            padding: var(--space-2) var(--space-4);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-card);
+            background: var(--paper);
+            box-shadow: var(--shadow-menu);
+        }
+    }
+
+    @media (min-width: 1280px) {
+        .site-header__phone {
+            display: inline-block;
+        }
+    }
+
+    /* Footer: brand, Tours, Destinations, Company and Contact us, then the copyright line. */
+    /* Sand background, orange top rule; text 6.9:1 and links on hover 4.7:1 against the sand. */
+    .site-footer {
+        padding-block: 60px 28px;
+        border-top: 4px solid var(--brand);
+        background: var(--sand);
+        color: var(--sand-text);
+    }
+
+    /* The brand orange is under 3:1 on sand, so focus uses the action colour here. */
+    .site-footer :focus-visible {
+        outline-color: var(--action);
+    }
+
+    .site-footer__grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-6) 36px;
+    }
+
+    .site-footer__brand,
+    .site-footer__contact {
+        grid-column: 1 / -1;
+    }
+
+    .site-footer__brand .site-footer__name {
+        display: block;
+        width: fit-content;
+        margin-bottom: var(--space-2);
+        color: var(--ink);
+        font-family: var(--font-heading);
+        font-size: var(--text-logo);
+        font-weight: 700;
+        letter-spacing: var(--tracking-logo);
+        line-height: 1.2;
+    }
+
+    .site-footer__name img {
+        display: block;
+        width: 140px;
+        height: 140px;
+        object-fit: contain;
+    }
+
+    .site-footer__heading {
+        margin-bottom: var(--space-2);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: var(--text-body);
+        font-weight: 600;
+        letter-spacing: 0;
+        line-height: var(--leading-body);
+    }
+
+    .site-footer a {
+        display: inline-block;
+        padding-block: var(--space-1);
+        color: inherit;
+        font-weight: 400;
+        text-decoration: none;
+    }
+
+    .site-footer a:hover {
+        color: var(--action);
+        text-decoration: underline;
+    }
+
+    .site-footer__bottom {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid var(--sand-line);
+        font-size: 15px;
+    }
+
+    @media (min-width: 768px) {
+        .site-footer__grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .site-footer__contact {
+            grid-column: auto;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .site-footer__grid {
+            grid-template-columns: 1.6fr 1fr 1fr 1fr 1.3fr;
+        }
+
+        .site-footer__brand {
+            grid-column: auto;
+        }
+    }
+
+    /* Place tiles: one large tile beside four smaller ones (homepage). The layout follows the
+       number of published places, so the grid is always complete. */
+    .place-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-3);
+    }
+
+    /* Phones: the first tile across the row, the rest in pairs; a tile left alone takes the row. */
+    .place-grid > :first-child,
+    .place-grid--2 > *,
+    .place-grid--4 > :last-child {
+        grid-column: 1 / -1;
+    }
+
+    .place-grid > :first-child {
+        min-height: 240px;
+    }
+
+    @media (min-width: 640px) {
+        .place-grid {
+            gap: 18px;
+        }
+
+        .place-grid > :first-child {
+            min-height: 270px;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .place-grid {
+            grid-template-columns: 1.25fr 1fr 1fr;
+            grid-auto-rows: minmax(270px, auto);
+        }
+
+        .place-grid > :first-child,
+        .place-grid--2 > *,
+        .place-grid--4 > :last-child {
+            grid-column: auto;
+        }
+
+        .place-grid--1 {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .place-grid--2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .place-grid--3 > :first-child,
+        .place-grid--4 > :first-child,
+        .place-grid--5 > :first-child {
+            grid-column: auto;
+            grid-row: span 2;
+        }
+
+        .place-grid--3 {
+            grid-template-columns: 1.25fr 1fr;
+        }
+
+        .place-grid--4 > :nth-child(2) {
+            grid-column: span 2;
+        }
+    }
+}

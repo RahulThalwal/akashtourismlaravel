@@ -1,40 +1,28 @@
-# Akash Tourism
+# Akash Journey
 
-> Thoughtful travel planning for memorable journeys across India.
+> Private North India tours with your own car and driver.
 
-Akash Tourism is a travel website focused on curated journeys through Delhi, Agra, Jammu & Kashmir, and Himachal Pradesh. The site combines destination inspiration, practical travel packages, and field notes from the road.
+Akash Journey plans private tours of North India for one group at a time: Delhi, Agra, Rajasthan, Himachal Pradesh and Jammu & Kashmir. Each trip is planned around the guest's dates, pace and hotel level.
 
 ## Primary Pages
 
-- [Home](https://akashjourney.com/): Explore curated Indian destinations and travel inspiration.
-- [Services](https://akashjourney.com/services): Journey design, handpicked stays, local experiences, and seamless movement.
-- [About Us](https://akashjourney.com/about): Akash Tourism's story, values, and travel philosophy.
-- [Privacy Policy](https://akashjourney.com/privacy): Information about privacy and data handling.
-- [Contact Us](https://akashjourney.com/contact): Start a conversation about planning your next journey.
-- [Travel Blog](https://akashjourney.com/blog): Travel stories, local recommendations, and field notes.
+- [Home](https://akashjourney.com/)
+- [Tours](https://akashjourney.com/tours): private tours, filtered by length, region and interest.
+- [Services](https://akashjourney.com/services): what we arrange.
+- [About](https://akashjourney.com/about)
+- [Contact](https://akashjourney.com/contact)
+- [Get a quote](https://akashjourney.com/get-a-quote)
+- [Blog](https://akashjourney.com/blog)
+- [Privacy](https://akashjourney.com/privacy)
 
 ## Destinations
 
-- [Delhi](https://akashjourney.com/delhi): Food, heritage, bazaars, and the energy of India's capital.
-- [Agra](https://akashjourney.com/agra): Taj Mahal, Mughal heritage, marble craft, and Mehtab Bagh.
-- [Jammu & Kashmir](https://akashjourney.com/jammu-kashmir): Alpine landscapes, Dal Lake, houseboats, and slow mountain travel.
-- [Himachal Pradesh](https://akashjourney.com/himachal-pradesh): Pine forests, mountain cafes, homestays, and unhurried journeys.
-
-## Blog Articles
-
-- [A Plate-by-Plate Guide to Delhi](https://akashjourney.com/blog/delhi-food-trail)
-- [Agra Beyond the Taj Mahal](https://akashjourney.com/blog/agra-beyond-taj)
-- [The Gentle Art of Slowing Down in Kashmir](https://akashjourney.com/blog/kashmir-slow-travel)
-- [A Cafe Trail Through the Himachal Hills](https://akashjourney.com/blog/himachal-cafe-trail)
-- [Nirmal Purja: The Impossible Made Possible](https://akashjourney.com/blog/who-is-nirmal-purja-nimsdai)
-
-## Travel Packages
-
-- Delhi: 2 Days / 1 Night
-- Agra: 2 Days / 1 Night
-- Jammu & Kashmir: 4 Days / 3 Nights
-- Himachal Pradesh: 5 Days / 4 Nights
+- [Delhi](https://akashjourney.com/delhi)
+- [Agra](https://akashjourney.com/agra)
+- [Rajasthan](https://akashjourney.com/rajasthan-tour)
+- [Himachal Pradesh](https://akashjourney.com/himachal-pradesh)
+- [Jammu & Kashmir](https://akashjourney.com/jammu-kashmir)
 
 ## Contact
 
-For journey enquiries, contact: info@akashjourney.com
+info@akashjourney.com

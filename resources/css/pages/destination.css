@@ -1,0 +1,73 @@
+/* Destination pages: facts beside the intro, then the sights. */
+
+@layer pages {
+    .destination-facts {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+        margin-top: var(--space-5);
+    }
+
+    .destination-facts dt {
+        color: var(--muted);
+        font-size: var(--text-small);
+    }
+
+    .destination-facts dd {
+        font-weight: 600;
+    }
+
+    .destination-intro {
+        max-width: 40em;
+        font-size: var(--text-lead);
+        line-height: 1.6;
+    }
+
+    .destination-sights {
+        display: grid;
+        align-items: start;
+        gap: var(--space-5);
+    }
+
+    .destination-sights__item {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        padding: var(--space-5);
+        border-radius: var(--radius-card);
+        background: var(--paper);
+    }
+
+    .destination-sights__item--photo {
+        padding-top: 0;
+        overflow: hidden;
+    }
+
+    .destination-sights__photo {
+        width: calc(100% + 2 * var(--space-5));
+        max-width: none;
+        aspect-ratio: 4 / 3;
+        margin: 0 calc(-1 * var(--space-5)) var(--space-2);
+        object-fit: cover;
+    }
+
+    .destination-sights__name {
+        font-size: var(--text-step-title);
+    }
+
+    .destination-sights__text {
+        color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+        .destination-sights {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .destination-sights {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+}

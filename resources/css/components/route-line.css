@@ -1,0 +1,116 @@
+/* <x-route-line>: the stops of a route, with real drive times between them. */
+
+@layer components {
+    /* Inline: the stops in one orange line, used on tour cards. */
+    .route-line--inline {
+        color: var(--action);
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    /* Strip: the dark band under a photo, with a line and drive time between stops. */
+    .route-line--strip {
+        background: var(--ink);
+        color: var(--on-dark);
+    }
+
+    .route-line__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px 40px;
+        padding-block: 22px 24px;
+    }
+
+    .route-line__stops {
+        display: flex;
+        flex: 999 1 300px;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-heading);
+        font-size: clamp(17px, 2vw, 22px);
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .route-line__leg {
+        display: flex;
+        flex: 1 1 0;
+        align-items: center;
+        gap: 6px;
+        color: var(--line);
+        font-family: var(--font-body);
+        font-size: var(--text-small);
+        font-weight: 400;
+        white-space: nowrap;
+    }
+
+    .route-line__leg::before,
+    .route-line__leg::after {
+        content: '';
+        flex: 1;
+        height: 3px;
+        background: var(--brand);
+        transform-origin: left center;
+    }
+
+    /* Four or more stops: a short vertical list on phones, with the drive time beside
+       a vertical orange line. From 640px it is a line like the others. */
+    .route-line--long .route-line__stops {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+
+    .route-line--long .route-line__leg {
+        flex: none;
+        gap: var(--space-3);
+        padding-left: 7px;
+    }
+
+    .route-line--long .route-line__leg::before {
+        flex: none;
+        width: 3px;
+        height: 22px;
+    }
+
+    .route-line--long .route-line__leg::after {
+        display: none;
+    }
+
+    @media (min-width: 640px) {
+        .route-line--long .route-line__stops {
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .route-line--long .route-line__leg {
+            flex: 1 1 0;
+            gap: var(--space-2);
+            padding-left: 0;
+        }
+
+        .route-line--long .route-line__leg::before {
+            flex: 1;
+            width: auto;
+            height: 3px;
+        }
+
+        .route-line--long .route-line__leg::after {
+            display: block;
+        }
+    }
+
+    /* Tighter on phones, so three stops fit in 312px. */
+    @media (min-width: 640px) {
+        .route-line__stops {
+            gap: 10px;
+        }
+
+        .route-line__leg {
+            gap: var(--space-2);
+        }
+    }
+}

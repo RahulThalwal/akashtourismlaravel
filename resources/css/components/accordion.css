@@ -1,0 +1,42 @@
+/* <x-faq>: questions as <details>, so they open without JavaScript. */
+
+@layer components {
+    .faq {
+        border-top: 1px solid var(--line);
+    }
+
+    .faq__item {
+        padding-block: 17px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .faq__question {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-4);
+        font-size: var(--text-faq);
+        font-weight: 600;
+        line-height: var(--leading-faq);
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .faq__question::-webkit-details-marker {
+        display: none;
+    }
+
+    .faq__question .icon {
+        margin-top: 0.2em;
+        color: var(--action);
+    }
+
+    .faq__item[open] .icon {
+        transform: rotate(180deg);
+    }
+
+    .faq__answer {
+        padding: var(--space-2) 40px 1px 0;
+        color: var(--muted);
+    }
+}

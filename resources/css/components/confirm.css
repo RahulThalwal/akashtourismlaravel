@@ -1,0 +1,11 @@
+/* <x-confirm>: marks a missing fact on local previews. Never rendered in production. */
+
+@layer components {
+    .confirm {
+        padding: 0 var(--space-1);
+        border-radius: 4px;
+        background: var(--sun);
+        color: var(--ink);
+        font-weight: 600;
+    }
+}

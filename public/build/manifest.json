@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-3K0KWoVA.css",
+    "file": "assets/app-BPnqhrqE.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -8,17 +8,8 @@
       "app.css"
     ]
   },
-  "resources/css/destination-detail.css": {
-    "file": "assets/destination-detail-DBcO9yaP.css",
-    "src": "resources/css/destination-detail.css",
-    "isEntry": true,
-    "name": "destination-detail",
-    "names": [
-      "destination-detail.css"
-    ]
-  },
   "resources/js/app.js": {
-    "file": "assets/app-Cp-x6b2I.js",
+    "file": "assets/app-p5hQBwXc.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
