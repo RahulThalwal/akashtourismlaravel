@@ -74,6 +74,26 @@ class PublicPagesTest extends TestCase
         $this->get('/no-such-place')->assertNotFound();
     }
 
+    public function test_sitemap_contains_current_pages_and_only_published_records(): void
+    {
+        Tour::where('slug', 'golden-triangle-tour')->update(['published_at' => now()->subDay()]);
+
+        $xml = $this->get(route('sitemap'))
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/xml')
+            ->getContent();
+
+        $this->assertNotFalse(simplexml_load_string($xml));
+        $this->assertStringContainsString('<loc>'.route('home').'</loc>', $xml);
+        $this->assertStringContainsString('<loc>'.route('tours.index').'</loc>', $xml);
+        $this->assertStringContainsString('<loc>'.route('destinations.show', 'delhi').'</loc>', $xml);
+        $this->assertStringContainsString('<loc>'.route('blog.show', 'delhi-food-trail').'</loc>', $xml);
+        $this->assertStringContainsString('<loc>'.route('tours.show', 'golden-triangle-tour').'</loc>', $xml);
+        $this->assertStringNotContainsString('/airport-pickup-drop-service', $xml);
+        $this->assertStringNotContainsString('/tours/taj-mahal-day-trip-from-delhi', $xml);
+        $this->assertStringNotContainsString('/booking-terms', $xml);
+    }
+
     public function test_new_layout_has_one_h1_a_skip_link_and_a_breadcrumb(): void
     {
         $html = $this->get(route('quote.create'))->assertOk()->getContent();
