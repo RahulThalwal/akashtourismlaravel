@@ -18,7 +18,7 @@
                 'Custom itineraries, handpicked stays, local experiences, and seamless transport across India.',
         ],
     ])
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/legacy.css', 'resources/js/legacy.js'])
 </head>
 
 <body class="services-page">

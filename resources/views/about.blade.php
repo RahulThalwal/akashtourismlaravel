@@ -15,7 +15,7 @@
             'description' => 'The story and travel philosophy behind Akash Tourism.',
             'about' => ['@type' => 'TravelAgency', 'name' => 'Akash Tourism'],
         ],
-    ])@vite(['resources/css/app.css', 'resources/js/app.js'])
+    ])@vite(['resources/css/legacy.css', 'resources/js/legacy.js'])
 </head>
 
 <body class="about-page">

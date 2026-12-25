@@ -16,7 +16,7 @@
             'description' => 'Travel stories and field notes from India.',
         ],
     ])
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/legacy.css', 'resources/js/legacy.js'])
 </head>
 
 <body class="blog-page">

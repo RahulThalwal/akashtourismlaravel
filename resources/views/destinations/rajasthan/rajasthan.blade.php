@@ -18,7 +18,7 @@
             'touristType' => 'Leisure travelers',
         ],
     ])
-    @vite(['resources/css/app.css', 'resources/css/destination-detail.css', 'resources/js/app.js'])
+    @vite(['resources/css/legacy.css', 'resources/css/destination-detail.css', 'resources/js/legacy.js'])
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
